@@ -581,5 +581,17 @@ export const tr: Record<Key, string> = {
 
 	// redesign v2
 	'match.both_yes': 'Sen ve {name} ikiniz de evet dediniz',
-	'match.moved_done': 'Teşekkürler. Yeni evinde bol şans.'
+	'match.moved_done': 'Teşekkürler. Yeni evinde bol şans.',
+
+	// redesign v2
+	'me.photo_change': 'Fotoğrafını değiştir',
+	'me.not_set': 'Seçilmedi',
+	'me.student': 'Öğrenci kontrolü',
+	'me.student_get': 'Al',
+	'me.student_done': 'Kontrol edildi',
+	'me.student_pending': 'Kontrol bekleniyor',
+	'me.filled': 'Dolu',
+	'me.guide_ikamet': 'İkamet rehberi',
+	'me.guide_safety': 'Güvende kalmak',
+	'me.delete_type': 'Onaylamak için DELETE yaz.'
 };

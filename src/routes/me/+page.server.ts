@@ -1,7 +1,6 @@
 import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
 import { one, all, run } from '#lib/server/db.ts';
-import { FACTS, PROMPTS, type FactKey, type Facts } from '#lib/server/listings.ts';
 import { UNIVERSITIES } from '#lib/server/areas.ts';
 import { processPhoto, processDoc, validPhoto, deleteMedia, photoNames } from '#lib/server/photos.ts';
 import { longId } from '#lib/server/ids.ts';
@@ -10,9 +9,6 @@ import { endSession, deleteAccount } from '#lib/server/auth.ts';
 export const load: PageServerLoad = async ({ locals }) => {
 	const me = locals.user;
 	if (!me) redirect(303, '/login?next=/me');
-	const profile = (await one('SELECT * FROM profiles WHERE user_id = ?', me.id) as
-		| { budget_max: number | null; move_in: string | null; ikamet_need: string | null; women_only_pref: number; facts: string }
-		| undefined) ?? null;
 	const listings = await all("SELECT id, kind, district, rent_share, status FROM listings WHERE user_id = ? AND status != 'removed' ORDER BY created_at DESC", me.id) as { id: string; kind: 'room' | 'team'; district: string; rent_share: number; status: string }[];
 	const doc = await one("SELECT status FROM student_docs WHERE user_id = ? ORDER BY created_at DESC LIMIT 1", me.id) as { status: string } | undefined;
 	return {
@@ -20,17 +16,13 @@ export const load: PageServerLoad = async ({ locals }) => {
 			first_name: me.first_name,
 			university: me.university,
 			photo: me.photo,
-			prompts: JSON.parse(me.prompts) as { prompt: string; answer: string }[],
 			phone_verified_at: me.phone_verified_at,
 			student_verified_at: me.student_verified_at,
 			student_check: me.student_check
 		},
-		profile: profile ? { ...profile, facts: JSON.parse(String(profile.facts)) as Facts } : null,
 		listings,
 		docPending: doc?.status === 'pending',
-		universities: UNIVERSITIES.map((u) => u.name),
-		prompts: PROMPTS,
-		facts: FACTS
+		universities: UNIVERSITIES.map((u) => u.name)
 	};
 };
 
@@ -43,12 +35,6 @@ export const actions: Actions = {
 		const f = await request.formData();
 		const uni = str(f, 'university');
 		const university = UNIVERSITIES.some((u) => u.name === uni) ? uni : null;
-		const prompts: { prompt: string; answer: string }[] = [];
-		for (const i of [0, 1]) {
-			const p = str(f, `prompt_${i}`);
-			const a = str(f, `answer_${i}`).slice(0, 140);
-			if ((PROMPTS as readonly string[]).includes(p) && a) prompts.push({ prompt: p, answer: a });
-		}
 		let photo = me.photo;
 		const file = f.get('photo');
 		if (file instanceof File && file.size > 0) {
@@ -60,19 +46,7 @@ export const actions: Actions = {
 				return fail(400, { error: 'photo' });
 			}
 		}
-		await run('UPDATE users SET university = ?, prompts = ?, photo = ? WHERE id = ?', university, JSON.stringify(prompts), photo, me.id);
-		const facts: Facts = {};
-		for (const k of Object.keys(FACTS) as FactKey[]) {
-			const v = str(f, `fact_${k}`);
-			if ((FACTS[k] as readonly string[]).includes(v)) facts[k] = v;
-		}
-		const budget = Number(str(f, 'budget_max').replace(/\D/g, '')) || null;
-		const moveIn = /^\d{4}-\d{2}-\d{2}$/.test(str(f, 'move_in')) ? str(f, 'move_in') : null;
-		const need = ['yes', 'no', 'unsure'].includes(str(f, 'ikamet_need')) ? str(f, 'ikamet_need') : null;
-		await run(`INSERT INTO profiles (user_id, budget_max, university, move_in, ikamet_need, women_only_pref, facts, updated_at)
-			 VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'))
-			 ON CONFLICT(user_id) DO UPDATE SET budget_max=excluded.budget_max, university=excluded.university, move_in=excluded.move_in,
-			 ikamet_need=excluded.ikamet_need, women_only_pref=excluded.women_only_pref, facts=excluded.facts, updated_at=excluded.updated_at`, me.id, budget, university, moveIn, need, str(f, 'women_only_pref') === '1' && me.gender === 'f' ? 1 : 0, JSON.stringify(facts));
+		await run('UPDATE users SET university = ?, photo = ? WHERE id = ?', university, photo, me.id);
 		return { saved: true };
 	},
 	verify: async ({ locals, request }) => {
