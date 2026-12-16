@@ -678,5 +678,11 @@ export const tr: Record<Key, string> = {
 	'how.h': 'BARINEST nasıl çalışır',
 	'how.1': 'İkamete evet diyen bir oda seç.',
 	'how.2': 'Kısa bir istek gönder. Numaran gizli kalır.',
-	'how.3': 'İkiniz de evet derseniz, birbirinizin WhatsApp’ını alırsınız.'
+	'how.3': 'İkiniz de evet derseniz, birbirinizin WhatsApp’ını alırsınız.',
+
+	// redesign v2
+	'start.have_h': 'Odan mı var?',
+	'start.have': 'Yaklaşık bir dakikada ilan ver. Grupların için İngilizce ve Türkçe ilan metnini biz yazarız.',
+	'start.need_h': 'Oda mı arıyorsun?',
+	'start.need': 'Odalar ilan verildiği anda burada görünür. O zamana kadar ikamet ofisinin ne istediğine bak.'
 };

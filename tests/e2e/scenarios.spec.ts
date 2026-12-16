@@ -37,9 +37,10 @@ test.describe.serial('Definition of Done', () => {
 		expect(sql<{ n: number }>('SELECT COUNT(*) AS n FROM users')[0].n).toBe(0);
 		const checks: Record<string, boolean> = {};
 		await page.goto('/');
-		await expect(page.getByRole('heading', { name: 'No rooms yet' })).toBeVisible();
+		await expect(page.getByRole('heading', { name: 'Have a room?' })).toBeVisible();
 		await expect(page.getByRole('link', { name: 'Post a room' })).toBeVisible();
-		await expect(page.getByRole('link', { name: 'What offices ask for ikamet' })).toBeVisible();
+		await expect(page.getByRole('heading', { name: 'Looking for a room?' })).toBeVisible();
+		await expect(page.getByRole('link', { name: 'Ikamet guide' })).toBeVisible();
 		checks.home = true;
 		await page.goto('/find?budget=9000');
 		expect(new URL(page.url()).pathname).toBe('/'); // old links land on the list

@@ -193,11 +193,15 @@
 		.tabs {
 			display: none !important;
 		}
+		/* The footer follows the content and fills the rest of a tall screen in its own grey,
+		   so there is never a white band between the page and the footer. */
+		main,
 		.has-nav main {
-			padding-bottom: 64px;
+			flex: none;
+			padding-bottom: 48px;
 		}
-		main {
-			padding-bottom: 64px;
+		.foot {
+			flex: 1;
 		}
 		.foot {
 			display: block;
