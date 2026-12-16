@@ -654,5 +654,10 @@ export const tr: Record<Key, string> = {
 	'sent.accepted': 'Kabul edildi: WhatsApp’ı almak için aç',
 	'sent.declined': 'Reddedildi. Başka odalar açık.',
 	'sent.withdrawn': 'Geri çekildi',
-	'sent.filled': 'Oda doldu'
+	'sent.filled': 'Oda doldu',
+
+	// redesign v2
+	'post.preview': 'Arayanlar nasıl görecek',
+	'post.preview_area': 'Bölgendeki oda',
+	'post.preview_ik': 'İkamet: aşağıdan seç'
 };

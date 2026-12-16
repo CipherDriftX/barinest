@@ -15,8 +15,10 @@
 		closedWarn?: boolean;
 		editing?: boolean;
 		photoCount?: number;
+		draft?: Draft;
 	};
-	let { districts, universities, values = {}, errors = {}, closedWarn = false, editing = false, photoCount = 0 }: Props = $props();
+	export type Draft = { rent: string; bills: string; billsEst: string; district: string; ikamet: string; moveIn: string; women: boolean; photo: string | null; photos: number };
+	let { districts, universities, values = {}, errors = {}, closedWarn = false, editing = false, photoCount = 0, draft = $bindable() }: Props = $props();
 
 	const v = (name: string, fallback = '') => values[name] ?? fallback;
 	let district = $state(v('district'));
@@ -41,6 +43,16 @@
 		for (const u of thumbs) URL.revokeObjectURL(u);
 		thumbs = Array.from(input.files ?? []).map((f) => URL.createObjectURL(f));
 		resizing = false;
+		sync(input.form);
+	}
+
+	// The live preview on the post page (desktop) reads what is typed so far. The inputs stay
+	// uncontrolled (defaultValue) so a slow phone never loses typing to hydration.
+	function sync(form: HTMLFormElement | null) {
+		if (!form) return;
+		const f = new FormData(form);
+		const g = (k: string) => String(f.get(k) ?? '');
+		draft = { rent: g('rent_share'), bills: g('bills_mode'), billsEst: g('bills_est'), district: g('district'), ikamet: g('ikamet'), moveIn: g('move_in'), women: g('women_only') === '1', photo: thumbs[0] ?? null, photos: thumbs.length };
 	}
 </script>
 
@@ -48,6 +60,8 @@
 	method="POST"
 	enctype="multipart/form-data"
 	class="post with-bar"
+	oninput={(e) => sync(e.currentTarget)}
+	onchange={(e) => sync(e.currentTarget)}
 	use:enhance={({ formElement, cancel }) => {
 		if (fileBytes(formElement) > UPLOAD_MAX) {
 			tooBig = true;
