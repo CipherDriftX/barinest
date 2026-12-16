@@ -33,7 +33,7 @@
 	<header class="top" class:on-room={roomPage}>
 		<div class="wrap wide">
 			<a class="brand" href="/" aria-label="Hamkhooneh">
-				<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)" /><path d="M8 15.5 16 9l8 6.5V24a1 1 0 0 1-1 1h-4.5v-5.5h-5V25H9a1 1 0 0 1-1-1z" fill="var(--bg)" /></svg>
+				<img src="/logo/mark.svg" alt="" width="32" height="32" />
 				<span>Hamkhooneh</span>
 			</a>
 			<nav class="desk" aria-label={t('nav.main')}>

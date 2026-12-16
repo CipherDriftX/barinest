@@ -1,20 +1,21 @@
-/* Hamkhooneh v2 (docs/redesign.md): the usual, done right.
+/* Hamkhooneh v3 (docs/redesign-v3.md): the pomegranate theme, light only.
+   Earlier: v2 (docs/redesign.md), the usual, done right.
    White ground, hairline rows instead of boxes, the room photos carry the colour,
    one orange button per screen, the phone's own font. */
 
 :root {
 	color-scheme: light;
 	--bg: #ffffff;
-	--bg-2: #f4f5f7;
-	--bg-3: #e9ebef;
+	--bg-2: #f7f5f4;
+	--bg-3: #eeeae8;
 	--ink: #15171a;
-	--ink-2: #5d636e;
-	--line: #e4e6ea;
+	--ink-2: #5f6368;
+	--line: #ebe7e5;
 	--field: #8f96a0; /* input edges: 3:1 on white */
-	--accent: #c2410c;
-	--accent-hover: #a3360a;
+	--accent: #a3211f;
+	--accent-hover: #8a1b19;
 	--on-accent: #ffffff;
-	--accent-bg: #fff1e9;
+	--accent-bg: #fbeeed;
 	--ok: #067647;
 	--ok-bg: #e7f6ec;
 	--mid: #93370d;
@@ -23,7 +24,8 @@
 	--no-bg: #f4f5f7;
 	--bad: #b42318;
 	--bad-bg: #fdecea;
-	--focus: #1d4ed8;
+	--focus: #a3211f;
+	--seed: #e2574c;
 	--shade: 0 -1px 0 var(--line), 0 -8px 24px -12px rgb(21 23 26 / 0.18);
 	--r: 10px;
 	--r-photo: 12px;
@@ -56,32 +58,6 @@
 	--r-l: var(--r-photo);
 }
 
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme='light']) {
-		color-scheme: dark;
-		--bg: #101215;
-		--bg-2: #1a1d21;
-		--bg-3: #24282d;
-		--ink: #f2f3f5;
-		--ink-2: #a9afb9;
-		--line: #2a2e34;
-		--field: #6b727d;
-		--accent: #fb8a4c;
-		--accent-hover: #fda172;
-		--on-accent: #1a0c04;
-		--accent-bg: #3a1d0f;
-		--ok: #6cd49a;
-		--ok-bg: #12301f;
-		--mid: #f5c46b;
-		--mid-bg: #33270f;
-		--no: #a9afb9;
-		--no-bg: #1a1d21;
-		--bad: #f97066;
-		--bad-bg: #3a1714;
-		--focus: #8ab4ff;
-		--shade: 0 -1px 0 var(--line), 0 -8px 24px -12px rgb(0 0 0 / 0.7);
-	}
-}
 
 *,
 *::before,
