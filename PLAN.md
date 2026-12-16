@@ -206,3 +206,12 @@ The riskiest unknown is whether people will post through our link and reply thro
 2. Which 2 or 3 universities go first?
 3. Which group admins do you know personally?
 4. Who is the operator in the first month (posting, video checks)?
+
+## 11. Name
+
+- Stage 1 name: **Hamkhooneh** (Persian for "housemate"). The first users are Iranian, so it reads right to them.
+- **BoşOda is rejected** (2026-12-16). On an English keyboard it's typed "bosoda" and read "bo-soda", not "bosh oda". And to Iranians, "empty room" suggests a room taken for sex.
+- The final name is decided before stage 3, when Turkish users join. It must:
+  - be spelled with English letters only (no ş, ı, ğ), and be read the same way by Persian, Turkish and English speakers;
+  - have no bad meaning in Persian or Turkish slang, checked by native speakers of both;
+  - have a free domain and app-store name.
