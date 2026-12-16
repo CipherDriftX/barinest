@@ -33,12 +33,22 @@
 				<li><span class="n">3</span>{t('how.3')}</li>
 			</ol>
 		</div>
-		<!-- Desktop only: phones get a 1 px blank, so the photo never costs mobile data. -->
-		<picture class="hero-ph rise d3">
-			<source media="(max-width: 899px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-			<source srcset="/img/istanbul-skyline-800.webp 800w, /img/istanbul-skyline-1400.webp 1400w" sizes="520px" />
-			<img src="/img/istanbul-skyline-800.webp" alt={t('img.skyline')} width="800" height="561" fetchpriority="low" />
-		</picture>
+		<!-- Desktop only: the product at work (an example, labelled), not a postcard. -->
+		<div class="scene" aria-hidden="true">
+			<span class="sc-tag">{t('ex.badge')}</span>
+			<div class="sc-req">
+				<p class="sc-k">{t('scene.req')}</p>
+				<p class="sc-msg">{t('scene.msg')}</p>
+				<p class="sc-lock"><Icon name="lock" size={14} />{t('scene.lock')}</p>
+			</div>
+			<div class="sc-card">
+				<img src="/img/istanbul-rooftops-800.webp" alt="" width="800" height="531" />
+				<p class="sc-price">12,000 TL<span>{t('rooms.month')}</span></p>
+				<p class="sc-where">Altunizade, Üsküdar</p>
+				<span class="chip ok"><Icon name="check" size={14} />{t('chip.lease')}</span>
+			</div>
+			<p class="sc-match"><Icon name="whatsapp" size={18} />{t('scene.match')}</p>
+		</div>
 	</section>
 
 	{#if data.total > 0}
