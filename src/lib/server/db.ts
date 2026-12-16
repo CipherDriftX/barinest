@@ -235,6 +235,20 @@ const MIGRATIONS: string[] = [
 	`
 	DROP TABLE IF EXISTS tg_tokens;
 	DROP TABLE IF EXISTS telegram_links;
+	`,
+	// 7: Sign in with Google. A Google account has no phone yet: users.phone holds 'google:<sub>' as a
+	// unique placeholder until the phone step exists (see hasPhone in auth.ts); nothing shows it.
+	`
+	ALTER TABLE users ADD COLUMN email TEXT;
+	ALTER TABLE users ADD COLUMN google_sub TEXT;
+	CREATE UNIQUE INDEX users_google_sub ON users(google_sub);
+	CREATE TABLE google_pending (
+		token TEXT PRIMARY KEY,
+		sub TEXT NOT NULL,
+		email TEXT NOT NULL,
+		name TEXT NOT NULL,
+		expires_at TEXT NOT NULL
+	);
 	`
 ];
 
