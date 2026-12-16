@@ -1,8 +1,8 @@
 // English. Every key must exist in tr.ts too (tests/unit/i18n.test.ts, D7).
 // {name} placeholders are filled by t(). Plain words, short sentences (docs/pages.md rule 5).
 export const en = {
-	'meta.title': 'Hamkhooneh: rooms for students in Istanbul',
-	'meta.description': 'Rooms and flatmates for students in Istanbul. Every room says if you can register your ikamet there. Numbers stay hidden until you both say yes.',
+	'meta.title': 'BARINEST: rooms in Istanbul for students and newcomers',
+	'meta.description': 'Find your place. Make it home. Rooms in Istanbul where every listing says if you can register your ikamet, and phone numbers stay hidden until both people say yes.',
 	'skip': 'Skip to content',
 	'lang.other': 'Türkçe',
 	'lang.other_code': 'tr',
@@ -248,8 +248,8 @@ export const en = {
 	'match.h1': 'It’s a match',
 	'match.you_and': 'You and {name}',
 	'match.whatsapp': 'Message {name} on WhatsApp',
-	'match.wa_text_host': 'Hi {name}, this is {me} from Hamkhooneh. I accepted your request for my room in {district}. When can you come to see it?',
-	'match.wa_text_seeker': 'Hi {name}, this is {me} from Hamkhooneh. Thanks for accepting my request for the room in {district}. When can I come to see it?',
+	'match.wa_text_host': 'Hi {name}, this is {me} from BARINEST. I accepted your request for my room in {district}. When can you come to see it?',
+	'match.wa_text_seeker': 'Hi {name}, this is {me} from BARINEST. Thanks for accepting my request for the room in {district}. When can I come to see it?',
 	'match.address': 'Address',
 	'match.safety_h': 'Before you pay anything',
 	'match.safety_1': 'Never pay a kapora (deposit) before you have seen the room in person and met the people.',
@@ -379,7 +379,7 @@ export const en = {
 	'find.miss.move_by': 'free later',
 	'find.miss.ikamet': 'no ikamet',
 	'find.miss.women_only': 'mixed',
-	'find.seeker_post': 'Looking for a room in Istanbul{near}, up to {budget} TL a month{from}. Rooms with ikamet: hamkhooneh link below.',
+	'find.seeker_post': 'Looking for a room in Istanbul{near}, up to {budget} TL a month{from}. Rooms with ikamet: BARINEST link below.',
 	'find.seeker_near': ' near {place}',
 	'find.seeker_from': ', from {date}',
 
@@ -487,7 +487,7 @@ export const en = {
 	'found.submit': 'Done',
 	'found.thanks_h': 'Good luck in your new home.',
 	'found.thanks_body': 'Know someone who is still looking? Send them the link.',
-	'found.share_text': 'I found my room on Hamkhooneh. Rooms for students in Istanbul, with ikamet info:',
+	'found.share_text': 'I found my room on BARINEST. Rooms in Istanbul, with ikamet info:',
 
 	// P17 operator console
 	'ops.h1': 'Operator console',
@@ -521,12 +521,12 @@ export const en = {
 	'ops.time_first': 'Median hours to first request',
 	'ops.by_university': 'Listings by university',
 	'ops.by_group': 'Views by group',
-	'ops.forbidden': 'This page is for the Hamkhooneh team.',
+	'ops.forbidden': 'This page is for the BARINEST team.',
 
 	// redesign v2
 	'common.close': 'Close',
 	'rooms.h1': 'Rooms in Istanbul',
-	'rooms.lede': 'Every room says if you can register your ikamet there. Phone numbers stay hidden until you both say yes.',
+	'rooms.lede': 'For students and newcomers to Istanbul. Every room says if you can register your ikamet there, and phone numbers stay hidden until you both say yes.',
 	'rooms.area': 'Area',
 	'rooms.area_any': 'All of Istanbul',
 	'rooms.max': 'Max rent',
@@ -625,7 +625,7 @@ export const en = {
 	'room.anyone': 'Women and men can request',
 
 	// redesign v2
-	'foot.line': 'Rooms for students in Istanbul. Free, and no agents.',
+	'foot.line': 'Find your place. Make it home.',
 
 	// redesign v2
 	'room.book': 'Price and request',
@@ -691,7 +691,13 @@ export const en = {
 	'login.side_h': 'How we keep it safe',
 	'login.side_1': 'Your number stays hidden until you both say yes.',
 	'login.side_2': 'Only women can request women-only rooms.',
-	'login.side_3': 'Report anyone in two taps. We read every report.'
+	'login.side_3': 'Report anyone in two taps. We read every report.',
+
+	// redesign v2
+	'how.h': 'How BARINEST works',
+	'how.1': 'Pick a room that says yes to ikamet.',
+	'how.2': 'Send a short request. Your number stays hidden.',
+	'how.3': 'If you both say yes, you get each other’s WhatsApp.'
 } as const;
 
 export type Key = keyof typeof en;

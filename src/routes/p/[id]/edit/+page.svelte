@@ -6,7 +6,7 @@
 	let { data, form }: PageProps = $props();
 </script>
 
-<svelte:head><title>{t('status.edit')} · Hamkhooneh</title></svelte:head>
+<svelte:head><title>{t('status.edit')} · BARINEST</title></svelte:head>
 
 <div class="wrap page">
 	<a class="link back" href="/p/{data.id}"><Icon name="arrow-left" size={18} />{t('status.h1')}</a>

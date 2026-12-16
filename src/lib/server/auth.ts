@@ -78,7 +78,7 @@ export async function startLogin(
 		new Date(now.getTime() - RESEND_AFTER_S * 1000).toISOString()
 	);
 	if (!saved.changes) return { ok: false, error: 'wait', wait: RESEND_AFTER_S, phone };
-	await send('whatsapp', phone, 'otp', `Hamkhooneh code: ${code}. Never share it with anyone.`);
+	await send('whatsapp', phone, 'otp', `BARINEST code: ${code}. Never share it with anyone.`);
 	return { ok: true, resendIn: RESEND_AFTER_S, phone };
 }
 

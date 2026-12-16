@@ -25,10 +25,10 @@
 </script>
 
 <svelte:head>
-	<title>{title} · {money(l.rent_share)} TL · Hamkhooneh</title>
+	<title>{title} · {money(l.rent_share)} TL · BARINEST</title>
 	<meta name="description" content={ogDesc} />
 	<meta property="og:type" content="website" />
-	<meta property="og:site_name" content="Hamkhooneh" />
+	<meta property="og:site_name" content="BARINEST" />
 	<meta property="og:title" content="{title} · {money(l.rent_share)} TL" />
 	<meta property="og:description" content={ogDesc} />
 	<meta property="og:url" content={url} />

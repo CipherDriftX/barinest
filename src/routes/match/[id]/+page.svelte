@@ -11,7 +11,7 @@
 	const moved = $derived(data.movedIn || form?.moved);
 </script>
 
-<svelte:head><title>{t('match.h1')} · Hamkhooneh</title></svelte:head>
+<svelte:head><title>{t('match.h1')} · BARINEST</title></svelte:head>
 
 <div class="wrap page">
 	<header class="hello">

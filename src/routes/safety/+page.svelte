@@ -3,7 +3,7 @@
 	import { t } from '#lib/t.ts';
 </script>
 
-<svelte:head><title>{t('safety.h1')} · Hamkhooneh</title></svelte:head>
+<svelte:head><title>{t('safety.h1')} · BARINEST</title></svelte:head>
 
 <div class="wrap stack page">
 	<h1>{t('safety.h1')}</h1>

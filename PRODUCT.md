@@ -38,7 +38,7 @@ WhatsApp groups (thousands of unread messages, agent spam) are where people read
 
 ## Brand Commitments
 
-- Name: Hamkhooneh (Persian for "housemate"), stage 1 only.
+- Name: BARINEST (from 2026-12-16; was Hamkhooneh, Persian for "housemate"). From Turkish barınmak (to dwell, take shelter) plus "nest". Tagline: "Find your place. Make it home." Strategy: ~/Desktop/BARINEST_Complete_Strategy.md. The domain barinest.com is not bought (Aryan, 2026-12-16).
 - Voice: plain, short sentences. Kind and calm, like a friend who has done this before. Never hype.
 - Look (Aryan, 2026-12-16, standing): proven patterns from apps students already use, not invented UI. Reference products: Airbnb (room page), Divar (the list as home), WhatsApp (inbox rows). "Steal like an artist, copy perfectly … something people use and it's perfectly working."
 
