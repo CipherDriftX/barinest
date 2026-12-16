@@ -423,6 +423,8 @@ export const en = {
 	'safety.rule_3': 'Agents and landlords who don’t live in the flat can’t post here.',
 	'safety.rule_4': 'Women-only rooms are checked on our side: men can’t send requests to them.',
 	'safety.badges_h': 'What each badge means',
+	'safety.badge_student': 'A person on our team checked a student certificate or student ID, then deleted the image. The badge shows what was checked and the date.',
+	'safety.badge_video': 'One of our team walked through the room on a video call with the host. The badge shows the date.',
 	'safety.report_h': 'Report something',
 	'safety.report_body': 'Every listing and every match has a report button. Two taps and it’s sent.',
 	'safety.emergency_h': 'Emergency numbers in Turkey',
@@ -512,6 +514,11 @@ export const en = {
 	'ops.dismiss': 'Dismiss',
 	'ops.no_reports': 'No open reports.',
 	'ops.no_docs': 'No documents waiting.',
+	'ops.fa_off': 'Persian post text is off until Aryan decides (PLAN open question 1).',
+	'ops.no_queue_listings': 'No active listings yet.',
+	'ops.time_first': 'Median hours to first request',
+	'ops.by_university': 'Listings by university',
+	'ops.by_group': 'Views by group',
 	'ops.forbidden': 'This page is for the Hamkhooneh team.'
 } as const;
 
