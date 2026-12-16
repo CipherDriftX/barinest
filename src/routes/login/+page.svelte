@@ -26,7 +26,7 @@
 			{#if why}<p class="lead">{t(why)}</p>{/if}
 
 			<div class="field">
-				<label for="phone">{t('login.phone')}</label>
+				<label for="phone">{data.via === 'telegram' ? t('login.phone_tg') : t('login.phone')}</label>
 				<!-- svelte-ignore a11y_autofocus -->
 				<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" autofocus required value={form?.phone ?? ''} aria-invalid={form?.error === 'phone'} aria-describedby="phone-hint phone-err" />
 				<span class="hint" id="phone-hint">{t('login.phone_hint')}</span>
@@ -52,12 +52,12 @@
 			</fieldset>
 
 			<p class="promise"><Icon name="lock" size={18} />{t('login.promise')}</p>
-			<button class="btn primary block" disabled={busy}><Icon name="whatsapp" size={20} />{t('login.send')}</button>
+			<button class="btn primary block" disabled={busy}>{#if data.via === 'whatsapp'}<Icon name="whatsapp" size={20} />{/if}{data.via === 'telegram' ? t('login.send_tg') : t('login.send')}</button>
 		</form>
 	{:else}
 		<form method="POST" action="?/verify&next={encodeURIComponent(data.next)}" class="stack sheet">
 			<h1>{t('login.code_h1')}</h1>
-			<p class="lead">{t('login.code_sent', { phone: form?.phone ?? '' })}</p>
+			<p class="lead">{data.via === 'telegram' ? t('login.code_sent_tg', { phone: form?.phone ?? '' }) : t('login.code_sent', { phone: form?.phone ?? '' })}</p>
 			<input type="hidden" name="phone" value={form?.phone} />
 			<div class="field">
 				<label for="code">{t('login.code')}</label>

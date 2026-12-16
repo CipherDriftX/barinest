@@ -2,6 +2,7 @@
 import { one, run, batch } from './db.ts';
 import { longId, sha256, otpCode, shortId } from './ids.ts';
 import { send, providerReady, devDelivery } from './notify.ts';
+import { gatewayReady, sendGatewayCode } from './gateway.ts';
 
 export type Gender = 'f' | 'm' | 'x';
 export type User = {
@@ -64,7 +65,10 @@ export async function startLogin(
 		const ago = (Date.now() - Date.parse(prevRow.sent_at)) / 1000;
 		if (ago < RESEND_AFTER_S) return { ok: false, error: 'wait', wait: Math.ceil(RESEND_AFTER_S - ago), phone };
 	}
-	if (!providerReady('whatsapp') && !devDelivery()) return { ok: false, error: 'no_channel', phone };
+	// WhatsApp when the Business account is set up; until then Telegram Gateway (same effort for
+	// the person: type the number, read the code in a notification, type it).
+	const viaGateway = !providerReady('whatsapp') && gatewayReady();
+	if (!providerReady('whatsapp') && !viaGateway && !devDelivery()) return { ok: false, error: 'no_channel', phone };
 	const code = otpCode();
 	const now = new Date();
 	// The resend wait is part of the write, so two quick taps can't send two codes.
@@ -80,6 +84,10 @@ export async function startLogin(
 		new Date(now.getTime() - RESEND_AFTER_S * 1000).toISOString()
 	);
 	if (!saved.changes) return { ok: false, error: 'wait', wait: RESEND_AFTER_S, phone };
+	if (viaGateway) {
+		if (!(await sendGatewayCode(phone, code, CODE_TTL_MIN * 60))) return { ok: false, error: 'no_channel', phone };
+		return { ok: true, resendIn: RESEND_AFTER_S, phone };
+	}
 	await send('whatsapp', phone, 'otp', `BARINEST code: ${code}. Never share it with anyone.`);
 	return { ok: true, resendIn: RESEND_AFTER_S, phone };
 }
