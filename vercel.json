@@ -1,0 +1,5 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"framework": "sveltekit",
+	"crons": [{ "path": "/api/cron/nudge", "schedule": "0 7 * * *" }]
+}

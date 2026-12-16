@@ -4,7 +4,7 @@ Rooms and flatmates for students in Istanbul. Every room says whether you can re
 
 ## Run it
 
-Needs Node 22.17 or newer (uses the built-in `node:sqlite`).
+Needs Node 22.17 or newer. The database is SQLite through libSQL: a local file in development and tests, Turso in production. Photos are stored in the same database.
 
 ```sh
 npm install
@@ -13,16 +13,28 @@ npm test                    # unit tests: safety rules, i18n parity, group post 
 npm run test:e2e            # builds, then runs the Definition of Done scenarios on a fresh DB
 ```
 
-Production:
+### Production on Vercel
+
+The build switches to `@sveltejs/adapter-vercel` when `VERCEL=1` is set, which Vercel does. Functions run in `fra1` (Frankfurt).
+
+1. In the Vercel project, open Storage and connect a Turso database in Frankfurt (`aws-eu-central-1`). This sets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. Give Production and Preview separate databases, so a preview can't write into real data.
+2. Set `CRON_SECRET` (any long random string) and `OPERATOR_PHONES`. Once the Meta account exists, also set `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` and `WHATSAPP_OTP_TEMPLATE`.
+3. Deploy. The schema is created on the first request. `vercel.json` runs the 48 h host nudge once a day.
+
+Never set `DEV_OUTBOX=1` on a public deployment: it shows login codes in the operator console. Without a WhatsApp account, production refuses to send login codes instead of pretending, so nobody can log in until it exists.
+
+Request bodies are capped at 4.5 MB on Vercel. Phones shrink photos before upload (`src/lib/shrink.ts`), and the e2e tests run with the same cap.
+
+### Production on a plain Node server
 
 ```sh
 npm run build
-DATA_DIR=/var/lib/hamkhooneh ORIGIN=https://your.host BODY_SIZE_LIMIT=64M \
+DATA_DIR=/var/lib/hamkhooneh ORIGIN=https://your.host BODY_SIZE_LIMIT=4500000 \
 OPERATOR_PHONES=+90... WHATSAPP_TOKEN=... WHATSAPP_PHONE_ID=... WHATSAPP_OTP_TEMPLATE=... \
 node build
 ```
 
-`DATA_DIR` holds the SQLite file and uploaded photos, so it needs a persistent disk. Without a WhatsApp account, production refuses to send login codes instead of pretending. For a staging run, `DEV_OUTBOX=1` puts codes in the operator console.
+Without `TURSO_DATABASE_URL`, the database is a file in `DATA_DIR`, which then needs a persistent disk. The nudge runs hourly in the process.
 
 ## Layout
 

@@ -11,8 +11,8 @@ import { sendRequest, decide, matchFor, DAILY_LIMIT, block, outgoing } from '../
 process.env.NODE_ENV = 'test';
 const ORIGIN = 'http://test.local';
 
-beforeEach(() => {
-	useDb(openDb(':memory:'));
+beforeEach(async () => {
+	useDb(await openDb(':memory:'));
 });
 
 let n = 0;

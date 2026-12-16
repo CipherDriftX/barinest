@@ -71,15 +71,17 @@ export async function alertNewListing(l: Listing, origin: string): Promise<numbe
 	return sent;
 }
 
-// Runs hourly: one gentle nudge per request, after 48 h without an answer.
+// Runs from a daily cron on Vercel (hourly on a plain Node server): one gentle nudge per request,
+// after 48 h without an answer.
 export async function nudgeHosts(origin: string): Promise<number> {
 	const rows = await all(`SELECT r.id, u.phone, u.lang, su.first_name FROM requests r JOIN listings l ON l.id = r.listing_id
 			 JOIN users u ON u.id = l.user_id JOIN users su ON su.id = r.from_user
 			 WHERE r.status IN ('sent','seen') AND r.nudged_at IS NULL AND r.created_at < datetime('now','-48 hours')`) as { id: string; phone: string; lang: string; first_name: string }[];
 	for (const r of rows) {
 		const text = r.lang === 'tr' ? `${r.first_name} 2 gündür cevabını bekliyor. Tek dokunuşla cevap ver: ${origin}/requests` : `${r.first_name} has waited 2 days for your answer. Answer in one tap: ${origin}/requests`;
+		// Claim the nudge before sending, so two runs at once can't send it twice.
+		if (!(await run("UPDATE requests SET nudged_at = datetime('now') WHERE id = ? AND nudged_at IS NULL", r.id)).changes) continue;
 		await send('whatsapp', r.phone, 'nudge', text);
-		await run("UPDATE requests SET nudged_at = datetime('now') WHERE id = ?", r.id);
 	}
 	return rows.length;
 }

@@ -6,7 +6,9 @@ import { longId } from '#lib/server/ids.ts';
 import { nudgeHosts } from '#lib/server/alerts.ts';
 
 export const init: ServerInit = async () => {
-	// One gentle nudge per request after 48 h without an answer (P9).
+	// One gentle nudge per request after 48 h without an answer (P9). Serverless functions don't
+	// stay alive between requests, so on Vercel a daily cron calls /api/cron/nudge instead.
+	if (process.env.VERCEL) return;
 	const origin = process.env.ORIGIN ?? 'http://localhost:3000';
 	setInterval(() => void nudgeHosts(origin).catch((e) => console.error('nudge', e)), 3_600_000).unref();
 };
