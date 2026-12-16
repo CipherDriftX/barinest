@@ -11,14 +11,14 @@
 	<h1>{t('guide.h1')}</h1>
 	<p class="lead">{t('guide.lead')}</p>
 
-	<section class="card stack">
+	<section class="section stack">
 		<h2>{t('guide.address_h')}</h2>
 		<p>{t('guide.address_1')}</p>
 		<p>{t('guide.address_2')}</p>
 		<p class="notice"><Icon name="info-circle" />{t('guide.address_3')}</p>
 	</section>
 
-	<section class="card stack" id="closed">
+	<section class="section stack" id="closed">
 		<h2>{t('guide.closed_h')}</h2>
 		<form method="GET" action="#closed" class="row check">
 			<label class="sr" for="d">{t('guide.closed_check')}</label>
@@ -36,13 +36,13 @@
 		{/if}
 	</section>
 
-	<section class="card stack">
+	<section class="section stack">
 		<h2>{t('guide.deadlines_h')}</h2>
 		<p>{t('guide.deadlines_1')}</p>
 		<p>{t('guide.deadlines_2')}</p>
 	</section>
 
-	<section class="card stack">
+	<section class="section stack">
 		<h2>{t('guide.official_h')}</h2>
 		<ul class="plain">
 			<li><a href="https://e-ikamet.goc.gov.tr" rel="noopener" target="_blank">e-İkamet (goc.gov.tr)</a></li>
@@ -51,7 +51,7 @@
 		</ul>
 	</section>
 
-	<section class="card stack">
+	<section class="section stack">
 		<h2>{t('guide.outcomes_h')}</h2>
 		<p class="muted">{t('guide.outcomes_none')}</p>
 	</section>

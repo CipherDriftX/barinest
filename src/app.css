@@ -21,29 +21,30 @@
 
 :root {
 	color-scheme: light;
-	--paper: #f4f0e6;
-	--paper-2: #ebe5d6;
-	--card: #fffcf5;
-	--line: #d9cfbb;
-	--line-strong: #b9ad95;
-	--ink: #1c1a16;
-	--ink-2: #4f493e;
-	--ink-3: #655e51;
+	/* Bosphorus grey-blue ground, white cards, and the ferry life-ring orange for the one action. */
+	--paper: #edf1f2;
+	--paper-2: #e1e8ea;
+	--card: #ffffff;
+	--line: #cdd6d9;
+	--line-strong: #9badb3;
+	--ink: #121a1e;
+	--ink-2: #3c4a52;
+	--ink-3: #52616a;
 	--act: #b8380f;
 	--act-ink: #ffffff;
-	--act-hover: #9a2e0b;
-	--act-soft: #f8e3d8;
-	--ok: #1c6638;
-	--ok-soft: #e1efe3;
-	--warn-ink: #6e4600;
-	--warn-bg: #fbefcf;
-	--warn-line: #e5c675;
+	--act-hover: #982d0a;
+	--act-soft: #fbe5da;
+	--ok: #17663a;
+	--ok-soft: #e0f0e5;
+	--warn-ink: #6b4500;
+	--warn-bg: #fcf0d2;
+	--warn-line: #e3c572;
 	--bad: #a31d1d;
-	--bad-soft: #f8e1dd;
-	--teal: #0d5c63;
-	--teal-soft: #ddeeed;
+	--bad-soft: #f9e2de;
+	--teal: #0b5560;
+	--teal-soft: #dbedef;
 	--focus: #1d4ed8;
-	--shadow: 0 1px 2px rgb(60 45 20 / 0.06), 0 6px 18px -8px rgb(60 45 20 / 0.18);
+	--shadow: 0 1px 2px rgb(18 26 30 / 0.06), 0 6px 18px -8px rgb(18 26 30 / 0.2);
 	--r-s: 8px;
 	--r-m: 14px;
 	--r-l: 22px;
@@ -57,14 +58,14 @@
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
 		color-scheme: dark;
-		--paper: #14120f;
-		--paper-2: #1b1814;
-		--card: #1f1c17;
-		--line: #3a342a;
-		--line-strong: #574e40;
-		--ink: #f2ede3;
-		--ink-2: #cfc6b5;
-		--ink-3: #b2a893;
+		--paper: #0e1417;
+		--paper-2: #141c20;
+		--card: #172126;
+		--line: #29363c;
+		--line-strong: #44545b;
+		--ink: #eef3f4;
+		--ink-2: #c2cdd1;
+		--ink-3: #9eadb3;
 		--act: #ff7a45;
 		--act-ink: #1a0b04;
 		--act-hover: #ff946a;
@@ -129,9 +130,13 @@ h3 {
 	font-size: 1.05rem;
 	font-weight: 700;
 }
+p,
+li,
+dd {
+	text-wrap: pretty;
+}
 p {
 	margin: 0;
-	text-wrap: pretty;
 }
 a {
 	color: inherit;
