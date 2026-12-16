@@ -2,6 +2,7 @@
 import { one, run, batch } from './db.ts';
 import { longId, sha256, otpCode, shortId } from './ids.ts';
 import { send, providerReady, devDelivery } from './notify.ts';
+import { tgReady, linkedChat, newLoginToken, sendLoginCode, botLink } from './telegram.ts';
 
 export type Gender = 'f' | 'm' | 'x';
 export type User = {
@@ -38,7 +39,7 @@ export function normalizePhone(raw: string): string | null {
 }
 
 export type StartResult =
-	| { ok: true; resendIn: number }
+	| { ok: true; resendIn: number; channel: 'whatsapp' | 'telegram'; tgLink?: string; tgSent?: boolean }
 	| { ok: false; error: 'phone' | 'name' | 'gender' | 'wait' | 'no_channel'; wait?: number };
 
 export async function startLogin(
@@ -62,7 +63,11 @@ export async function startLogin(
 		const ago = (Date.now() - Date.parse(prevRow.sent_at)) / 1000;
 		if (ago < RESEND_AFTER_S) return { ok: false, error: 'wait', wait: Math.ceil(RESEND_AFTER_S - ago), phone };
 	}
-	if (!providerReady('whatsapp') && !devDelivery()) return { ok: false, error: 'no_channel', phone };
+	// WhatsApp Business can't reach +98 numbers (Meta; Twilio 63058), so those go through Telegram,
+	// and so does everyone while the WhatsApp account isn't set up.
+	const viaTelegram = tgReady() && (phone.startsWith('+98') || !providerReady('whatsapp'));
+	if (!viaTelegram && phone.startsWith('+98') && !devDelivery()) return { ok: false, error: 'no_channel', phone };
+	if (!viaTelegram && !providerReady('whatsapp') && !devDelivery()) return { ok: false, error: 'no_channel', phone };
 	const code = otpCode();
 	const now = new Date();
 	// The resend wait is part of the write, so two quick taps can't send two codes.
@@ -78,8 +83,13 @@ export async function startLogin(
 		new Date(now.getTime() - RESEND_AFTER_S * 1000).toISOString()
 	);
 	if (!saved.changes) return { ok: false, error: 'wait', wait: RESEND_AFTER_S, phone };
+	if (viaTelegram) {
+		const chat = await linkedChat(phone);
+		if (chat && (await sendLoginCode(phone, chat, pending.lang ?? 'en'))) return { ok: true, resendIn: RESEND_AFTER_S, phone, channel: 'telegram', tgSent: true };
+		return { ok: true, resendIn: RESEND_AFTER_S, phone, channel: 'telegram', tgLink: botLink(await newLoginToken(phone)) };
+	}
 	await send('whatsapp', phone, 'otp', `BARINEST code: ${code}. Never share it with anyone.`);
-	return { ok: true, resendIn: RESEND_AFTER_S, phone };
+	return { ok: true, resendIn: RESEND_AFTER_S, phone, channel: 'whatsapp' };
 }
 
 export type VerifyResult = { ok: true; user: User; session: string; isNew: boolean } | { ok: false; error: 'code' | 'expired' | 'locked' | 'banned' };

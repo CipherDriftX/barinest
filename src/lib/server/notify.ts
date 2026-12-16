@@ -3,12 +3,14 @@
 // with status 'dev' so a developer or test can read it. In production without a provider,
 // nothing pretends to send: callers get `false` and must tell the user.
 import { one, run } from './db.ts';
+import { tgReady, linkedChat, sendTelegramText } from './telegram.ts';
 
 export type Channel = 'whatsapp' | 'telegram' | 'email';
 
 export function providerReady(channel: Channel): boolean {
 	if (channel === 'whatsapp') return Boolean(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_ID);
-	// Telegram and email senders don't exist yet; never mark their messages as sent.
+	if (channel === 'telegram') return tgReady();
+	// The email sender doesn't exist yet; never mark its messages as sent.
 	return false;
 }
 
@@ -22,6 +24,17 @@ export function channelsAvailable(): Channel[] {
 }
 
 export async function send(channel: Channel, to: string, kind: string, body: string): Promise<boolean> {
+	// A phone WhatsApp can't reach (+98), or any phone while WhatsApp isn't set up, gets the message
+	// in its linked Telegram chat instead.
+	if (channel === 'whatsapp' && tgReady() && (to.startsWith('+98') || !providerReady('whatsapp'))) {
+		const chat = await linkedChat(to);
+		if (chat) {
+			const info = await run('INSERT INTO outbox (channel, to_addr, kind, body, status) VALUES (?, ?, ?, ?, ?)', 'telegram', to, kind, body, 'queued');
+			const ok = await sendTelegramText(chat, body).catch(() => false);
+			await run(ok ? "UPDATE outbox SET status='sent', sent_at=datetime('now') WHERE id=?" : "UPDATE outbox SET status='failed' WHERE id=?", info.lastId);
+			return ok;
+		}
+	}
 	const ready = providerReady(channel);
 	if (!ready && !devDelivery()) return false;
 	const info = await run('INSERT INTO outbox (channel, to_addr, kind, body, status) VALUES (?, ?, ?, ?, ?)', channel, to, kind, body, ready ? 'queued' : 'dev');
