@@ -5,28 +5,38 @@
 	const what = $derived(page.error?.message);
 </script>
 
-<div class="wrap stack page">
+<!-- Every error says what happened in one line and offers one way back (D4). -->
+<div class="wrap page err-page">
+	<span class="ill"><Icon name={page.status === 404 ? 'search' : 'alert-triangle'} size={28} /></span>
 	{#if page.status === 404 && what === 'listing'}
 		<h1>{t('listing.removed_h')}</h1>
-		<p>{t('listing.no_similar')}</p>
-		<a class="btn primary block" href="/find">{t('requests.find')}</a>
-		<a class="btn secondary block" href="/alerts"><Icon name="bell" size={18} />{t('find.empty_alerts')}</a>
+		<p class="muted">{t('error.listing_body')}</p>
+		<a class="btn primary block" href="/">{t('room.other_rooms')}</a>
 	{:else if page.status === 404 && what === 'match'}
 		<h1>{t('match.not_found')}</h1>
 		<a class="btn primary block" href="/requests">{t('requests.h1')}</a>
 	{:else if page.status === 403}
 		<h1>{t('ops.forbidden')}</h1>
-		<a class="btn primary block" href="/">Hamkhooneh</a>
+		<a class="btn primary block" href="/">{t('room.other_rooms')}</a>
 	{:else}
 		<h1>{page.status === 404 ? t('request.err_not_found') : t('common.error_generic')}</h1>
-		<a class="btn primary block" href="/find">{t('requests.find')}</a>
-		<a class="link" href="/">Hamkhooneh</a>
+		<a class="btn primary block" href="/">{t('room.other_rooms')}</a>
 	{/if}
 </div>
 
 <style>
-	.page {
-		padding-top: 28px;
-		--gap: 14px;
+	.err-page {
+		display: grid;
+		gap: 14px;
+		justify-items: start;
+		padding-top: 40px;
+	}
+	.ill {
+		width: 56px;
+		height: 56px;
+		border-radius: 50%;
+		background: var(--bg-2);
+		display: grid;
+		place-items: center;
 	}
 </style>

@@ -164,7 +164,7 @@ export const tr: Record<Key, string> = {
 	'login.gender': 'Sen',
 	'login.gender_f': 'Kadın',
 	'login.gender_m': 'Erkek',
-	'login.gender_x': 'Diğer veya belirtmek istemiyorum',
+	'login.gender_x': 'Diğer',
 	'login.gender_why': 'Soruyoruz çünkü sadece kadınlara açık odaları biz kontrol ediyoruz.',
 	'login.existing': 'Daha önce kayıt oldun mu? Sadece numaranı yaz.',
 	'login.promise': 'İkiniz de kabul edene kadar numaran hiç kimseye gösterilmez.',
@@ -593,5 +593,9 @@ export const tr: Record<Key, string> = {
 	'me.filled': 'Dolu',
 	'me.guide_ikamet': 'İkamet rehberi',
 	'me.guide_safety': 'Güvende kalmak',
-	'me.delete_type': 'Onaylamak için DELETE yaz.'
+	'me.delete_type': 'Onaylamak için DELETE yaz.',
+
+	// redesign v2
+	'error.listing_body': 'İlan sahibi kaldırdı ya da oda doldu. Diğer odalar hâlâ açık.',
+	'guide.see_rooms': 'İkamet alınabilen odalara bak'
 };

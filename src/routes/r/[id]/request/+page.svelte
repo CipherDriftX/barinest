@@ -26,8 +26,10 @@
 		<a class="link back" href="/r/{l.id}"><Icon name="arrow-left" size={18} />{t('listing.room_in', { district: l.district })} · {money(l.rent_share)} TL</a>
 		<h1>{t('request.h1', { name: l.host })}</h1>
 		{#if blocked && blocked !== 'intro'}
-			<p class="notice bad" role="alert"><Icon name="alert-triangle" size={18} /><span>{t(`request.err_${blocked}` as Key, { max: data.max })}</span></p>
-			<a class="btn block" href="/">{t('room.other_rooms')}</a>
+			<div class="blocked">
+				<p class="notice bad" role="alert"><Icon name="alert-triangle" size={18} /><span>{t(`request.err_${blocked}` as Key, { max: data.max })}</span></p>
+				<a class="btn primary block" href="/">{t('room.other_rooms')}</a>
+			</div>
 		{:else}
 			<form method="POST" class="form with-bar">
 				<div class="field">
@@ -53,7 +55,8 @@
 	h1 {
 		margin: 4px 0 20px;
 	}
-	.form {
+	.form,
+	.blocked {
 		display: grid;
 		gap: 16px;
 	}
@@ -61,7 +64,7 @@
 		display: flex;
 		gap: 8px;
 		color: var(--ok);
-		font-weight: 600;
+		font-weight: 500;
 	}
 	.promise :global(svg) {
 		flex: none;

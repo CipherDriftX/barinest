@@ -4,7 +4,7 @@
 </script>
 
 {#if name === 'whatsapp'}
-	<svg width={size} height={size} viewBox="0 0 24 24" fill="#25D366" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}><path d={WHATSAPP_PATH} /></svg>
+	<svg class="wa-mark" width={size} height={size} viewBox="0 0 24 24" fill="#25D366" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}><path d={WHATSAPP_PATH} /></svg>
 {:else}
 	<svg
 		width={size}

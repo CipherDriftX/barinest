@@ -171,7 +171,7 @@ export const en = {
 	'login.gender': 'You are',
 	'login.gender_f': 'Woman',
 	'login.gender_m': 'Man',
-	'login.gender_x': 'Other or prefer not to say',
+	'login.gender_x': 'Other',
 	'login.gender_why': 'We ask because women-only rooms are checked on our side.',
 	'login.existing': 'Signed up before? Just enter your number.',
 	'login.promise': 'Your number is never shown to anyone until you both accept.',
@@ -612,7 +612,11 @@ export const en = {
 	'me.filled': 'Filled',
 	'me.guide_ikamet': 'Ikamet guide',
 	'me.guide_safety': 'Staying safe',
-	'me.delete_type': 'Type DELETE to confirm.'
+	'me.delete_type': 'Type DELETE to confirm.',
+
+	// redesign v2
+	'error.listing_body': 'The host took it down or it was filled. Other rooms are still open.',
+	'guide.see_rooms': 'See rooms with ikamet'
 } as const;
 
 export type Key = keyof typeof en;
