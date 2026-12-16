@@ -1,136 +1,210 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
-	import { t } from '#lib/t.ts';
+	import ListingCard from '#lib/components/ListingCard.svelte';
+	import { t, money } from '#lib/t.ts';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
-	const doors = [
-		{ href: '/find', title: 'home.need', sub: 'home.need_sub', icon: 'search' },
-		{ href: '/post', title: 'home.have', sub: 'home.have_sub', icon: 'door' },
-		{ href: '/post?kind=team', title: 'home.team', sub: 'home.team_sub', icon: 'users' }
-	] as const;
+	const f = $derived(data.filters);
+	let sheet: HTMLDialogElement | undefined = $state();
+	const open = () => sheet?.showModal();
 </script>
 
-<div class="wrap">
-	<section class="hero">
-		<h1>{t('home.h1')}</h1>
-		<p class="lead">{t('home.lead')}</p>
-		{#if data.proof}<p class="proof num">{t('home.proof', { n: data.proof })}</p>{/if}
-	</section>
+<svelte:head>
+	<title>{t('meta.title')}</title>
+	<meta property="og:title" content={t('meta.title')} />
+	<meta property="og:description" content={t('meta.description')} />
+</svelte:head>
 
-	<nav class="doors" aria-label={t('nav.main')}>
-		{#each doors as d, i (d.href)}
-			<a class="door" class:first={i === 0} href={d.href}>
-				<span class="ic"><Icon name={d.icon} size={24} /></span>
-				<span class="txt">
-					<strong>{t(d.title)}</strong>
-					<span>{t(d.sub)}</span>
-				</span>
-				<Icon name="chevron-right" size={20} />
-			</a>
-		{/each}
-	</nav>
+<div class="wrap page">
+	<h1>{t('rooms.h1')}</h1>
+	<p class="lede">{t('rooms.lede')}</p>
 
-	<section class="guides">
-		<h2 class="h">{t('home.guides')}</h2>
-		<a href="/ikamet"><Icon name="file-certificate" />{t('home.guide_ikamet')}</a>
-		<a href="/safety"><Icon name="shield-check" />{t('home.guide_safety')}</a>
-	</section>
+	{#if data.total > 0}
+		<div class="chips" role="group" aria-label={t('rooms.filters')}>
+			<button type="button" class="fchip" class:on={data.active > 0} onclick={open} aria-haspopup="dialog">
+				<Icon name="adjustments-horizontal" size={16} />{t('rooms.filters')}{#if data.active}<span class="n num">{data.active}</span>{/if}
+			</button>
+			<button type="button" class="fchip" class:on={f.district} onclick={open} aria-haspopup="dialog">
+				<Icon name="map-pin" size={16} />{f.district ?? t('rooms.area_any')}<Icon name="chevron-down" size={16} />
+			</button>
+			<button type="button" class="fchip" class:on={f.budget} onclick={open} aria-haspopup="dialog">
+				{f.budget ? t('rooms.max_n', { n: money(f.budget) }) : t('rooms.max')}<Icon name="chevron-down" size={16} />
+			</button>
+		</div>
+	{/if}
+
+	{#if data.fits.length}
+		<p class="count muted small" aria-live="polite">{data.fits.length === 1 ? t('rooms.count_one') : t('rooms.count', { n: data.fits.length })}</p>
+		<ul class="list">
+			{#each data.fits as l, i (l.id)}<li><ListingCard {l} eager={i === 0} /></li>{/each}
+		</ul>
+	{:else if data.total === 0}
+		<div class="empty">
+			<span class="ill"><Icon name="home" size={32} /></span>
+			<h2>{t('rooms.none_h')}</h2>
+			<p class="muted">{t('rooms.none_body')}</p>
+			<a class="btn primary block" href="/post">{t('rooms.post')}</a>
+			<a class="link" href="/ikamet">{t('rooms.guide')}</a>
+		</div>
+	{:else}
+		<div class="empty">
+			<h2>{t('rooms.nofit_h')}</h2>
+			<a class="btn block" href="/">{t('rooms.clear')}</a>
+		</div>
+		{#if data.near.length}
+			<h2 class="near-h">{t('rooms.nofit_body')}</h2>
+			<ul class="list">
+				{#each data.near as l (l.id)}<li><ListingCard {l} misses={l.misses} /></li>{/each}
+			</ul>
+		{/if}
+	{/if}
 </div>
 
+<dialog class="sheet" id="filters" bind:this={sheet} aria-labelledby="filters-h">
+	<form method="GET" action="/" class="sheet-body">
+		<div class="sheet-top">
+			<h2 id="filters-h">{t('rooms.filters')}</h2>
+			<button type="button" class="x" onclick={() => sheet?.close()} aria-label={t('common.close')}><Icon name="x" size={22} /></button>
+		</div>
+		<div class="field">
+			<label for="f-area">{t('rooms.area')}</label>
+			<select id="f-area" name="near" value={f.district ? 'd:' + f.district : ''}>
+				<option value="">{t('rooms.area_any')}</option>
+				{#each data.districts as d (d)}<option value={'d:' + d}>{d}</option>{/each}
+			</select>
+		</div>
+		<div class="field">
+			<label for="f-budget">{t('rooms.max_label')}</label>
+			<input id="f-budget" name="budget" type="number" inputmode="numeric" min="0" step="500" value={f.budget ?? ''} />
+		</div>
+		<ul class="rows">
+			<li>
+				<label class="switch">
+					<span>{t('rooms.ikamet')}<small>{t('rooms.ikamet_sub')}</small></span>
+					<input type="checkbox" name="ikamet" value="1" checked={Boolean(f.ikamet_ready)} />
+				</label>
+			</li>
+			<li>
+				<label class="switch">
+					<span>{t('rooms.women')}<small>{t('rooms.women_sub')}</small></span>
+					<input type="checkbox" name="women" value="1" checked={Boolean(f.women_only)} />
+				</label>
+			</li>
+		</ul>
+		<div class="sheet-actions">
+			<a class="link" href="/">{t('rooms.clear')}</a>
+			<button class="btn primary">{t('rooms.show')}</button>
+		</div>
+	</form>
+</dialog>
+
 <style>
-	.hero {
-		padding: 28px 0 22px;
+	h1 {
+		margin-top: 8px;
 	}
-	.hero h1 {
-		font-size: clamp(2rem, 8.6vw, 3.1rem);
-		max-width: 15ch;
+	.lede {
+		margin-top: 6px;
 	}
-	.lead {
-		margin-top: 14px;
-		font-size: 1.08rem;
-		color: var(--ink-2);
-		max-width: 36ch;
-	}
-	.proof {
-		margin-top: 12px;
-		font-weight: 700;
-		color: var(--ok);
-	}
-	.doors {
-		display: grid;
-		gap: 10px;
-	}
-	.door {
+	.chips {
 		display: flex;
+		gap: 8px;
+		margin: 16px calc(-1 * var(--gutter)) 0;
+		padding: 0 var(--gutter) 2px;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.fchip {
+		display: inline-flex;
 		align-items: center;
-		gap: 14px;
-		padding: 18px 16px;
-		min-height: 76px;
-		border-radius: var(--r-l);
-		background: var(--card);
-		border: 1.5px solid var(--line);
-		text-decoration: none;
-		transition:
-			transform 180ms var(--ease),
-			border-color 180ms var(--ease);
+		gap: 6px;
+		min-height: 40px;
+		padding: 0 14px;
+		border-radius: 999px;
+		border: 1px solid var(--field);
+		background: var(--bg);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		white-space: nowrap;
+		cursor: pointer;
 	}
-	.door:hover {
-		transform: translateY(-2px);
-		border-color: var(--line-strong);
+	.fchip.on {
+		border-color: var(--ink);
+		box-shadow: inset 0 0 0 1px var(--ink);
 	}
-	.door:active {
-		transform: translateY(0);
+	.fchip .n {
+		background: var(--ink);
+		color: var(--bg);
+		border-radius: 999px;
+		min-width: 20px;
+		height: 20px;
+		font-size: 0.75rem;
+		display: inline-grid;
+		place-items: center;
+		padding: 0 6px;
 	}
-	.door.first {
-		background: var(--act);
-		border-color: var(--act);
-		color: var(--act-ink);
+	.count {
+		margin-top: 16px;
 	}
-	.door.first .txt span {
-		color: inherit;
-		opacity: 0.88;
+	.list {
+		list-style: none;
+		margin: 12px 0 0;
+		padding: 0;
+		display: grid;
+		gap: 28px;
 	}
-	.ic {
-		width: 44px;
-		height: 44px;
-		border-radius: 12px;
+	.empty {
+		margin-top: 32px;
+		display: grid;
+		gap: 12px;
+		justify-items: start;
+	}
+	.empty .ill {
+		width: 56px;
+		height: 56px;
+		border-radius: 50%;
+		background: var(--bg-2);
 		display: grid;
 		place-items: center;
-		background: var(--paper-2);
-		flex: none;
 	}
-	.door.first .ic {
-		background: rgb(255 255 255 / 0.16);
+	.near-h {
+		margin-top: 32px;
+		font-size: 1.0625rem;
 	}
-	.txt {
-		flex: 1;
+	.sheet-body {
+		padding: 8px var(--gutter) calc(16px + env(safe-area-inset-bottom));
 		display: grid;
-		gap: 2px;
+		gap: 16px;
 	}
-	.txt strong {
-		font: 750 1.1rem/1.2 var(--display);
-	}
-	.txt span {
-		font-size: 0.92rem;
-		color: var(--ink-3);
-	}
-	.guides {
-		margin-top: 30px;
-		display: grid;
-		gap: 2px;
-	}
-	.h {
-		font-size: 0.95rem;
-		color: var(--ink-3);
-		font-family: var(--body);
-		font-weight: 650;
-		margin-bottom: 6px;
-	}
-	.guides a {
+	.sheet-top {
 		display: flex;
 		align-items: center;
-		gap: 10px;
+		justify-content: space-between;
 		min-height: 48px;
-		font-weight: 600;
+		border-bottom: 1px solid var(--line);
+		margin: 0 calc(-1 * var(--gutter));
+		padding: 0 var(--gutter);
+	}
+	.x {
+		background: none;
+		border: 0;
+		min-width: 44px;
+		min-height: 44px;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		margin-right: -10px;
+	}
+	.sheet-actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		border-top: 1px solid var(--line);
+		margin: 0 calc(-1 * var(--gutter));
+		padding: 12px var(--gutter) 0;
+	}
+	.sheet-actions .btn {
+		flex: 1;
+		max-width: 220px;
 	}
 </style>
