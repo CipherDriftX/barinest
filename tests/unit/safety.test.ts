@@ -170,3 +170,8 @@ test('deleting an account removes its rows even without foreign-key cascades', a
 		assert.equal(((await one(`SELECT COUNT(*) AS n FROM ${t} WHERE ${col} = ?`, host.id)) as { n: number }).n, 0, t);
 	assert.equal(((await one('SELECT COUNT(*) AS n FROM requests WHERE listing_id = ?', id)) as { n: number }).n, 0, 'requests');
 });
+
+test('only Turkish (+90) numbers can sign in for now', async () => {
+	assert.deepEqual(await startLogin('+989121234567', { first_name: 'Sara', gender: 'f' }), { ok: false, error: 'phone_tr', phone: '+989121234567' });
+	assert.equal((await startLogin('0532 765 43 21', { first_name: 'Sara', gender: 'f' })).ok, true);
+});

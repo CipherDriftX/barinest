@@ -58,7 +58,7 @@ export async function signup(page: Page, opts: { phone: string; name: string; ge
 	const g = page.locator(`input[name=gender][value=${opts.gender}]`);
 	if (taps) await taps.tap(page, g.locator('xpath=..'));
 	else await g.check();
-	const send = page.getByRole('button', { name: 'Get my code' });
+	const send = page.getByRole('button', { name: /WhatsApp/ });
 	if (taps) await taps.tap(page, send);
 	else await send.click();
 	await page.waitForSelector('#code');
@@ -72,7 +72,7 @@ export async function login(page: Page, phone: string, next: string) {
 	sql('DELETE FROM otp WHERE phone = ?', phone); // skip the 30 s resend wait between test steps
 	await page.goto('/login?next=' + encodeURIComponent(next));
 	await page.fill('#phone', phone);
-	await page.getByRole('button', { name: 'Get my code' }).click();
+	await page.getByRole('button', { name: /WhatsApp/ }).click();
 	await page.waitForSelector('#code');
 	await page.fill('#code', lastCode(phone));
 	await page.waitForURL((u) => !u.pathname.startsWith('/login'));

@@ -16,11 +16,7 @@ function safeNext(n: string | null): string {
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	if (locals.user) redirect(303, safeNext(url.searchParams.get('next')));
-	const wa = providerReady('whatsapp');
-	const tg = providerReady('telegram');
-	// The hint names the app the code will really come through (auth.ts startLogin picks it).
-	const via = wa && tg ? 'both' : tg ? 'telegram' : 'whatsapp';
-	return { next: safeNext(url.searchParams.get('next')), devCodes: !wa, via };
+	return { next: safeNext(url.searchParams.get('next')), devCodes: !providerReady('whatsapp') };
 };
 
 export const actions: Actions = {
@@ -32,7 +28,7 @@ export const actions: Actions = {
 		const fromCode = f.get('from') === 'code';
 		const r = await startLogin(phone, { first_name, gender, lang: locals.lang });
 		if (!r.ok) return fail(400, { step: fromCode && r.error === 'wait' ? ('code' as const) : ('phone' as const), error: r.error, wait: r.wait ?? 0, phone: r.phone ?? phone, first_name, gender, resendIn: r.wait ?? 0 });
-		return { step: 'code' as const, phone: r.phone!, resendIn: r.resendIn, channel: r.channel, tgLink: r.tgLink ?? null, tgSent: Boolean(r.tgSent) };
+		return { step: 'code' as const, phone: r.phone!, resendIn: r.resendIn };
 	},
 	verify: async ({ request, cookies, url }) => {
 		const f = await request.formData();
