@@ -89,7 +89,7 @@
 		display: flex;
 		gap: 10px;
 		align-items: flex-start;
-		font-weight: 600;
+		font-weight: 500;
 		color: var(--ok);
 	}
 	.promise :global(svg) {
@@ -110,10 +110,6 @@
 		gap: 8px;
 	}
 	.seg {
-		grid-auto-flow: row;
-		grid-template-columns: 1fr 1fr;
-	}
-	.seg .choice:last-child {
-		grid-column: 1 / -1;
+		grid-template-columns: repeat(3, 1fr);
 	}
 </style>

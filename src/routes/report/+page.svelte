@@ -25,7 +25,7 @@
 	{:else if !data.ok}
 		<h1>{t('report.h1')}</h1>
 		<p>{t('request.err_not_found')}</p>
-		<a class="btn primary block" href="/find">{t('requests.find')}</a>
+		<a class="btn primary block" href="/">{t('room.other_rooms')}</a>
 	{:else}
 		<h1>{t('report.why')}</h1>
 		<form method="POST" action="?/send&{page.url.searchParams}" class="reasons">

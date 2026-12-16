@@ -5,12 +5,12 @@ import { providerReady } from '#lib/server/notify.ts';
 
 // Only same-origin paths: '/\\evil.com' and '//evil.com' resolve to another origin and are refused.
 function safeNext(n: string | null): string {
-	if (!n || !n.startsWith('/')) return '/find';
+	if (!n || !n.startsWith('/')) return '/';
 	try {
 		const u = new URL(n, 'http://h.invalid');
-		return u.origin === 'http://h.invalid' ? u.pathname + u.search : '/find';
+		return u.origin === 'http://h.invalid' ? u.pathname + u.search : '/';
 	} catch {
-		return '/find';
+		return '/';
 	}
 }
 

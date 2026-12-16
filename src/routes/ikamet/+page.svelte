@@ -26,7 +26,7 @@
 				<option value="" disabled>{t('guide.closed_pick')}</option>
 				{#each data.districts as d (d)}<option value={d}>{d}</option>{/each}
 			</select>
-			<button class="btn secondary">{t('guide.closed_check')}</button>
+			<button class="btn">{t('guide.closed_check')}</button>
 		</form>
 		{#if data.checked}
 			<p class="notice" class:ok={!data.checked.closed} role="status">
@@ -56,7 +56,7 @@
 		<p class="muted">{t('guide.outcomes_none')}</p>
 	</section>
 
-	<a class="btn primary block" href="/find?ikamet=1">{t('home.need')}</a>
+	<a class="btn primary block" href="/?ikamet=1">{t('guide.see_rooms')}</a>
 </div>
 
 <style>
@@ -67,9 +67,15 @@
 	.lead {
 		color: var(--ink-2);
 	}
+	.check {
+		flex-wrap: nowrap;
+	}
 	.check select {
 		flex: 1;
 		min-width: 0;
+	}
+	.check .btn {
+		flex: none;
 	}
 	.plain {
 		margin: 0;

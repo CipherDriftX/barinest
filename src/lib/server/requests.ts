@@ -146,8 +146,8 @@ export async function decide(user: User, requestId: string, accept: boolean, rea
 				? `Eşleştiniz! ${user.first_name} isteğini kabul etti: ${origin}/match/${r.id}`
 				: `It's a match. ${user.first_name} accepted your request: ${origin}/match/${r.id}`
 			: tr
-				? `${user.first_name} bu sefer kabul etmedi. Benzer odalar: ${origin}/find`
-				: `${user.first_name} said no this time. Similar rooms: ${origin}/find`
+				? `${user.first_name} bu sefer kabul etmedi. Benzer odalar: ${origin}/`
+				: `${user.first_name} said no this time. Similar rooms: ${origin}/`
 	);
 	return true;
 }

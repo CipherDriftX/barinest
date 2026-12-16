@@ -19,7 +19,7 @@
 	const chatLink = $derived(/^\/r\/[^/]+/.test(path) || path === '/login');
 	const showNav = $derived(!chatLink && !path.startsWith('/ops'));
 	// The room page draws its own bar over the photo.
-	const showTop = $derived(!/^\/r\/[^/]+\/?$/.test(path));
+	const showTop = $derived(Boolean(page.error) || !/^\/r\/[^/]+\/?$/.test(path));
 </script>
 
 <svelte:head>

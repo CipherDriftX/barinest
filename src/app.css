@@ -257,10 +257,13 @@ textarea {
 .btn.primary:hover {
 	background: var(--accent-hover);
 }
-.btn.secondary,
-.btn.wa {
+.btn.secondary {
 	background: var(--bg-2);
 	color: var(--ink);
+}
+/* The WhatsApp mark takes the button's text colour, so it never sits green on orange. */
+.btn.primary .wa-mark {
+	fill: currentColor;
 }
 .btn.block {
 	width: 100%;
@@ -422,6 +425,9 @@ textarea {
 .facts li > svg {
 	margin-top: 1px;
 	color: var(--ink);
+}
+.section.facts {
+	padding: 20px 0;
 }
 .facts small {
 	display: block;

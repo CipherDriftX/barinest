@@ -220,6 +220,7 @@
 		background: var(--bg-2);
 		text-align: center;
 		cursor: pointer;
+		font-weight: 400;
 	}
 	.drop.has {
 		padding: 12px;
