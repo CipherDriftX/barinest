@@ -3,6 +3,7 @@
 	import Icon from './Icon.svelte';
 	import { t } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
+	import { shrinkInput, fileBytes, UPLOAD_MAX } from '#lib/shrink.ts';
 
 	type Props = {
 		kind: 'room' | 'team';
@@ -22,6 +23,7 @@
 	let women = $state(values.women_only === '1');
 	let busy = $state(false);
 	let resizing = $state(false);
+	let tooBig = $state(false);
 	const closed = $derived(districts.find((d) => d.name === district)?.closed ?? false);
 	const today = new Date().toISOString().slice(0, 10);
 	const v = (name: string, fallback = '') => values[name] ?? fallback;
@@ -36,27 +38,11 @@
 	const prompts = ['strict_about', 'weeknight', 'kitchen', 'weekend', 'need_from_you'];
 
 	// Phone photos are 3 to 6 MB. Shrink them on the phone before upload, so 3 photos cost
-	// about 1 MB on slow 4G instead of 15 MB (D2). The server resizes again either way.
+	// about 1 MB on slow 4G instead of 15 MB (D2), and every form fits the host's 4.5 MB cap.
 	async function shrink(e: Event) {
-		const input = e.currentTarget as HTMLInputElement;
-		if (!input.files?.length || typeof DataTransfer === 'undefined') return;
 		resizing = true;
-		const dt = new DataTransfer();
-		for (const file of Array.from(input.files).slice(0, 8)) {
-			try {
-				const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
-				const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-				const c = document.createElement('canvas');
-				c.width = Math.round(bmp.width * scale);
-				c.height = Math.round(bmp.height * scale);
-				c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
-				const blob: Blob = await new Promise((r) => c.toBlob((b) => r(b!), 'image/jpeg', 0.82));
-				dt.items.add(new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }));
-			} catch {
-				dt.items.add(file);
-			}
-		}
-		input.files = dt.files;
+		tooBig = false;
+		await shrinkInput(e.currentTarget as HTMLInputElement);
 		resizing = false;
 	}
 </script>
@@ -65,7 +51,12 @@
 	method="POST"
 	enctype="multipart/form-data"
 	class="post stack"
-	use:enhance={() => {
+	use:enhance={({ formElement, cancel }) => {
+		if (fileBytes(formElement) > UPLOAD_MAX) {
+			tooBig = true;
+			cancel();
+			return;
+		}
 		busy = true;
 		return async ({ update }) => {
 			await update({ reset: false });
@@ -98,6 +89,7 @@
 			{#if editing && photoCount}<p class="hint row"><Icon name="check" size={16} />{photoCount}</p>{/if}
 			{#if resizing}<p class="hint" aria-live="polite">…</p>{/if}
 			{#if errors.photos}<span class="err" role="alert">{err('photos')}</span>{/if}
+			{#if tooBig}<span class="err" role="alert">{t('upload.too_big')}</span>{/if}
 		</section>
 	{:else}
 		<section class="block notice info">

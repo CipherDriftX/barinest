@@ -307,6 +307,7 @@ export const tr: Record<Key, string> = {
 	'post.err_photos': 'Odanın en az 3 fotoğrafını ekle.',
 	'post.err_photos_max': 'En fazla 8 fotoğraf.',
 	'post.err_photo_file': 'Bir fotoğraf okunamadı. 12 MB’tan küçük JPG, PNG veya WebP kullan.',
+	'upload.too_big': 'Bu fotoğraflar birlikte gönderilemeyecek kadar büyük. Daha az ya da daha küçük fotoğraf seç.',
 	'post.err_fields': 'Aşağıda işaretli alanlara bak.',
 	'post.err.required': 'Zorunlu',
 	'post.err.range': 'Bu sayı yanlış görünüyor',
