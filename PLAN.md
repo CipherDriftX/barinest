@@ -193,7 +193,7 @@ The riskiest unknown is whether people will post through our link and reply thro
 
 ## 9. Accounts the build will need (Aryan confirms, nothing created yet)
 
-- Domain
+- No domain in stage 1. Use the free subdomain of the host (for example `hamkhooneh.pages.dev`), $0. Buy a domain only when the name is final.
 - Hosting (one small server or a free tier)
 - Meta WhatsApp Business account and Cloud API number (login codes and alerts)
 - Telegram bot and channel
