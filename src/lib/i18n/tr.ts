@@ -597,5 +597,8 @@ export const tr: Record<Key, string> = {
 
 	// redesign v2
 	'error.listing_body': 'İlan sahibi kaldırdı ya da oda doldu. Diğer odalar hâlâ açık.',
-	'guide.see_rooms': 'İkamet alınabilen odalara bak'
+	'guide.see_rooms': 'İkamet alınabilen odalara bak',
+
+	// redesign v2
+	'status.shared_by_us': 'Ekibimiz şuralarda paylaştı:'
 };

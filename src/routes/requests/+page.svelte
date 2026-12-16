@@ -40,10 +40,10 @@
 								<p><strong>{r.from.first_name}</strong>{#if r.from.university}<span class="muted">, {r.from.university}</span>{/if}</p>
 								<p class="muted small">{t('listing.room_in', { district: r.listing.district })} · {ago(r.created_at)}</p>
 							</div>
+							<a class="iconbtn" href="/report?r={r.id}" aria-label={t('match.report', { name: r.from.first_name })}><Icon name="flag" size={20} /></a>
 							<details class="menu">
 								<summary aria-label={t('requests.more', { name: r.from.first_name })}><Icon name="dots" size={22} /></summary>
 								<div class="pop">
-									<a class="rowlink bad" href="/report?r={r.id}"><Icon name="flag" size={18} />{t('match.report', { name: r.from.first_name })}</a>
 									<form method="POST" action="?/block" use:enhance>
 										<input type="hidden" name="id" value={r.id} />
 										<button class="rowlink">{t('match.block', { name: r.from.first_name })}</button>
@@ -182,7 +182,18 @@
 	}
 	.pop form {
 		margin: 0;
-		border-top: 1px solid var(--line);
+	}
+	.iconbtn {
+		width: 44px;
+		height: 44px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		color: var(--ink-2);
+	}
+	.iconbtn:hover {
+		background: var(--bg-2);
+		color: var(--bad);
 	}
 	.grow {
 		display: grid;

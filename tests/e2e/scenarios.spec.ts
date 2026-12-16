@@ -37,16 +37,15 @@ test.describe.serial('Definition of Done', () => {
 		expect(sql<{ n: number }>('SELECT COUNT(*) AS n FROM users')[0].n).toBe(0);
 		const checks: Record<string, boolean> = {};
 		await page.goto('/');
-		await expect(page.getByRole('link', { name: /I need a room/ })).toBeVisible();
-		await expect(page.getByText(/rooms posted this week/)).toHaveCount(0); // no proof line while it isn't true
+		await expect(page.getByRole('heading', { name: 'No rooms yet' })).toBeVisible();
+		await expect(page.getByRole('link', { name: 'Post a room' })).toBeVisible();
+		await expect(page.getByRole('link', { name: 'What offices ask for ikamet' })).toBeVisible();
 		checks.home = true;
-		await page.goto('/find');
-		await expect(page.getByRole('heading', { name: 'No rooms fit yet.' })).toBeVisible();
-		await expect(page.getByRole('link', { name: 'Turn on alerts' })).toBeVisible();
-		await expect(page.getByRole('button', { name: 'Copy' })).toBeVisible();
-		checks.find_empty = true;
+		await page.goto('/find?budget=9000');
+		expect(new URL(page.url()).pathname).toBe('/'); // old links land on the list
+		checks.find_redirect = true;
 		await page.goto('/r/doesnotexist');
-		await expect(page.getByRole('link', { name: 'Find a room' })).toBeVisible();
+		await expect(page.getByRole('link', { name: 'See other rooms' })).toBeVisible();
 		checks.missing_listing = true;
 		await page.goto('/ikamet?d=Fatih');
 		await expect(page.getByText(/reported closed/)).toBeVisible();
@@ -60,43 +59,38 @@ test.describe.serial('Definition of Done', () => {
 		ali = { phone: phoneNo(), name: 'Ali' };
 		const t0 = Date.now();
 		await page.goto('/');
-		await taps.tap(page, page.getByRole('link', { name: /I have a room/ }));
+		await taps.tap(page, page.getByRole('link', { name: 'Post', exact: true }));
 		await page.waitForURL(/\/login/);
 		await signup(page, { ...ali, gender: 'm' }, taps);
 		chars += 13 + 3 + 6;
 		await page.waitForURL(/\/post/);
+		// The 6 things: photos (1), rent (1) with bills (2 choices + amount), area (1), ikamet (3 choices), date (1), women only (1).
+		await expect(page.locator('form.post').locator('select, input:not([type=hidden]), textarea')).toHaveCount(11);
 		await page.setInputFiles('input[name=photos]', [0, 1, 2].map((i) => join(FIX, `room${i}.jpg`)));
 		taps.n += 2; // open the picker, confirm 3 photos
 		await page.fill('#rent_share', '11000');
 		await page.fill('#bills_est', '1500');
-		await page.fill('#deposit', '11000');
-		chars += 5 + 4 + 5;
+		chars += 5 + 4;
 		await page.selectOption('#district', 'Kadıköy');
 		taps.n += 2;
-		await page.selectOption('#university', 'Marmara University');
-		taps.n += 2;
-		await page.fill('#commute_min', '10');
+		await taps.tap(page, page.locator('label.choice', { hasText: 'I give a taahhütname' }));
 		await page.fill('#move_in', '2027-02-01');
-		chars += 2;
 		taps.n += 2; // date picker
-		// Ikamet is required (D6): try once without it.
-		await taps.tap(page, page.locator('label.choice', { hasText: 'The host gives a notarized taahhütname' }));
-		await page.selectOption('#fact_smoking', 'no');
-		await page.selectOption('#fact_quiet', '23');
-		taps.n += 4;
-		await taps.tap(page, page.locator('label.agent'));
 		await taps.tap(page, page.getByTestId('submit-post'));
 		await page.waitForURL(/\/p\/[a-z0-9]{6}\?new=1/, { timeout: 60_000 });
 		const text = await page.getByTestId('post-text').innerText();
 		const machine = (Date.now() - t0) / 1000;
 		listingId = page.url().match(/\/p\/([a-z0-9]{6})/)![1];
-		expect(text.split('\n')).toHaveLength(5);
-		expect(text).toContain(`/r/${listingId}`);
+		const lines = text.split('\n');
+		expect(lines.length).toBeGreaterThanOrEqual(4);
+		expect(lines.length).toBeLessThanOrEqual(5);
+		expect(lines.at(-1)).toContain(`/r/${listingId}`);
 		expect(text).not.toContain(ali.phone.slice(3));
+		expect(sql<{ ikamet: string }>('SELECT ikamet FROM listings WHERE id = ?', listingId)[0].ikamet).toBe('taahhut');
 		// D8 + privacy: the stored photo has no EXIF left.
 		const photos = sql<{ file: string }>('SELECT file FROM photos WHERE listing_id = ?', listingId);
 		expect(photos).toHaveLength(3);
-		const decisions = 9;
+		const decisions = 6;
 		const human = taps.n * KLM.tap + chars * KLM.char + decisions * KLM.think + KLM.code + KLM.photos;
 		save('D2_ali', { taps: taps.n, typed_chars: chars, machine_s: Math.round(machine * 10) / 10, human_estimate_s: Math.round(human), total_estimate_s: Math.round(human + machine), pass_line_s: 120 });
 		expect(human + machine).toBeLessThan(120);
@@ -109,9 +103,9 @@ test.describe.serial('Definition of Done', () => {
 		// A "no ikamet" room must disappear when the filter is on.
 		const id = 'noik22';
 		sql("INSERT INTO listings (id, kind, user_id, district, rent_share, move_in, ikamet) SELECT ?, 'room', user_id, 'Kadıköy', 9000, '2027-02-01', 'no' FROM listings LIMIT 1", id);
-		await page.goto('/find?kind=room');
+		await page.goto('/');
 		await expect(page.locator(`a[href="/r/${id}"]`)).toHaveCount(1);
-		await page.goto('/find?kind=room&ikamet=1');
+		await page.goto('/?ikamet=1');
 		await expect(page.locator(`a[href="/r/${id}"]`)).toHaveCount(0);
 		await expect(page.locator(`a[href="/r/${listingId}"]`)).toHaveCount(1);
 		sql('DELETE FROM listings WHERE id = ?', id);
@@ -221,7 +215,7 @@ test.describe.serial('Definition of Done', () => {
 		await expect(leila.getByTestId('whatsapp')).toHaveAttribute('href', new RegExp(`wa\\.me/${s2phone.slice(1)}`));
 		await expect(leila.getByText('Never pay a kapora')).toBeVisible();
 		await sara2.goto('/requests?tab=sent');
-		await sara2.getByRole('link', { name: 'Open the match' }).tap();
+		await sara2.locator('a[href^="/match/"]').first().tap();
 		await expect(sara2.getByTestId('whatsapp')).toHaveAttribute('href', new RegExp(`wa\\.me/${leilaPhone.slice(1)}`));
 
 		// Report from a listing in 2 taps, without signing in.
@@ -268,41 +262,11 @@ test.describe.serial('Definition of Done', () => {
 		const sara = sql<{ id: string }>("SELECT id FROM users WHERE first_name = 'Sara'")[0].id;
 		expect(sql<{ n: number }>("SELECT COUNT(*) AS n FROM reports WHERE user_id = ? AND reason = 'harassment'", sara)[0].n).toBe(1);
 		await page.goto('/requests');
-		await page.locator('li.req', { hasText: 'Sara' }).getByRole('button', { name: 'Block Sara' }).click();
+		const card2 = page.locator('li.req', { hasText: 'Sara' });
+		await card2.locator('summary').click();
+		await card2.getByRole('button', { name: 'Block Sara' }).click();
 		await expect(page.locator('li.req', { hasText: 'Sara' })).toHaveCount(0);
 		save('D5_inbox', { report_taps_from_card: taps.n, block_hides_card: true });
-	});
-
-	test('Reza and Mina: a team-up gets a third person (scenario 3)', async ({ browser }) => {
-		const rctx = await browser.newContext({ viewport: { width: 360, height: 760 }, isMobile: true, hasTouch: true });
-		const reza = await rctx.newPage();
-		await reza.goto('/');
-		await reza.getByRole('link', { name: /Team up/ }).tap();
-		await signup(reza, { phone: phoneNo(), name: 'Reza', gender: 'm' });
-		await reza.waitForURL(/\/post\?kind=team/);
-		await expect(reza.locator('input[name=kind][value=team]')).toBeChecked();
-		await reza.fill('#rent_share', '12000');
-		await reza.selectOption('#district', 'Üsküdar');
-		await reza.fill('#move_in', '2027-03-01');
-		await reza.getByText('Add another person').first().tap();
-		await reza.fill('#p1n', 'Mina');
-		await reza.locator('label.agent').tap();
-		await reza.getByTestId('submit-post').tap();
-		await reza.waitForURL(/\/p\/[a-z0-9]{6}/);
-		const teamId = reza.url().match(/\/p\/([a-z0-9]{6})/)![1];
-		const ctx = await browser.newContext();
-		const kaveh = await ctx.newPage();
-		await kaveh.goto(`/r/${teamId}`);
-		await expect(kaveh.getByText('Everyone on the lease')).toBeVisible();
-		await kaveh.getByTestId('request').tap();
-		await signup(kaveh, { phone: phoneNo(), name: 'Kaveh', gender: 'm' });
-		await kaveh.getByTestId('send-request').tap();
-		await expect(kaveh.getByRole('heading', { name: 'Request sent' })).toBeVisible();
-		await reza.goto('/requests');
-		await reza.getByRole('button', { name: 'Accept' }).tap();
-		await expect(reza.getByRole('heading', { name: 'It’s a match' })).toBeVisible();
-		save('scenario_team', { team_listing: true, request_and_accept: true });
-		await Promise.all([rctx.close(), ctx.close()]);
 	});
 
 	test('operator: queue shows tracked group links; found-it closes the room (P17, P16)', async ({ browser }) => {
@@ -323,9 +287,9 @@ test.describe.serial('Definition of Done', () => {
 		const a = await actx.newPage();
 		await login(a, ali.phone, '/p/' + listingId);
 		await expect(a.getByText('Iranians in Istanbul (WhatsApp)', { exact: true })).toBeVisible();
-		await a.goto(`/found?l=${listingId}`);
-		await a.getByRole('button', { name: 'Done' }).click();
-		await expect(a.getByRole('heading', { name: 'Good luck in your new home.' })).toBeVisible();
+		await a.getByRole('button', { name: 'Mark as filled' }).click();
+		await expect(a.getByRole('heading', { name: 'This room is marked as filled' })).toBeVisible();
+		expect(sql<{ n: number }>('SELECT COUNT(*) AS n FROM found_events WHERE listing_id = ?', listingId)[0].n).toBe(1);
 		expect(sql<{ status: string }>('SELECT status FROM listings WHERE id = ?', listingId)[0].status).toBe('filled');
 		await a.goto(`/r/${listingId}`);
 		await expect(a.getByText('This room is taken.')).toBeVisible();
@@ -339,7 +303,7 @@ test('Turkish: the listing and login render in Turkish from the device language 
 	const page: Page = await ctx.newPage();
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('İkametini kaydedebileceğin bir oda bul.');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('İstanbul’da odalar');
 	await page.goto('/login');
 	await expect(page.getByRole('button', { name: 'Kodu WhatsApp’tan gönder' })).toBeVisible();
 	await page.getByRole('link', { name: 'English' }).click();

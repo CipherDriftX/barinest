@@ -55,10 +55,12 @@
 			<div class="gallery" role="region" aria-label={t('listing.photos')} tabindex="-1">
 				{#each l.photos as p, i (p.file)}
 					<figure>
+						<!-- The first photo is the 640 px file, so it paints fast on slow 4G (D3). The others ask for
+						     640 px on most phones too (88vw): mobile data costs students money. -->
 						<img
-							src="/media/{p.file}.webp"
-							srcset="/media/{p.file}-s.webp 640w, /media/{p.file}.webp {p.w}w"
-							sizes="(max-width: 600px) 100vw, 600px"
+							src="/media/{p.file}{i === 0 ? '-s' : ''}.webp"
+							srcset={i === 0 ? undefined : `/media/${p.file}-s.webp 640w, /media/${p.file}.webp ${p.w}w`}
+							sizes={i === 0 ? undefined : '(max-width: 600px) 88vw, 540px'}
 							width={p.w}
 							height={p.h}
 							alt={p.label ?? t('listing.photo_alt', { n: i + 1, district: l.district })}
