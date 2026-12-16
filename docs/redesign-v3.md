@@ -77,3 +77,22 @@ No violet, no cream ground, no gradients standing in for design.
 - Step 5 done (PR "request next steps"): after sending, a 3-step "what happens next" list and the requests left today; each sent request shows its state in words. 
 - Step 4 done (PR "post preview"): on desktop the post page shows a live card of how seekers will see the room (photo, price, bills, area, date, ikamet, women only) above a compact "what happens next". 
 - Step 6 done: `impeccable detect` 0 findings on home, room, login and ikamet at 390 px, home and room at 1440 px, and all source; DESIGN.md rewritten for v3.
+
+## 8. Next: the home hero (asked 2026-12-16 20:04)
+
+Aryan: the hero photo is "so random, just a shot of Istanbul"; take from Airbnb and others; make it incredible.
+
+What strong home pages do (Airbnb, Booking, Badi): the first screen *is the product*. Airbnb leads with the search bar, not a postcard. Badi shows a phone with real profiles. So the photo goes, and the hero shows BARINEST working.
+
+Build:
+1. Left: the h1 "Rooms in Istanbul", one line of lede, then a large search bar (Airbnb-style, one pill on desktop, stacked on a phone): Area (district select) | Max rent | "Ikamet only" switch | red search button. It submits the same GET form as the filter rail (`/?near=&budget=&ikamet=1`). It replaces the 3-step list, which moves under the bar as one muted line.
+2. Right (desktop only): a composed product scene in HTML and CSS, not a photo:
+   - an example room card (photo, price 12,000 TL, "Ikamet: name on lease" chip) tilted 0 degrees and sitting flat;
+   - behind it, offset up and right, a smaller "Request" card showing the prefilled message ("Hi Elif, I'm Sara…") with a lock line "Number hidden until you both say yes";
+   - in front, bottom left, a green WhatsApp pill: "It's a match · Message Elif".
+   All three are labelled as an example (one small "Example" tag on the group). Soft shadow, 16 px radius, no gradients.
+3. Motion: the three pieces settle in once (translate only, staggered 80 ms), never fading content.
+4. Phone: the scene is hidden; the search bar sits under the title, full width.
+5. Remove `istanbul-skyline` from the hero; keep it only as the share-image photo. Keep the credits line while any city photo is used.
+
+Check: 1440 and 390 screenshots, no gap under the hero, e2e 12/12, impeccable detect 0.
