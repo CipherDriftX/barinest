@@ -65,8 +65,8 @@ test.describe.serial('Definition of Done', () => {
 		await signup(page, { ...ali, gender: 'm' }, taps);
 		chars += 13 + 3 + 6;
 		await page.waitForURL(/\/post/);
-		// The 6 things: photos (1), rent (1) with bills (2 choices + amount), area (1), ikamet (3 choices), date (1), women only (1).
-		await expect(page.locator('form.post').locator('select, input:not([type=hidden]), textarea')).toHaveCount(11);
+		// The 6 things plus the optional private address: photos (1), rent (1) with bills (2 choices + amount), area (1), address (1), ikamet (3 choices), date (1), women only (1).
+		await expect(page.locator('form.post').locator('select, input:not([type=hidden]), textarea')).toHaveCount(12);
 		await page.setInputFiles('input[name=photos]', [0, 1, 2].map((i) => join(FIX, `room${i}.jpg`)));
 		taps.n += 2; // open the picker, confirm 3 photos
 		await page.fill('#rent_share', '11000');

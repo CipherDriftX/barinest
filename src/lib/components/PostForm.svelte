@@ -131,6 +131,12 @@
 		{/if}
 	</div>
 
+	<div class="field">
+		<label for="exact_address">{t('post.address_main')} <span class="muted">({t('common.optional')})</span></label>
+		<input id="exact_address" name="exact_address" type="text" autocomplete="street-address" defaultValue={v('exact_address')} />
+		<span class="hint"><Icon name="lock" size={14} /> {t('post.address_main_hint')}</span>
+	</div>
+
 	<fieldset class="field">
 		<legend>{t('post.ikamet')}</legend>
 		<div class="choices">
@@ -162,11 +168,6 @@
 				<div class="field">
 					<label for="neighborhood">{t('post.neighborhood')} <span class="muted">({t('common.optional')})</span></label>
 					<input id="neighborhood" name="neighborhood" type="text" defaultValue={v('neighborhood')} />
-				</div>
-				<div class="field">
-					<label for="exact_address">{t('post.address')} <span class="muted">({t('common.optional')})</span></label>
-					<input id="exact_address" name="exact_address" type="text" defaultValue={v('exact_address')} />
-					<span class="hint"><Icon name="lock" size={14} /> {t('post.address_hint')}</span>
 				</div>
 				<div class="field">
 					<label for="university">{t('post.university')}</label>

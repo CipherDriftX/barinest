@@ -110,6 +110,20 @@
 				<span>{l.women_only ? t('room.women_full') : t('room.anyone')}</span>
 			</li>
 		</ul>
+		{#if l.near.length}
+			<section class="getting" aria-labelledby="near-h">
+				<h2 id="near-h">{t('near.h')}</h2>
+				<ul class="facts">
+					{#each l.near as n (n.kind)}
+						<li>
+							<Icon name={n.kind === 'university' ? 'school' : n.kind === 'ferry' ? 'map' : 'train'} size={22} />
+							<span>{n.kind === 'university' ? t('near.university', { min: n.min, uni: n.name }) : t(`near.${n.kind}` as Key, { min: n.min })}{#if n.kind !== 'university'}<small>{n.name}</small>{/if}</span>
+						</li>
+					{/each}
+				</ul>
+				<p class="near-note">{t('near.note')}</p>
+			</section>
+		{/if}
 		{#if l.closed_area}<p class="notice"><Icon name="alert-triangle" size={18} /><span>{t('listing.closed_area')}</span></p>{/if}
 
 		<section class="section host" aria-label={t('room.host')}>
@@ -328,6 +342,22 @@
 	}
 	.plain-facts {
 		padding: 18px 0 20px;
+	}
+	.getting {
+		border-top: 1px solid var(--line);
+		padding: 20px 0;
+	}
+	.getting h2 {
+		font-size: 1.0625rem;
+		margin-bottom: 14px;
+	}
+	.getting .facts {
+		gap: 12px;
+	}
+	.near-note {
+		margin-top: 12px;
+		font-size: 0.8125rem;
+		color: var(--ink-2);
 	}
 	.host {
 		display: flex;

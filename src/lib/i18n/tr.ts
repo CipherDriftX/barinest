@@ -695,5 +695,19 @@ export const tr: Record<Key, string> = {
 	'scene.req': 'Elif’e istek',
 	'scene.msg': 'Merhaba Elif, ben Sara, Marmara’da yüksek lisans öğrencisiyim. 1 Şubat’ta taşınmak istiyorum.',
 	'scene.lock': 'İkiniz de evet diyene kadar numaralar gizli',
-	'scene.match': 'Eşleştiniz · Elif’e yaz'
+	'scene.match': 'Eşleştiniz · Elif’e yaz',
+
+	// redesign v2
+	'near.h': 'Ulaşım',
+	'near.note': 'Süreler, odanın adresinden Google Haritalar ile hesaplandı.',
+
+	// redesign v2
+	'near.marmaray': 'Marmaray’a {min} dk yürüme',
+	'near.metro': 'Metroya {min} dk yürüme',
+	'near.metrobus': 'Metrobüs’e {min} dk yürüme',
+	'near.tram': 'Tramvaya {min} dk yürüme',
+	'near.ferry': 'Vapura {min} dk yürüme',
+	'near.university': '{uni}: toplu taşımayla {min} dk',
+	'post.address_main': 'Açık adres (gizli)',
+	'post.address_main_hint': 'Sadece metro, Marmaray ve üniversiteye yürüme süreleri için. Yalnızca kabul ettiğin kişiye gösterilir.'
 };

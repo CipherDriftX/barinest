@@ -2,7 +2,6 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import ListingCard from '#lib/components/ListingCard.svelte';
 	import { page } from '$app/state';
-	import { EXAMPLES } from '#lib/examples.ts';
 	import { t, money } from '#lib/t.ts';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
@@ -113,7 +112,7 @@
 				<p>{t('ex.note')}</p>
 			</div>
 			<ul class="list ex-list">
-				{#each EXAMPLES as l (l.id)}<li><ListingCard {l} example /></li>{/each}
+				{#each data.examples as l (l.id)}<li><ListingCard {l} example /></li>{/each}
 			</ul>
 		</section>
 	{:else}
