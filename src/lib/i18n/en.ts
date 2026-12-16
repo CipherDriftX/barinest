@@ -678,7 +678,20 @@ export const en = {
 	// redesign v2
 	'post.preview': 'How seekers will see it',
 	'post.preview_area': 'Room in your area',
-	'post.preview_ik': 'Ikamet: choose below'
+	'post.preview_ik': 'Ikamet: choose below',
+
+	// redesign v2
+	'stats.rooms': 'rooms open',
+	'stats.ikamet': 'with ikamet',
+	'stats.women': 'women only',
+	'img.skyline': 'Istanbul from the water, with the Galata Tower',
+	'img.rooftops': 'Rooftops of Istanbul seen from the Galata Tower',
+	'foot.photos': 'City photos:',
+	'foot.photos_mod': 'Resized.',
+	'login.side_h': 'How we keep it safe',
+	'login.side_1': 'Your number stays hidden until you both say yes.',
+	'login.side_2': 'Only women can request women-only rooms.',
+	'login.side_3': 'Report anyone in two taps. We read every report.'
 } as const;
 
 export type Key = keyof typeof en;

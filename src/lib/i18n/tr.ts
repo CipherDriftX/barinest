@@ -659,5 +659,18 @@ export const tr: Record<Key, string> = {
 	// redesign v2
 	'post.preview': 'Arayanlar nasıl görecek',
 	'post.preview_area': 'Bölgendeki oda',
-	'post.preview_ik': 'İkamet: aşağıdan seç'
+	'post.preview_ik': 'İkamet: aşağıdan seç',
+
+	// redesign v2
+	'stats.rooms': 'açık oda',
+	'stats.ikamet': 'ikametli',
+	'stats.women': 'sadece kadınlar',
+	'img.skyline': 'Denizden İstanbul ve Galata Kulesi',
+	'img.rooftops': 'Galata Kulesi’nden İstanbul’un çatıları',
+	'foot.photos': 'Şehir fotoğrafları:',
+	'foot.photos_mod': 'Boyutlandırıldı.',
+	'login.side_h': 'Güvenliği nasıl sağlıyoruz',
+	'login.side_1': 'İkiniz de evet diyene kadar numaran gizli kalır.',
+	'login.side_2': 'Kadınlara özel odalara sadece kadınlar istek gönderebilir.',
+	'login.side_3': 'Herkesi iki dokunuşla bildir. Her bildirimi okuyoruz.'
 };

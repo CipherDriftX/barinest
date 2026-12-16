@@ -61,6 +61,24 @@
 		display: flex;
 		margin-bottom: 8px;
 	}
+	@keyframes in-left {
+		from {
+			translate: -18px 0;
+			opacity: 0;
+		}
+	}
+	@keyframes in-right {
+		from {
+			translate: 18px 0;
+			opacity: 0;
+		}
+	}
+	.big:first-child {
+		animation: in-left 500ms var(--ease) both;
+	}
+	.big.other {
+		animation: in-right 500ms var(--ease) both;
+	}
 	.big {
 		width: 72px;
 		height: 72px;

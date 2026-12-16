@@ -119,6 +119,7 @@
 		color: #fff;
 	}
 	.tick {
+		animation: pop 420ms var(--ease) both;
 		width: 64px;
 		height: 64px;
 		border-radius: 50%;

@@ -18,7 +18,8 @@
 	{@html `<script>document.addEventListener('input',function(e){var c=e.target;if(c&&c.id==='code'&&c.value.replace(/\\D/g,'').length===6&&c.form){c.form.requestSubmit()}})</script>`}
 </svelte:head>
 
-<div class="wrap">
+<div class="wrap wide lg">
+<div class="lg-main">
 	{#if step === 'phone'}
 		<form method="POST" action="?/start&next={encodeURIComponent(data.next)}" class="stack sheet" novalidate>
 			<h1>{t('login.h1')}</h1>
@@ -76,6 +77,20 @@
 		</form>
 	{/if}
 </div>
+<!-- Desktop only: what keeps people safe, next to the form. Phones get a 1 px blank image. -->
+<aside class="lg-side" aria-labelledby="side-h">
+	<picture>
+		<source media="(max-width: 899px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+		<img src="/img/istanbul-rooftops-800.webp" srcset="/img/istanbul-rooftops-800.webp 800w, /img/istanbul-rooftops-1400.webp 1400w" sizes="480px" alt={t('img.rooftops')} width="800" height="531" />
+	</picture>
+	<h2 id="side-h">{t('login.side_h')}</h2>
+	<ul>
+		<li><Icon name="lock" size={20} />{t('login.side_1')}</li>
+		<li><Icon name="gender-female" size={20} />{t('login.side_2')}</li>
+		<li><Icon name="flag" size={20} />{t('login.side_3')}</li>
+	</ul>
+</aside>
+</div>
 
 <style>
 	.sheet {
@@ -111,5 +126,52 @@
 	}
 	.seg {
 		grid-template-columns: repeat(3, 1fr);
+	}
+	.lg-side {
+		display: none;
+	}
+	@media (min-width: 900px) {
+		.lg {
+			display: grid;
+			grid-template-columns: minmax(0, 440px) 480px;
+			justify-content: space-between;
+			gap: 64px;
+			align-items: start;
+			padding-top: 24px;
+		}
+		.lg-side {
+			display: block;
+			position: sticky;
+			top: 104px;
+		}
+		.lg-side img {
+			width: 100%;
+			height: 280px;
+			object-fit: cover;
+			border-radius: 16px;
+			background: var(--bg-2);
+		}
+		.lg-side h2 {
+			font-size: 1.0625rem;
+			margin: 24px 0 12px;
+		}
+		.lg-side ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: grid;
+			gap: 12px;
+		}
+		.lg-side li {
+			display: flex;
+			gap: 12px;
+			align-items: flex-start;
+			color: var(--ink-2);
+		}
+		.lg-side li :global(svg) {
+			flex: none;
+			color: var(--accent);
+			margin-top: 2px;
+		}
 	}
 </style>

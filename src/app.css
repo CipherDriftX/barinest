@@ -742,6 +742,49 @@ a.card {
 	font-weight: 500;
 }
 
+/* Motion (v3): a few quiet moves, each with a job. Nothing moves on scroll; reduced motion
+   turns all of it off (below). */
+@keyframes rise {
+	from {
+		opacity: 0;
+		translate: 0 10px;
+	}
+}
+.rise {
+	animation: rise 600ms var(--ease) both;
+}
+.rise.d1 {
+	animation-delay: 70ms;
+}
+.rise.d2 {
+	animation-delay: 140ms;
+}
+.rise.d3 {
+	animation-delay: 210ms;
+}
+/* Photos shimmer until they arrive; the image covers it. Four passes, then it rests. */
+@keyframes shimmer {
+	from {
+		background-position: 100% 0;
+	}
+	to {
+		background-position: -100% 0;
+	}
+}
+.shimmer {
+	background: linear-gradient(90deg, var(--bg-2) 30%, var(--bg-3) 50%, var(--bg-2) 70%) 0 0 / 200% 100%;
+	animation: shimmer 1.4s linear 4;
+}
+@keyframes pop {
+	0% {
+		scale: 0.6;
+		opacity: 0;
+	}
+	70% {
+		scale: 1.08;
+	}
+}
+
 /* Desktop (900 px and up): the same system, laid out for a big screen. The wide container
    holds lists and the room page; forms and settings stay a readable column. The fixed bars
    become part of the page, and the sheet becomes a centred dialog. */

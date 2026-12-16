@@ -29,7 +29,7 @@
 <!-- Enough to decide without opening it (docs/redesign-v3.md 5): price and bills, where, when,
      the ikamet answer, and who posted it. Fields the host left empty are not shown. -->
 <a class="room" href="/r/{l.id}">
-	<div class="ph">
+	<div class="ph shimmer">
 		{#if photo}
 			<img
 				src="/media/{photo}-s.webp"
@@ -77,13 +77,18 @@
 		text-decoration: none;
 		color: inherit;
 		border-radius: var(--r-photo);
+		transition: translate 250ms var(--ease);
+	}
+	@media (hover: hover) {
+		.room:hover {
+			translate: 0 -2px;
+		}
 	}
 	.ph {
 		position: relative;
 		aspect-ratio: 4 / 3;
 		border-radius: var(--r-photo);
 		overflow: hidden;
-		background: var(--bg-2);
 	}
 	.ph img {
 		width: 100%;

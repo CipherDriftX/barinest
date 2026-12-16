@@ -59,6 +59,9 @@
 			<p><strong>Hamkhooneh</strong>{' · '}{t('foot.line')}</p>
 			<p class="links"><a href="/ikamet">{t('me.guide_ikamet')}</a><a href="/safety">{t('me.guide_safety')}</a><a href="/post">{t('rooms.post')}</a></p>
 		</div>
+		<div class="wrap wide credits">
+			<p>{t('foot.photos')} <a href="https://commons.wikimedia.org/wiki/File:Istanbul_skyline_03.jpg" rel="noopener">SegLig</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Istanbul_as_seen_from_the_Galata_Tower_(8396801424).jpg" rel="noopener">Jorge Láscar</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>. {t('foot.photos_mod')}</p>
+		</div>
 	</footer>
 
 	{#if showNav}
@@ -211,6 +214,14 @@
 		.links {
 			display: flex;
 			gap: 20px;
+		}
+		.credits {
+			margin-top: 14px;
+			font-size: 0.75rem;
+			color: var(--ink-2);
+		}
+		.credits a {
+			color: inherit;
 		}
 		.links a {
 			text-decoration: none;
