@@ -75,4 +75,5 @@ No violet, no cream ground, no gradients standing in for design.
 - Step 2 done (PR "dense cards"): room card shows price, bills and deposit, neighbourhood and university, free-from, the ikamet chip, women-only flag on the photo, photo count, host with check, open requests; the home has a real summary line and a sticky filter rail on desktop. 
 - Step 3 done (PR "room key facts"): a key-facts grid (rent, bills, deposit, free from, minimum stay; only what was given), the ikamet answer as a tinted panel with a link to the guide. 
 - Step 5 done (PR "request next steps"): after sending, a 3-step "what happens next" list and the requests left today; each sent request shows its state in words. 
-- Step 4 done (PR "post preview"): on desktop the post page shows a live card of how seekers will see the room (photo, price, bills, area, date, ikamet, women only) above a compact "what happens next". Next: step 6, screens, detect, the finish review and DESIGN.md.
+- Step 4 done (PR "post preview"): on desktop the post page shows a live card of how seekers will see the room (photo, price, bills, area, date, ikamet, women only) above a compact "what happens next". 
+- Step 6 done: `impeccable detect` 0 findings on home, room, login and ikamet at 390 px, home and room at 1440 px, and all source; DESIGN.md rewritten for v3.

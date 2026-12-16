@@ -1,21 +1,26 @@
 # Design
 
-Recorded from the shipped build on 2026-12-16 (redesign v2, `docs/redesign.md`). It replaces the iteration 1 "notice board" look. Tokens live in `src/app.css`.
+Recorded from the shipped build on 2026-12-16 (redesign v3, `docs/redesign-v3.md`, on top of v2, `docs/redesign.md`). Tokens live in `src/app.css`.
 
 ## Direction
 
-The usual, done right. Aryan asked for patterns people already trust instead of an invented look ("steal like an artist, copy perfectly"). So the room page works like an Airbnb listing (photo first, facts with icons, a fixed bar with the price and one button). Home is the list, like Divar. Requests look like WhatsApp chat rows. The room photos carry the colour; the interface stays white and quiet around them.
+The pomegranate theme, light only. The layout patterns stay the ones students already trust (an Airbnb-style room page, a Divar-style list, WhatsApp-style request rows). The brand is Aryan's pomegranate mark: a Persian symbol of home and plenty, drawn in one pomegranate red. Screens carry enough information to decide without clicking (v3), but stop well short of classifieds clutter.
+
+## Brand
+
+- Mark: `static/logo/mark.svg` (red fruit with a white highlight), `tile.svg` (white fruit on a red tile, also `favicon.svg`), `tile-512.png` and `apple-touch-icon.png`. Drawn from Aryan's image; the red is sampled from it.
+- The mark sits at 32 px next to "Hamkhooneh" in 700 type. No tagline.
 
 ## Palette
 
-- Ground `#ffffff`, a grey surface `#f4f5f7` for chips, tracks and quiet buttons, a deeper grey `#e9ebef` for avatars and hover, and hairlines `#e4e6ea`.
-- Field edges `#8f96a0`, at least 3:1 on white.
-- Ink `#15171a`, with secondary text `#5d636e`.
-- One action colour, orange `#c2410c` with white text. It is used for the one main button on a screen, the active tab and the request badge. The tint `#fff1e9` marks new items.
-- The ikamet answer has three colours: green `#067647` on `#e7f6ec` (your name on the lease), amber `#93370d` on `#fef0c7` (taahhütname), grey (no ikamet). Green also marks real checks ("Phone verified").
-- Errors, report and delete use red `#b42318`.
-- Dark mode uses ground `#101215` with orange `#fb8a4c`, following the phone's setting.
-- Never violet or lavender. Never a cream ground.
+Light only (`color-scheme: light`, no dark mode).
+
+- Ground `#ffffff`, panels and footer `#f7f5f4`, deeper `#eeeae8`, hairlines `#ebe7e5`.
+- Ink `#15171a` (the logo's dark tile), secondary `#5f6368`, field edges `#8f96a0`.
+- Pomegranate `#a3211f` (hover `#8a1b19`, white text about 7:1) for the one main button, active nav, the women-only flag and focus rings; tint `#fbeeed` for avatars and new items. Seed red `#e2574c` is reserved for tiny accents.
+- Ikamet: green `#067647` on `#e7f6ec` (name on the lease), amber `#93370d` on `#fef0c7` (taahhütname), grey (no ikamet). Green also marks real checks.
+- Errors, report and delete: `#b42318`.
+- Never violet, never a cream ground, no gradients.
 
 ## Type
 
@@ -25,23 +30,27 @@ The usual, done right. Aryan asked for patterns people already trust instead of 
 
 ## Components
 
-- Buttons: one filled orange button per screen. Everything else is a grey button (`--bg-2`) or a text link. There are no outlined buttons. Buttons are at least 48 px tall with a 10 px radius.
+- Buttons: one filled pomegranate button per screen. Everything else is a grey button (`--bg-2`) or a text link. There are no outlined buttons. Buttons are at least 48 px tall with a 10 px radius.
 - The fixed bar sits at the bottom with a soft top shadow. On the room page it holds the price on the left and Request on the right. On forms it holds the submit button. It always sits above the tab bar.
 - The tab bar has 4 items (Rooms, Post, Requests, Me), with an icon above a 12 px label. It is hidden on pages opened from chat links.
-- Room card: a full-width 4:3 photo (radius 12); then the price and time ago; then the area and the free-from date; then the ikamet chip and "Women only".
+- Room card (dense, v3): a 4:3 photo (radius 12) with a photo-count badge and a women-only flag; the price with time ago; bills and deposit when given; neighbourhood, area and the university commute; the free-from date; the ikamet chip; a footer row with the host and a check, and the open-request count when it is 1 or more. Empty fields are left out.
+- Room page key facts: a hairline grid of label and value (rent, bills, deposit, free from, minimum stay), 2 columns on a phone and one row on desktop. The ikamet answer follows as a tinted panel (green, amber or grey).
+- Home summary: one line of real counts ("12 rooms · 9 with ikamet · 4 women only"); with filters on, the fit count.
+- Post page (desktop): a live preview card of the room as seekers will see it, above a compact "what happens next".
+- Request sent: a 3-step "what happens next" list and the requests left today.
 - Rows: lists divided by hairlines, never boxed. Each row is 56 px or taller, with an icon, a label and a value or chevron. Used on Me, Your room, the inbox and the match page.
 - Facts: a 24 px icon with a line of text and an optional grey line under it.
 - Chips are round, 13 px and 600, on one line.
 - Choices: big choice rows (the selected one gets a dark 2 px edge), a segmented control (grey track, the selected part white), and a phone-style switch.
 - Sheet: a `<dialog>` that slides up from the bottom (220 ms), with the content and one button. It is used for the room filters.
 - Avatars are round, showing a photo or an initial.
-- Icons are Tabler outline at a 1.8 stroke, plus the real WhatsApp mark. The mark is green on white, and white inside the orange button.
+- Icons are Tabler outline at a 1.8 stroke, plus the real WhatsApp mark. The mark is green on white, and white inside the red button.
 - The radius scale is 8, 10 and 12, plus full round for chips and avatars. Tap targets are 44 px or more.
 
 ## Desktop (900 px and up)
 
-- A header replaces the tab bar: logo, Rooms, Requests, your name (or Sign in), the orange "Post a room" button and the language switch. A grey footer holds the guides.
-- Home: the room cards sit in a grid, 2 columns from 640 px and 3 from 1100 px, in a 1200 px container.
+- A header replaces the tab bar: logo, Rooms, Requests, your name (or Sign in), the red "Post a room" button and the language switch. A grey footer holds the guides.
+- Home: a sticky filter rail on the left (area, max rent, ikamet only, women only), and the room cards in a grid on the right, 2 columns from 640 px and 3 from 1180 px, in a 1200 px container.
 - Room page, like Airbnb: one big photo and up to four small ones in a 440 px grid. Below it, the details sit on the left, and a sticky card on the right holds the price, Request, the phone-number promise and Share on WhatsApp. A phone gets the 640 px photo; a desktop gets the 1280 px one (`<picture>`).
 - Post: the form on the left, with a "What happens next" panel in grey on the right.
 - Settings-type pages (Your room, Requests, Me, Match) stay a 720 px column under the header.
