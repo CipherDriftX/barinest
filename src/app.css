@@ -746,8 +746,7 @@ a.card {
    turns all of it off (below). */
 @keyframes rise {
 	from {
-		opacity: 0;
-		translate: 0 10px;
+		translate: 0 8px;
 	}
 }
 .rise {

@@ -133,9 +133,9 @@
 	@media (min-width: 900px) {
 		.lg {
 			display: grid;
-			grid-template-columns: minmax(0, 440px) 480px;
-			justify-content: space-between;
-			gap: 64px;
+			grid-template-columns: minmax(0, 440px) 440px;
+			justify-content: center;
+			gap: 72px;
 			align-items: start;
 			padding-top: 24px;
 		}

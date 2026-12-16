@@ -54,8 +54,8 @@
 		.cols {
 			display: grid;
 			grid-template-columns: minmax(0, 640px) 340px;
-			justify-content: space-between;
-			gap: 64px;
+			justify-content: center;
+			gap: 56px;
 			align-items: start;
 		}
 		.how {
