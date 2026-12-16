@@ -153,6 +153,23 @@ test.describe.serial('Definition of Done', () => {
 		expect(botViews).toBe(1); // the slow-4G visit counts, the WhatsApp crawler doesn't
 	});
 
+	test('desktop: header navigation, photo grid and a sticky price card', async ({ browser }) => {
+		const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+		const page = await ctx.newPage();
+		await page.goto('/');
+		await expect(page.locator('nav.desk')).toBeVisible();
+		await expect(page.locator('nav.tabs')).toBeHidden(); // the phone tab bar is hidden on desktop
+		await page.goto(`/r/${listingId}`);
+		await expect(page.locator('.gallery')).toHaveCSS('display', 'grid');
+		const card = page.locator('aside.book');
+		await expect(card).toHaveCSS('position', 'sticky');
+		await expect(card.getByTestId('request')).toBeInViewport();
+		// The desktop gets the 1280 px photo; a phone keeps the 640 px one (D3).
+		const src = await page.locator('.gallery img').first().evaluate((i) => (i as HTMLImageElement).currentSrc);
+		expect(src).not.toContain('-s.webp');
+		await ctx.close();
+	});
+
 	test('Sara: from the WhatsApp link to a sent request (D1)', async ({ page }) => {
 		await slow4g(page);
 		const taps = new Taps();

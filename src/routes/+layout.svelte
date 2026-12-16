@@ -18,8 +18,9 @@
 	// Pages opened from chat links stay bare: the room, its request sheet and login.
 	const chatLink = $derived(/^\/r\/[^/]+/.test(path) || path === '/login');
 	const showNav = $derived(!chatLink && !path.startsWith('/ops'));
-	// The room page draws its own bar over the photo.
-	const showTop = $derived(Boolean(page.error) || !/^\/r\/[^/]+\/?$/.test(path));
+	// On a phone the room page draws its own back and share buttons over the photo, so the
+	// header hides there; on a desktop every page keeps the header.
+	const roomPage = $derived(!page.error && /^\/r\/[^/]+\/?$/.test(path));
 </script>
 
 <svelte:head>
@@ -29,21 +30,36 @@
 
 <a class="skip" href="#main">{t('skip')}</a>
 <div class="shell" class:has-nav={showNav}>
-	{#if showTop}
-		<header class="top">
-			<div class="wrap" class:wide={path.startsWith('/ops')}>
-				<a class="brand" href="/" aria-label="Hamkhooneh">
-					<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)" /><path d="M8 15.5 16 9l8 6.5V24a1 1 0 0 1-1 1h-4.5v-5.5h-5V25H9a1 1 0 0 1-1-1z" fill="var(--bg)" /></svg>
-					<span>Hamkhooneh</span>
-				</a>
-				<a class="lang" href={switchHref} hreflang={t('lang.other_code')} lang={t('lang.other_code')} data-sveltekit-reload>{t('lang.other')}</a>
-			</div>
-		</header>
-	{/if}
+	<header class="top" class:on-room={roomPage}>
+		<div class="wrap wide">
+			<a class="brand" href="/" aria-label="Hamkhooneh">
+				<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)" /><path d="M8 15.5 16 9l8 6.5V24a1 1 0 0 1-1 1h-4.5v-5.5h-5V25H9a1 1 0 0 1-1-1z" fill="var(--bg)" /></svg>
+				<span>Hamkhooneh</span>
+			</a>
+			<nav class="desk" aria-label={t('nav.main')}>
+				<a href="/" aria-current={current('/') ? 'page' : undefined}>{t('nav.find')}</a>
+				<a href="/requests" aria-current={current('/requests') ? 'page' : undefined}>{t('nav.requests')}{#if data.pending > 0}<span class="badge inline num">{data.pending}</span>{/if}</a>
+				{#if data.me}
+					<a href="/me" aria-current={current('/me') ? 'page' : undefined} class="me"><span class="avatar xs" aria-hidden="true">{data.me.first_name.slice(0, 1).toUpperCase()}</span>{data.me.first_name}</a>
+				{:else}
+					<a href="/login?next={encodeURIComponent(path)}">{t('common.signin')}</a>
+				{/if}
+				<a class="btn primary post" href="/post"><Icon name="plus" size={18} />{t('rooms.post')}</a>
+			</nav>
+			<a class="lang" href={switchHref} hreflang={t('lang.other_code')} lang={t('lang.other_code')} data-sveltekit-reload>{t('lang.other')}</a>
+		</div>
+	</header>
 
 	<main id="main">
 		{@render children()}
 	</main>
+
+	<footer class="foot">
+		<div class="wrap wide">
+			<p><strong>Hamkhooneh</strong>{' · '}{t('foot.line')}</p>
+			<p class="links"><a href="/ikamet">{t('me.guide_ikamet')}</a><a href="/safety">{t('me.guide_safety')}</a><a href="/post">{t('rooms.post')}</a></p>
+		</div>
+	</footer>
 
 	{#if showNav}
 		<nav class="tabs" aria-label={t('nav.main')}>
@@ -82,7 +98,7 @@
 	.top .wrap {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		gap: 24px;
 		height: 56px;
 	}
 	.brand {
@@ -94,6 +110,7 @@
 		font-size: 1.125rem;
 		letter-spacing: -0.01em;
 		min-height: 44px;
+		margin-right: auto;
 	}
 	.lang {
 		min-height: 44px;
@@ -104,6 +121,103 @@
 		font-size: 0.9375rem;
 		color: var(--ink-2);
 		text-decoration: none;
+	}
+	.desk {
+		display: none;
+	}
+	.foot {
+		display: none;
+	}
+	/* Phones: the room page shows its photo edge to edge, with its own buttons on top. */
+	@media (max-width: 899px) {
+		.top.on-room {
+			display: none;
+		}
+	}
+	/* Desktop: a real header with the navigation, a footer, no tab bar. */
+	@media (min-width: 900px) {
+		.top {
+			border-bottom: 1px solid var(--line);
+		}
+		.top .wrap {
+			height: 72px;
+		}
+		.desk {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+		}
+		.desk a:not(.btn) {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			min-height: 44px;
+			padding: 0 14px;
+			border-radius: 999px;
+			font-weight: 600;
+			font-size: 0.9375rem;
+			color: var(--ink-2);
+			text-decoration: none;
+		}
+		.desk a:not(.btn):hover {
+			background: var(--bg-2);
+			color: var(--ink);
+		}
+		.desk a[aria-current='page'] {
+			color: var(--ink);
+		}
+		.desk .post {
+			white-space: nowrap;
+			margin-left: 8px;
+			min-height: 44px;
+			padding: 10px 18px;
+		}
+		.desk .me {
+			padding-left: 6px !important;
+		}
+		.avatar.xs {
+			width: 30px;
+			height: 30px;
+			font-size: 0.8125rem;
+		}
+		.lang {
+			order: 3;
+		}
+		.tabs {
+			display: none !important;
+		}
+		.has-nav main {
+			padding-bottom: 64px;
+		}
+		main {
+			padding-bottom: 64px;
+		}
+		.foot {
+			display: block;
+			border-top: 1px solid var(--line);
+			background: var(--bg-2);
+			padding: 28px 0;
+			font-size: 0.9375rem;
+			color: var(--ink-2);
+		}
+		.foot .wrap {
+			display: flex;
+			justify-content: space-between;
+			gap: 24px;
+		}
+		.foot strong {
+			color: var(--ink);
+		}
+		.links {
+			display: flex;
+			gap: 20px;
+		}
+		.links a {
+			text-decoration: none;
+		}
+		.links a:hover {
+			text-decoration: underline;
+		}
 	}
 	.tabs {
 		position: fixed;
@@ -135,6 +249,10 @@
 	.ic {
 		position: relative;
 		display: inline-flex;
+	}
+	.badge.inline {
+		position: static;
+		margin-left: 2px;
 	}
 	.badge {
 		position: absolute;

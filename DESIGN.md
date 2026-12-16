@@ -38,6 +38,15 @@ The usual, done right. Aryan asked for patterns people already trust instead of 
 - Icons are Tabler outline at a 1.8 stroke, plus the real WhatsApp mark. The mark is green on white, and white inside the orange button.
 - The radius scale is 8, 10 and 12, plus full round for chips and avatars. Tap targets are 44 px or more.
 
+## Desktop (900 px and up)
+
+- A header replaces the tab bar: logo, Rooms, Requests, your name (or Sign in), the orange "Post a room" button and the language switch. A grey footer holds the guides.
+- Home: the room cards sit in a grid, 2 columns from 640 px and 3 from 1100 px, in a 1200 px container.
+- Room page, like Airbnb: one big photo and up to four small ones in a 440 px grid. Below it, the details sit on the left, and a sticky card on the right holds the price, Request, the phone-number promise and Share on WhatsApp. A phone gets the 640 px photo; a desktop gets the 1280 px one (`<picture>`).
+- Post: the form on the left, with a "What happens next" panel in grey on the right.
+- Settings-type pages (Your room, Requests, Me, Match) stay a 720 px column under the header.
+- The fixed bottom bars become part of the page, and the filter sheet becomes a centred dialog (from 640 px).
+
 ## Rules
 
 - Phone first at 360 px. The main action is always in the thumb zone.
