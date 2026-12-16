@@ -187,9 +187,9 @@ export const tr: Record<Key, string> = {
 	'login.err_no_channel': 'Şu an kod gönderemiyoruz. Daha sonra tekrar dene.',
 	'login.dev_note': 'Geliştirme modu: kod sunucu kaydında ve operatör panelinde.',
 
-	'request.h1': '{name} adlı kişiye istek',
+	'request.h1': '{name} için mesaj',
 	'request.intro': 'İlk mesajın',
-	'request.intro_hint': 'Profilinden biz yazdık. İstediğini değiştir.',
+	'request.intro_hint': 'Senin için yazdık. İstediğini değiştir.',
 	'request.left': 'Bugün {max} istekten {n} hakkın kaldı',
 	'request.promise': 'Telefon numaraları ancak ikiniz de kabul edince paylaşılır.',
 	'request.send': 'İsteği gönder',
@@ -230,10 +230,10 @@ export const tr: Record<Key, string> = {
 	'requests.for': '{district} bölgesindeki ilanın için ({kind})',
 	'requests.to': '{kind}, {district}, {rent} TL',
 	'requests.empty_host': 'Henüz istek yok. İlanın {n} grupta paylaşıldı.',
-	'requests.empty_host_none': 'Henüz istek yok. İlanını paylaş ki insanlar görsün.',
+	'requests.empty_host_none': 'Odalarına gelen istekler burada görünür.',
 	'requests.empty_seeker': 'Henüz istek göndermedin.',
 	'requests.find': 'Oda bul',
-	'requests.share_post': 'İlanını paylaş',
+	'requests.share_post': 'Odamı paylaş',
 
 	'match.h1': 'Eşleştiniz',
 	'match.you_and': 'Sen ve {name}',
@@ -573,5 +573,13 @@ export const tr: Record<Key, string> = {
 	'status.share_h': 'Gruplarında paylaş',
 	'status.copy_text': 'Metni kopyala',
 	'status.requests_row': 'İstekler',
-	'status.new_n': '{n} yeni'
+	'status.new_n': '{n} yeni',
+
+	// redesign v2
+	'requests.more': '{name} için diğer seçenekler',
+	'requests.empty_host_share': 'Henüz istek yok. İstek almak için odanı gruplarında paylaş.',
+
+	// redesign v2
+	'match.both_yes': 'Sen ve {name} ikiniz de evet dediniz',
+	'match.moved_done': 'Teşekkürler. Yeni evinde bol şans.'
 };

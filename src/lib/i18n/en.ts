@@ -195,9 +195,9 @@ export const en = {
 	'login.dev_note': 'Development mode: the code is in the server log and in the operator console.',
 
 	// P8 request sheet
-	'request.h1': 'Request to {name}',
+	'request.h1': 'Message to {name}',
 	'request.intro': 'Your first message',
-	'request.intro_hint': 'We wrote it from your profile. Change anything.',
+	'request.intro_hint': 'Written for you. Change anything you like.',
 	'request.left': '{n} of {max} requests left today',
 	'request.promise': 'Phone numbers are shared only after you both accept.',
 	'request.send': 'Send request',
@@ -239,10 +239,10 @@ export const en = {
 	'requests.for': 'For your {kind} in {district}',
 	'requests.to': '{kind} in {district}, {rent} TL',
 	'requests.empty_host': 'No requests yet. Your post is in {n} groups.',
-	'requests.empty_host_none': 'No requests yet. Share your post so people see it.',
-	'requests.empty_seeker': 'You haven’t sent any requests.',
+	'requests.empty_host_none': 'Requests for your rooms show up here.',
+	'requests.empty_seeker': 'You haven’t sent a request yet.',
 	'requests.find': 'Find a room',
-	'requests.share_post': 'Share your post',
+	'requests.share_post': 'Share my room',
 
 	// P10 match
 	'match.h1': 'It’s a match',
@@ -592,7 +592,15 @@ export const en = {
 	'status.share_h': 'Share it in your groups',
 	'status.copy_text': 'Copy text',
 	'status.requests_row': 'Requests',
-	'status.new_n': '{n} new'
+	'status.new_n': '{n} new',
+
+	// redesign v2
+	'requests.more': 'More for {name}',
+	'requests.empty_host_share': 'No requests yet. Share your room in your groups to get some.',
+
+	// redesign v2
+	'match.both_yes': 'You and {name} both said yes',
+	'match.moved_done': 'Thanks. Good luck in your new place.'
 } as const;
 
 export type Key = keyof typeof en;

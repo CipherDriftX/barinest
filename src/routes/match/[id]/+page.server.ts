@@ -2,6 +2,8 @@ import type { Actions, PageServerLoad } from './$types';
 import { error, redirect } from '@sveltejs/kit';
 import { matchFor, block } from '#lib/server/requests.ts';
 import { translator } from '#lib/i18n/index.ts';
+import { movedIn } from '#lib/server/found.ts';
+import { one } from '#lib/server/db.ts';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const me = locals.user;
@@ -19,11 +21,18 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		ikamet: m.listing.ikamet,
 		iAmHost: m.iAmHost,
 		listingId: m.listing.id,
-		address: m.listing.exact_address ? [m.listing.exact_address, m.listing.neighborhood, m.listing.district].filter(Boolean).join(', ') : null
+		address: m.listing.exact_address ? [m.listing.exact_address, m.listing.neighborhood, m.listing.district].filter(Boolean).join(', ') : null,
+		movedIn: Boolean(await one('SELECT 1 FROM found_events WHERE user_id = ? AND request_id = ?', me.id, params.id))
 	};
 };
 
 export const actions: Actions = {
+	moved: async ({ params, locals }) => {
+		const me = locals.user;
+		if (!me) redirect(303, '/login');
+		await movedIn(me.id, params.id);
+		return { moved: true };
+	},
 	block: async ({ params, locals }) => {
 		const me = locals.user;
 		if (!me) redirect(303, '/login');
