@@ -1,0 +1,37 @@
+import type { Actions, PageServerLoad } from './$types';
+import { fail } from '@sveltejs/kit';
+import { report, REPORT_REASONS, matchFor } from '#lib/server/requests.ts';
+import { getListing } from '#lib/server/listings.ts';
+import { db } from '#lib/server/db.ts';
+
+function target(url: URL, user: App.Locals['user']): { listingId?: string; userId?: string } | null {
+	const l = url.searchParams.get('l');
+	if (l && getListing(l)) return { listingId: l, userId: getListing(l)!.user_id };
+	const m = url.searchParams.get('m');
+	if (m && user) {
+		const match = matchFor(user, m);
+		if (match) return { listingId: match.listing.id, userId: match.iAmHost ? match.request.from_user : match.listing.user_id };
+	}
+	return null;
+}
+
+export const load: PageServerLoad = async ({ url, locals }) => ({ ok: target(url, locals.user) !== null, reasons: REPORT_REASONS });
+
+export const actions: Actions = {
+	// Tap 1 opened this page; tap 2 is a reason button, which sends the report (D5: 2 taps).
+	default: async ({ url, locals, request }) => {
+		const tg = target(url, locals.user);
+		const f = await request.formData();
+		if (!tg) return fail(404, { error: 'target' });
+		const id = report({ reporterUser: locals.user?.id, reporterVisitor: locals.visitor, ...tg, reason: String(f.get('reason') ?? '') });
+		if (!id) return fail(429, { error: 'limit' });
+		return { sent: id };
+	},
+	note: async ({ locals, request }) => {
+		const f = await request.formData();
+		const id = String(f.get('id') ?? '');
+		const note = String(f.get('note') ?? '').slice(0, 500);
+		db().prepare('UPDATE reports SET note = ? WHERE id = ? AND (reporter_visitor = ? OR reporter_user = ?)').run(note, id, locals.visitor, locals.user?.id ?? '');
+		return { sent: id, noted: true };
+	}
+};

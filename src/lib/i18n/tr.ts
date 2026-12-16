@@ -329,6 +329,7 @@ export const tr: Record<Key, string> = {
 	'status.ev_shared': '{name} grubunda paylaşıldı',
 	'status.ev_request': '{name} istek gönderdi',
 	'status.ev_filled': 'Tutuldu olarak işaretlendi',
+	'status.edit': 'İlanını düzenle',
 	'status.mark_filled': 'Tutuldu olarak işaretle',
 	'status.view_listing': 'İlanını gör',
 	'status.filled': 'Bu ilan tutuldu olarak işaretli.',
