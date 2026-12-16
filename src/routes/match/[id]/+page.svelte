@@ -3,119 +3,92 @@
 	import { t } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
-	let { data }: PageProps = $props();
+
+	// It's a match (docs/redesign.md 7.8): the number arrives here and only here, with one button
+	// to WhatsApp, the address, and the few things to check before paying.
+	let { data, form }: PageProps = $props();
 	const ik = $derived(data.kind === 'team' ? 'match.ikamet_team' : (`match.ikamet_${data.ikamet ?? 'no'}` as Key));
+	const moved = $derived(data.movedIn || form?.moved);
 </script>
 
-<div class="wrap stack page">
+<svelte:head><title>{t('match.h1')} · Hamkhooneh</title></svelte:head>
+
+<div class="wrap page">
 	<header class="hello">
 		<div class="pair" aria-hidden="true">
-			<span class="av">{data.me.slice(0, 1).toUpperCase()}</span>
-			<span class="av other">{data.other.first_name.slice(0, 1).toUpperCase()}</span>
+			<span class="avatar big">{data.me.slice(0, 1).toUpperCase()}</span>
+			<span class="avatar big other">{data.other.first_name.slice(0, 1).toUpperCase()}</span>
 		</div>
 		<h1>{t('match.h1')}</h1>
-		<p class="lead">{t('match.you_and', { name: data.other.first_name })}{#if data.other.university}<span class="muted">, {data.other.university}</span>{/if}</p>
+		<p class="muted">{t('match.both_yes', { name: data.other.first_name })}{#if data.other.university}{' · '}{data.other.university}{/if}</p>
 	</header>
 
 	<a class="btn primary block wa" href={data.wa} target="_blank" rel="noopener" data-testid="whatsapp"><Icon name="whatsapp" size={22} />{t('match.whatsapp', { name: data.other.first_name })}</a>
 
-	{#if data.address}
-		<p class="address"><Icon name="map-pin" size={20} /><span><strong>{t('match.address')}</strong><br />{data.address}</span></p>
-	{/if}
+	<ul class="facts section">
+		{#if data.address}
+			<li><Icon name="map-pin" size={24} /><span><strong>{t('match.address')}</strong><small>{data.address}</small></span></li>
+		{/if}
+		<li><Icon name="file-certificate" size={24} /><span><strong>{t('match.ikamet_h')}</strong><small>{t(ik)}</small></span></li>
+		<li class="safe">
+			<Icon name="shield-check" size={24} />
+			<span><strong>{t('match.safety_h')}</strong><small>{t('match.safety_1')} {t('match.safety_2')} {t('match.safety_3')}</small></span>
+		</li>
+	</ul>
 
-	<section class="safety" aria-labelledby="safe-h">
-		<h2 id="safe-h"><Icon name="shield-check" size={20} />{t('match.safety_h')}</h2>
-		<ol>
-			<li><strong>{t('match.safety_1')}</strong></li>
-			<li>{t('match.safety_2')}</li>
-			<li>{t('match.safety_3')}</li>
-			<li>{t('match.safety_4')}</li>
-		</ol>
-	</section>
-
-	<section class="card">
-		<h2 class="small-h"><Icon name="file-certificate" size={20} />{t('match.ikamet_h')}</h2>
-		<p>{t(ik)}</p>
-		<a class="link" href="/ikamet">{t('home.guide_ikamet')}</a>
-	</section>
-
-	<div class="stack end">
-		<a class="btn secondary block" href="/found?r={data.id}"><Icon name="home" size={18} />{t('match.found')}</a>
-		<div class="row">
-			<a class="link" href="/report?m={data.id}"><Icon name="flag" size={18} />{t('match.report', { name: data.other.first_name })}</a>
-			<form method="POST" action="?/block"><button class="link">{t('match.block', { name: data.other.first_name })}</button></form>
-		</div>
-	</div>
+	<ul class="rows end">
+		<li>
+			{#if moved}
+				<p class="rowlink done"><Icon name="check" size={22} /><span class="grow">{t('match.moved_done')}</span></p>
+			{:else}
+				<form method="POST" action="?/moved"><button class="rowlink"><Icon name="home" size={22} /><span class="grow">{t('match.found')}</span></button></form>
+			{/if}
+		</li>
+		<li><a class="rowlink bad" href="/report?m={data.id}"><Icon name="flag" size={22} /><span class="grow">{t('match.report', { name: data.other.first_name })}</span></a></li>
+		<li><form method="POST" action="?/block"><button class="rowlink"><Icon name="x" size={22} /><span class="grow">{t('match.block', { name: data.other.first_name })}</span></button></form></li>
+	</ul>
 </div>
 
 <style>
-	.page {
-		--gap: 18px;
-		padding-top: 12px;
-	}
 	.hello {
 		display: grid;
-		gap: 8px;
-		justify-items: start;
+		gap: 6px;
+		justify-items: center;
+		text-align: center;
+		padding: 24px 0 20px;
 	}
 	.pair {
 		display: flex;
+		margin-bottom: 8px;
 	}
-	.av {
-		width: 56px;
-		height: 56px;
-		border-radius: 50%;
-		display: grid;
-		place-items: center;
-		font: 800 1.4rem/1 var(--display);
-		background: var(--paper-2);
-		border: 3px solid var(--paper);
+	.big {
+		width: 72px;
+		height: 72px;
+		font-size: 1.75rem;
+		border: 3px solid var(--bg);
 	}
-	.av.other {
+	.other {
 		margin-left: -14px;
-		background: var(--act);
-		color: var(--act-ink);
-	}
-	.lead {
-		font-size: 1.1rem;
-		font-weight: 600;
+		background: var(--accent-bg);
+		color: var(--accent);
 	}
 	.wa {
-		min-height: 56px;
-		font-size: 1.05rem;
+		margin-bottom: 8px;
 	}
-	.address {
-		display: flex;
-		gap: 10px;
+	.facts strong {
+		font-weight: 600;
 	}
-	.address :global(svg) {
-		flex: none;
-		margin-top: 2px;
-	}
-	.safety {
-		padding: 16px;
-		border-radius: var(--r-l);
-		border: 1.5px solid var(--warn-line);
-		background: var(--warn-bg);
-		color: var(--warn-ink);
-	}
-	.safety h2,
-	.small-h {
-		display: flex;
-		gap: 8px;
-		align-items: center;
-		margin-bottom: 10px;
-	}
-	.safety ol {
-		margin: 0;
-		padding-left: 22px;
-		display: grid;
-		gap: 8px;
-	}
-	.card p {
-		color: var(--ink-2);
+	.safe > :global(svg) {
+		color: var(--ok);
 	}
 	.end {
-		--gap: 6px;
+		border-top: 1px solid var(--line);
+	}
+	.end form {
+		margin: 0;
+	}
+	.done {
+		color: var(--ok);
+		font-weight: 600;
 	}
 </style>
