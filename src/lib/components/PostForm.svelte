@@ -117,7 +117,7 @@
 		{/if}
 	</div>
 
-	<fieldset class="field" aria-invalid={Boolean(errors.ikamet)}>
+	<fieldset class="field">
 		<legend>{t('post.ikamet')}</legend>
 		<div class="choices">
 			{#each ['lease', 'taahhut', 'no'] as const as k (k)}
@@ -263,7 +263,6 @@
 		color: var(--ink-2);
 	}
 	.field .seg,
-	.field .suffix + .suffix,
 	.field .seg + .suffix {
 		margin-top: 4px;
 	}

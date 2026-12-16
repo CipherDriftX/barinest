@@ -600,7 +600,19 @@ export const en = {
 
 	// redesign v2
 	'match.both_yes': 'You and {name} both said yes',
-	'match.moved_done': 'Thanks. Good luck in your new place.'
+	'match.moved_done': 'Thanks. Good luck in your new place.',
+
+	// redesign v2
+	'me.photo_change': 'Change your photo',
+	'me.not_set': 'Not set',
+	'me.student': 'Student check',
+	'me.student_get': 'Get it',
+	'me.student_done': 'Checked',
+	'me.student_pending': 'Waiting for a check',
+	'me.filled': 'Filled',
+	'me.guide_ikamet': 'Ikamet guide',
+	'me.guide_safety': 'Staying safe',
+	'me.delete_type': 'Type DELETE to confirm.'
 } as const;
 
 export type Key = keyof typeof en;
