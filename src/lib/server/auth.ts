@@ -48,14 +48,18 @@ export async function startLogin(
 	const phone = normalizePhone(rawPhone);
 	if (!phone) return { ok: false, error: 'phone' };
 	const existing = db().prepare('SELECT id FROM users WHERE phone = ?').get(phone);
+	const prevRow = db().prepare('SELECT sent_at, pending FROM otp WHERE phone = ?').get(phone) as { sent_at: string; pending: string } | undefined;
+	if (!existing && !pending.first_name && !pending.gender && prevRow) {
+		// "Send a new code" from the code screen posts only the phone: keep what they gave the first time.
+		pending = { ...(JSON.parse(prevRow.pending) as typeof pending), ...(pending.lang ? { lang: pending.lang } : {}) };
+	}
 	if (!existing) {
 		const name = (pending.first_name ?? '').trim();
 		if (name.length < 1 || name.length > 40) return { ok: false, error: 'name', phone };
 		if (!['f', 'm', 'x'].includes(pending.gender ?? '')) return { ok: false, error: 'gender', phone };
 	}
-	const prev = db().prepare('SELECT sent_at FROM otp WHERE phone = ?').get(phone) as { sent_at: string } | undefined;
-	if (prev) {
-		const ago = (Date.now() - Date.parse(prev.sent_at)) / 1000;
+	if (prevRow) {
+		const ago = (Date.now() - Date.parse(prevRow.sent_at)) / 1000;
 		if (ago < RESEND_AFTER_S) return { ok: false, error: 'wait', wait: Math.ceil(RESEND_AFTER_S - ago), phone };
 	}
 	if (!providerReady('whatsapp') && !devDelivery()) return { ok: false, error: 'no_channel', phone };

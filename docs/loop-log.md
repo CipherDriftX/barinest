@@ -16,13 +16,13 @@ Measured by `npx playwright test` against the production build (`node build`) on
 
 | D | Pass line | Now | Status |
 |---|---|---|---|
-| D1 | 6 taps, 90 s | 5 taps; 4.4 s machine on slow 4G + about 26 s human (estimate) | green (estimate) |
+| D1 | 6 taps, 90 s | 6 taps (rule: every button, link or choice tap, plus 2 to read the WhatsApp code from the notification; autofocused fields and the keyboard's Next key are typing; the code submits itself at 6 digits); 4.2 s machine on slow 4G + about 27 s human (estimate) | green, at the line (estimate) |
 | D2 | 2 min | 19 taps, 38 typed characters; 4.9 s machine + about 64 s human (estimate) | green (estimate) |
-| D3 | under 2 s on slow 4G, rich preview | FCP 488 ms, LCP 1,320 ms, load 1,902 ms; og:title "Room in Kadıköy · 11,000 TL", JPEG og:image; a WhatsApp-UA fetch adds no view | green (local server; recheck on real hosting) |
+| D3 | under 2 s on slow 4G, rich preview | FCP 468 ms, LCP 1,420 ms, load 1,909 ms (last run; 1,320 to 1,420 ms over runs); og:title "Room in Kadıköy · 11,000 TL", JPEG og:image; a WhatsApp-UA fetch adds no view | green (local server; recheck on real hosting) |
 | D4 | no dead ends | empty home, empty Find (alerts, ready seeker post, near misses), missing listing, missing match, empty inbox, ikamet guide: each has a next action | green (pages tested: 6) |
-| D5 | no number before accept, report in 2 taps, women-only on the server | men refused in the UI and on a forged POST; no phone in listing or sent-requests HTML before accept; wa.me for both after; report in 2 taps without signing in; 8 unit tests on the server rules | green |
+| D5 | no number before accept, report in 2 taps, women-only on the server | men refused in the UI and on a forged POST; no phone in listing or sent-requests HTML before accept; wa.me for both after; report in 2 taps from a listing without signing in, and in 2 taps from a requester's card in the host's inbox; block hides the card; 8 unit tests on the server rules | green |
 | D6 | 100% of rooms answer ikamet, filter works | DB CHECK constraint plus a required field; filter hides "no ikamet" rooms | green |
-| D7 | 100% EN + TR, checked by a native Turkish speaker | 479 strings, every key in both languages with the same placeholders (unit test) | **red: native speaker check not done** |
+| D7 | 100% EN + TR, checked by a native Turkish speaker | 480 strings, every key in both languages with the same placeholders (unit test); side-by-side review file `docs/strings-en-tr.md` ready | **red: native speaker check not done** |
 | D8 | zero fake records, every badge names its check | no seed data (tests assert an empty DB at start), proof line hidden under 5 real rooms a week, badges say what was checked and when, preview bots not counted as views | green |
 | D9 | 10 real listings, 5 real matches in 2 weeks | 0 of 10, 0 of 5: not launched | **red: needs hosting, the WhatsApp account and the group admins** |
 
@@ -30,8 +30,29 @@ Gave-up points found:
 - Sara, slow phone: a number typed before the page's JS loaded was wiped by hydration. Fixed: login and the request sheet are plain HTML forms.
 - Sara, slow 4G: the listing page's LCP was 2.3 s. Fixed: no framework JS on the listing page and no font preload (now 1.32 s).
 - Anyone: the report button failed (SvelteKit refuses a default action next to a named one). Fixed.
+- Sara, code didn't arrive: "Send a new code" bounced a new user back to the first screen with "Write your first name". Fixed: the resend keeps what she typed and stays on the code screen.
+- Host: a requester's card had no report or block, and that card is the channel for harassment. Fixed: report in 2 taps and block from the card.
+- Security: the login `next` link accepted `/\evil.com` (an open redirect, in a product fighting link scams). Fixed: only same-origin paths.
 
 Changed: PRs #18, #20, #22, #24, #26, #28.
-Cut: nothing. Deferred with reasons: Telegram alerts (linking a chat needs the bot account), Persian group posts (open question 1), removing photos in edit, alert sends moved to a queue (fine at this scale).
+Cut: the "tell us what your office accepted" line on P13 had no way to answer (a D4 dead end). The page now says there are no reports yet and to check with the office.
+Deferred, not built yet (PLAN section 6 lets them wait until D1 to D8 pass):
+
+| Page | Missing |
+|---|---|
+| P2 | SMS fallback and "switch channel" (see the +98 blocker below) |
+| P0, P4, P10 | Photos of the people (only names, universities and prompts now) |
+| P3, P6 | A 90-second seeker profile flow with a progress bar, and alerts on by default after it (the profile is now a section of the Me page) |
+| P12 | Daily summary, and Telegram alerts (linking a chat needs the bot account) |
+| Section 3 | "Lease ends soon" and "your post was shared" messages |
+| P18 | Persian group post text (open question 1) |
+| P11 | Removing photos in edit |
 Learned: impeccable flagged the warm cream ground as the reflexive AI surface. The palette is now a Bosphorus grey-blue ground with the ferry life-ring orange as the only action colour.
-Next: launch blockers only Aryan can clear. (1) Hosting with a persistent disk: SQLite can't live on Cloudflare Pages, so a small VPS or a host with a volume. (2) The Meta WhatsApp Business account and an OTP template. (3) A native Turkish speaker reads all 479 strings. (4) Open questions 1 to 4 in PLAN.md. Then the real-user check (D9).
+Next: launch blockers only Aryan can clear.
+1. **+98 numbers can't get WhatsApp login codes.** Meta's WhatsApp Business Platform doesn't deliver to users in Iran (developers.facebook.com, WhatsApp Business Platform support page), and Twilio's error 63058 says this covers every number starting with +98. A student who just arrived and still uses an Iranian WhatsApp number can't sign in. Before launch, a second code channel is needed: email codes or a Telegram bot. This needs a decision and a PLAN.md PR.
+2. Hosting with a persistent disk. SQLite can't live on Cloudflare Pages, so use a small VPS or a host with a volume.
+3. The Meta WhatsApp Business account and an OTP template, for Turkish numbers.
+4. A native Turkish speaker reads `docs/strings-en-tr.md`.
+5. Open questions 1 to 4 in PLAN.md.
+
+Then the real-user check (D9).

@@ -240,6 +240,7 @@ export const tr: Record<Key, string> = {
 	'match.whatsapp': '{name} ile WhatsApp’ta yazış',
 	'match.wa_text_host': 'Merhaba {name}, ben Hamkhooneh’den {me}. {district} bölgesindeki odam için isteğini kabul ettim. Ne zaman görmeye gelebilirsin?',
 	'match.wa_text_seeker': 'Merhaba {name}, ben Hamkhooneh’den {me}. {district} bölgesindeki oda için isteğimi kabul ettiğin için teşekkürler. Ne zaman görmeye gelebilirim?',
+	'match.address': 'Adres',
 	'match.safety_h': 'Para ödemeden önce',
 	'match.safety_1': 'Odayı yüz yüze görmeden ve insanlarla tanışmadan asla kapora ödeme.',
 	'match.safety_2': 'Gündüz buluşun ya da yanında bir arkadaşın olsun.',
@@ -397,7 +398,7 @@ export const tr: Record<Key, string> = {
 	'guide.deadlines_2': 'Adresini erken ayarla: yurt rezervasyonunun ya da vizesiz kalış süresinin bitişi gerçek son tarihindir.',
 	'guide.official_h': 'Resmî sayfalar',
 	'guide.outcomes_h': 'Öğrencilerin anlattıkları',
-	'guide.outcomes_none': 'Henüz anlatan yok. Randevundan sonra ofisinin neyi kabul ettiğini bize yaz, sonraki öğrenci bilsin.',
+	'guide.outcomes_none': 'Henüz öğrencilerden gelen bir bilgi yok. Gelene kadar, bir şey imzalamadan önce ofisine sor.',
 	'guide.check_office': 'Ofisine sor',
 
 	'safety.h1': 'Güvenlik',

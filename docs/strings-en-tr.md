@@ -1,0 +1,486 @@
+# All strings, English and Turkish side by side
+
+For the D7 check by a native Turkish speaker. 480 strings, generated from `src/lib/i18n/` on 2026-12-16. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
+
+| Key | English | Türkçe |
+|---|---|---|
+| `meta.title` | Hamkhooneh: rooms for students in Istanbul | Hamkhooneh: İstanbul’da öğrenciler için oda |
+| `meta.description` | Rooms and flatmates for students in Istanbul. Every room says if you can register your ikamet there. Numbers stay hidden until you both say yes. | İstanbul’da öğrenciler için oda ve ev arkadaşı. Her ilan, o adreste ikamet alıp alamayacağını söyler. İkiniz de kabul edene kadar numaralar gizli kalır. |
+| `skip` | Skip to content | İçeriğe geç |
+| `lang.other` | Türkçe | English |
+| `lang.other_code` | tr | en |
+| `nav.find` | Find | Ara |
+| `nav.post` | Post | İlan ver |
+| `nav.requests` | Requests | İstekler |
+| `nav.me` | Me | Ben |
+| `nav.main` | Main | Ana menü |
+| `common.tl` | {n} TL | {n} TL |
+| `common.per_month` | a month | aylık |
+| `common.copy` | Copy | Kopyala |
+| `common.copied` | Copied | Kopyalandı |
+| `common.share_whatsapp` | Share on WhatsApp | WhatsApp’ta paylaş |
+| `common.copy_link` | Copy link | Bağlantıyı kopyala |
+| `common.back` | Back | Geri |
+| `common.save` | Save | Kaydet |
+| `common.optional` | optional | isteğe bağlı |
+| `common.required` | required | zorunlu |
+| `common.or` | or | veya |
+| `common.today` | today | bugün |
+| `common.days_ago` | {n} days ago | {n} gün önce |
+| `common.day_ago` | yesterday | dün |
+| `common.hours_ago` | {n} h ago | {n} saat önce |
+| `common.minutes_ago` | just now | az önce |
+| `common.min` | {n} min | {n} dk |
+| `common.months` | {n} months | {n} ay |
+| `common.month` | 1 month | 1 ay |
+| `common.error_generic` | Something went wrong on our side. Try again in a minute. | Bizim tarafta bir sorun oldu. Bir dakika sonra tekrar dene. |
+| `common.signin` | Sign in | Giriş yap |
+| `common.signout` | Sign out | Çıkış yap |
+| `home.h1` | Find a room you can register your ikamet at. | İkametini kaydedebileceğin bir oda bul. |
+| `home.lead` | For students in Istanbul. Post once and we share it in the student groups. Phone numbers stay hidden until you both say yes. | İstanbul’daki öğrenciler için. Bir kez ilan ver, öğrenci gruplarında biz paylaşalım. İkiniz de kabul edene kadar telefon numaraları gizli kalır. |
+| `home.need` | I need a room | Oda arıyorum |
+| `home.need_sub` | See rooms and request one in a minute | Odaları gör, bir dakikada istek gönder |
+| `home.have` | I have a room | Odam var |
+| `home.have_sub` | Post in 2 minutes, we share it for you | 2 dakikada ilan ver, senin için paylaşalım |
+| `home.team` | Team up to rent together | Birlikte kiralamak için ekip kur |
+| `home.team_sub` | Find 1 or 2 people, all names on the lease | 1 veya 2 kişi bul, herkesin adı sözleşmede olsun |
+| `home.proof` | {n} rooms posted this week | Bu hafta {n} oda ilanı verildi |
+| `home.guides` | Before you look | Aramaya başlamadan önce |
+| `home.guide_ikamet` | Ikamet and your address: what offices ask for | İkamet ve adresin: ofisler ne istiyor |
+| `home.guide_safety` | Kapora scams and how to avoid them | Kapora dolandırıcılığı ve nasıl korunursun |
+| `kind.room` | Room | Oda |
+| `kind.team` | Team-up | Ekip |
+| `listing.room_in` | Room in {district} | {district} bölgesinde oda |
+| `listing.team_in` | {n} people want to rent in {district} | {n} kişi, {district} bölgesinde ev kiralamak istiyor |
+| `listing.your_share` | your share | senin payın |
+| `listing.budget_each` | budget for each person | kişi başı bütçe |
+| `listing.bills_included` | bills included | faturalar dahil |
+| `listing.bills_about` | bills about {n} TL | faturalar yaklaşık {n} TL |
+| `listing.bills_unknown` | bills extra, amount not given | faturalar ayrı, tutar belirtilmemiş |
+| `listing.deposit` | deposit {n} TL | depozito {n} TL |
+| `listing.no_deposit` | no deposit | depozito yok |
+| `listing.deposit_unknown` | deposit not given | depozito belirtilmemiş |
+| `listing.commute` | {min} min to {uni} | {uni}: {min} dk |
+| `listing.commute_note` | poster's estimate | ilan sahibinin tahmini |
+| `listing.near_uni` | near {uni} | {uni} yakını |
+| `listing.from` | from {date} | {date} itibarıyla |
+| `listing.min_stay` | at least {n} | en az {n} |
+| `listing.women_only` | Women only | Sadece kadınlar |
+| `listing.verified_women_only` | Only verified women can request | Sadece doğrulanmış kadınlar istek gönderebilir |
+| `listing.mixed` | Mixed | Karma |
+| `listing.posted` | Posted {ago} | {ago} yayınlandı |
+| `listing.photos` | Photos | Fotoğraflar |
+| `listing.photo_alt` | Photo {n} of the room in {district} | {district} bölgesindeki odanın {n}. fotoğrafı |
+| `listing.no_photos` | No photos | Fotoğraf yok |
+| `listing.who` | Who lives there | Evde kimler yaşıyor |
+| `listing.who_team` | Who is in the team | Ekipte kimler var |
+| `listing.house` | House rules and habits | Ev kuralları ve alışkanlıklar |
+| `listing.note` | From {name} | {name} diyor ki |
+| `listing.trust` | What we checked | Neleri kontrol ettik |
+| `listing.request_room` | Request this room | Bu oda için istek gönder |
+| `listing.request_team` | Ask to join this team | Bu ekibe katılmak iste |
+| `listing.request_sent` | You sent a request | İstek gönderdin |
+| `listing.see_request` | See your request | İsteğini gör |
+| `listing.own` | This is your listing | Bu senin ilanın |
+| `listing.own_status` | See shares and requests | Paylaşımları ve istekleri gör |
+| `listing.alerts` | Get rooms like this | Buna benzer odalardan haberim olsun |
+| `listing.have_room` | I have a room too | Benim de odam var |
+| `listing.report` | Report this listing | Bu ilanı bildir |
+| `listing.requests_count` | {n} people requested this | {n} kişi istek gönderdi |
+| `listing.filled_h` | This room is taken. | Bu oda tutuldu. |
+| `listing.filled_team_h` | This team found its flat. | Bu ekip evini buldu. |
+| `listing.removed_h` | This listing was removed. | Bu ilan kaldırıldı. |
+| `listing.similar` | Similar rooms right now | Şu an benzer odalar |
+| `listing.no_similar` | No similar rooms right now. Turn on alerts and you hear first when one is posted. | Şu an benzer oda yok. Bildirimleri aç, yeni bir oda eklenince ilk sen duy. |
+| `listing.closed_area` | Fatih and Esenyurt were reported closed to new foreign residence registrations in 2026. Check with your office before you move. | Fatih ve Esenyurt’un 2026’da yeni yabancı ikamet kayıtlarına kapalı olduğu bildirildi. Taşınmadan önce göç idaresi ofisine sor. |
+| `listing.how_team` | How renting together works | Birlikte kiralamak nasıl olur |
+| `listing.how_team_1` | Everyone signs the lease, so every name is on it. That is the cleanest address for an ikamet. | Herkes kira sözleşmesini imzalar, böylece herkesin adı sözleşmede olur. İkamet için en temiz adres budur. |
+| `listing.how_team_2` | Each person usually needs a passport, a Turkish tax number and a phone number. Some landlords also ask for a student certificate. | Genelde herkesin pasaportu, vergi numarası ve telefon numarası gerekir. Bazı ev sahipleri öğrenci belgesi de ister. |
+| `listing.how_team_3` | Split the deposit equally and write down who paid what. Pay the deposit only after you have seen the flat and signed. | Depozitoyu eşit bölün ve kimin ne ödediğini yazın. Depozitoyu ancak evi gördükten ve imzaladıktan sonra ödeyin. |
+| `ikamet.label` | Ikamet | İkamet |
+| `ikamet.lease` | Your name can go on the lease | Adın kira sözleşmesine yazılabilir |
+| `ikamet.taahhut` | The host gives a notarized taahhütname | Ev sahibi noter onaylı taahhütname verir |
+| `ikamet.no` | You can’t register your ikamet at this address | Bu adreste ikamet kaydı yapılamaz |
+| `ikamet.lease_help` | A lease in your name is the address proof most offices accept. | Adına yapılmış bir kira sözleşmesi, çoğu ofisin kabul ettiği adres belgesidir. |
+| `ikamet.taahhut_help` | A taahhütname is a promise, signed at a notary, that you live at the host’s address. Many offices accept it. Rules differ by office. | Taahhütname, ev sahibinin adresinde oturduğunu noterde imzalanarak verilen bir beyandır. Birçok ofis kabul ediyor. Kurallar ofise göre değişir. |
+| `ikamet.no_help` | You will need another address for your residence permit. | İkamet izni için başka bir adrese ihtiyacın olacak. |
+| `ikamet.team` | Everyone on the lease | Herkes sözleşmede |
+| `fact.smoking` | Smoking | Sigara |
+| `fact.smoking.no` | No smoking | Sigara içilmez |
+| `fact.smoking.outside` | Smoking on the balcony only | Sigara sadece balkonda |
+| `fact.smoking.yes` | Smoking is fine | Sigara içilebilir |
+| `fact.guests` | Guests | Misafir |
+| `fact.guests.rarely` | Guests rarely | Misafir nadiren gelir |
+| `fact.guests.sometimes` | Guests sometimes | Misafir bazen gelir |
+| `fact.guests.often` | Guests often | Misafir sık gelir |
+| `fact.clean` | Cleaning | Temizlik |
+| `fact.clean.relaxed` | Relaxed about tidiness | Düzen konusunda rahat |
+| `fact.clean.tidy` | Tidy | Düzenli |
+| `fact.clean.very` | Very clean, cleaning rota | Çok temiz, temizlik sırası var |
+| `fact.quiet` | Quiet hours | Sessiz saatler |
+| `fact.quiet.22` | Quiet after 22:00 | 22:00’den sonra sessiz |
+| `fact.quiet.23` | Quiet after 23:00 | 23:00’ten sonra sessiz |
+| `fact.quiet.00` | Quiet after midnight | Gece yarısından sonra sessiz |
+| `fact.quiet.late` | Late nights are fine | Geç saatler sorun değil |
+| `fact.food` | Food | Yemek |
+| `fact.food.own` | Everyone buys their own food | Herkes kendi yemeğini alır |
+| `fact.food.share` | We share food and cook together | Yemekleri paylaşır, birlikte pişiririz |
+| `fact.unset` | Not given | Belirtilmemiş |
+| `fit.both_nonsmoking` | You both don’t smoke | İkiniz de sigara içmiyorsunuz |
+| `fit.smoke_clash` | They allow smoking, you don’t smoke | Evde sigara içiliyor, sen içmiyorsun |
+| `fit.quiet_match` | Same quiet hours as you | Sessiz saatleriniz aynı |
+| `fit.quiet_clash` | Quiet after {theirs}; you go to bed later | {theirs} sonrası sessiz; sen daha geç yatıyorsun |
+| `fit.budget_ok` | Inside your budget | Bütçene uygun |
+| `fit.budget_over` | {n} TL over your budget | Bütçeni {n} TL aşıyor |
+| `fit.move_ok` | Free by your move-in date | Taşınma tarihinde boş |
+| `fit.food_match` | Same about food | Yemek konusunda aynı düşünüyorsunuz |
+| `prompt.strict_about` | I’m strict about… | Şu konuda titizim… |
+| `prompt.weeknight` | A normal weeknight for me is… | Sıradan bir hafta içi akşamım… |
+| `prompt.kitchen` | In the kitchen I… | Mutfakta ben… |
+| `prompt.weekend` | My weekends are… | Hafta sonlarım… |
+| `prompt.need_from_you` | What I need from a flatmate… | Bir ev arkadaşından beklediğim… |
+| `badge.phone` | Phone verified | Telefon doğrulandı |
+| `badge.phone_how` | We sent a code to this number on WhatsApp and it was typed back. | Bu numaraya WhatsApp’tan bir kod gönderdik ve kod geri girildi. |
+| `badge.student` | Student verified | Öğrenci doğrulandı |
+| `badge.student_how` | {check}, on {date}. | {check}, {date} tarihinde. |
+| `badge.video` | Room video-checked | Oda görüntülü kontrol edildi |
+| `badge.video_how` | One of our team walked through the room on a video call on {date}. | Ekibimizden biri {date} tarihinde görüntülü aramada odayı gezdi. |
+| `badge.none` | Not checked yet | Henüz kontrol edilmedi |
+| `badge.none_how` | Only the phone number is checked. Meet in person before you pay anything. | Sadece telefon numarası kontrol edildi. Para ödemeden önce yüz yüze görüşün. |
+| `login.h1` | Your number, then you’re in | Numaranı yaz, içeri gir |
+| `login.why_request` | Sign in to send your request. It takes about 30 seconds. | İsteğini göndermek için giriş yap. Yaklaşık 30 saniye sürer. |
+| `login.why_post` | Sign in to post. It takes about 30 seconds. | İlan vermek için giriş yap. Yaklaşık 30 saniye sürer. |
+| `login.why_alerts` | Sign in to get alerts. | Bildirim almak için giriş yap. |
+| `login.phone` | WhatsApp number | WhatsApp numarası |
+| `login.phone_hint` | Turkish or Iranian number, for example 0532 123 45 67 | Türkiye veya İran numarası, örneğin 0532 123 45 67 |
+| `login.name` | First name | Adın |
+| `login.name_hint` | Others see only your first name. | Diğerleri sadece adını görür. |
+| `login.gender` | You are | Sen |
+| `login.gender_f` | Woman | Kadın |
+| `login.gender_m` | Man | Erkek |
+| `login.gender_x` | Other or prefer not to say | Diğer veya belirtmek istemiyorum |
+| `login.gender_why` | We ask because women-only rooms are checked on our side. | Soruyoruz çünkü sadece kadınlara açık odaları biz kontrol ediyoruz. |
+| `login.existing` | Signed up before? Just enter your number. | Daha önce kayıt oldun mu? Sadece numaranı yaz. |
+| `login.promise` | Your number is never shown to anyone until you both accept. | İkiniz de kabul edene kadar numaran hiç kimseye gösterilmez. |
+| `login.send` | Send code on WhatsApp | Kodu WhatsApp’tan gönder |
+| `login.code_h1` | Enter the code | Kodu gir |
+| `login.code_sent` | We sent a 6-digit code to {phone} on WhatsApp. | {phone} numarasına WhatsApp’tan 6 haneli bir kod gönderdik. |
+| `login.code` | Code | Kod |
+| `login.verify` | Continue | Devam et |
+| `login.resend_in` | No code? You can ask for a new one in {n} s. | Kod gelmedi mi? {n} sn sonra yeni kod isteyebilirsin. |
+| `login.resend` | Send a new code | Yeni kod gönder |
+| `login.change` | Change number | Numarayı değiştir |
+| `login.err_phone` | This doesn’t look like a phone number. Use the format 0532 123 45 67 or +98 912 345 6789. | Bu bir telefon numarasına benzemiyor. 0532 123 45 67 veya +98 912 345 6789 biçimini kullan. |
+| `login.err_name` | Write your first name. | Adını yaz. |
+| `login.err_gender` | Choose one. | Birini seç. |
+| `login.err_wait` | Wait {n} s before asking for a new code. | Yeni kod istemeden önce {n} sn bekle. |
+| `login.err_code` | That code is wrong. Check the latest message on WhatsApp. | Kod yanlış. WhatsApp’taki son mesaja bak. |
+| `login.err_expired` | This code expired. Ask for a new one. | Bu kodun süresi doldu. Yeni kod iste. |
+| `login.err_locked` | Too many wrong codes. Ask for a new one. | Çok fazla yanlış kod girildi. Yeni kod iste. |
+| `login.err_banned` | This account was closed after a report. | Bu hesap bir bildirim sonrası kapatıldı. |
+| `login.err_no_channel` | We can’t send codes right now. Try again later. | Şu an kod gönderemiyoruz. Daha sonra tekrar dene. |
+| `login.dev_note` | Development mode: the code is in the server log and in the operator console. | Geliştirme modu: kod sunucu kaydında ve operatör panelinde. |
+| `request.h1` | Request to {name} | {name} adlı kişiye istek |
+| `request.intro` | Your first message | İlk mesajın |
+| `request.intro_hint` | We wrote it from your profile. Change anything. | Profilinden biz yazdık. İstediğini değiştir. |
+| `request.left` | {n} of {max} requests left today | Bugün {max} istekten {n} hakkın kaldı |
+| `request.promise` | Phone numbers are shared only after you both accept. | Telefon numaraları ancak ikiniz de kabul edince paylaşılır. |
+| `request.send` | Send request | İsteği gönder |
+| `request.prefill` | Hi {host}, I’m {name}.{uni} I’d like to move in {date}.{facts} | Merhaba {host}, ben {name}.{uni} {date} itibarıyla taşınmak istiyorum.{facts} |
+| `request.prefill_uni` |  I study at {uni}. |  {uni} öğrencisiyim. |
+| `request.prefill_team` | Hi {host}, I’m {name}.{uni} I’d like to join your team and rent together from {date}.{facts} | Merhaba {host}, ben {name}.{uni} {date} itibarıyla ekibinize katılıp birlikte kiralamak istiyorum.{facts} |
+| `request.err_women_only` | This room is for women only. | Bu oda sadece kadınlar için. |
+| `request.err_verified_women_only` | The host accepts requests only from verified women. Verify your student status on your profile first. | İlan sahibi sadece doğrulanmış kadınlardan istek kabul ediyor. Önce profilinden öğrenci durumunu doğrula. |
+| `request.err_limit` | You used your {max} requests for today. More tomorrow. This keeps requests thoughtful. | Bugünkü {max} isteğini kullandın. Yarın yenilenir. Böylece istekler özenli kalır. |
+| `request.err_duplicate` | You already requested this. | Buna zaten istek gönderdin. |
+| `request.err_own` | This is your own listing. | Bu senin kendi ilanın. |
+| `request.err_closed` | This listing is not open anymore. | Bu ilan artık açık değil. |
+| `request.err_blocked` | You can’t request this listing. | Bu ilana istek gönderemezsin. |
+| `request.err_intro` | Write at least a short hello (10 characters or more), with no phone numbers. | Kısa bir merhaba yaz (en az 10 karakter), telefon numarası olmadan. |
+| `request.err_not_found` | This listing doesn’t exist. | Böyle bir ilan yok. |
+| `request.sent_h` | Request sent | İstek gönderildi |
+| `request.sent_body` | {host} will see it now. We message you on WhatsApp when they answer. | {host} şimdi görecek. Cevap verince sana WhatsApp’tan yazarız. |
+| `request.sent_next` | While you wait | Beklerken |
+| `requests.h1` | Requests | İstekler |
+| `requests.received` | Received | Gelen |
+| `requests.sent` | Sent | Gönderilen |
+| `requests.accept` | Accept | Kabul et |
+| `requests.decline` | Decline | Reddet |
+| `requests.decline_reason` | Reason sent for you | Senin adına gönderilecek sebep |
+| `requests.reason_none` | No reason | Sebep yok |
+| `requests.reason_filled_soon` | The room is almost taken | Oda neredeyse tutuldu |
+| `requests.reason_not_fit` | We are looking for a different fit | Farklı birini arıyoruz |
+| `requests.reason_other_person` | We chose someone else | Başka birini seçtik |
+| `requests.waiting` | Waiting {n} h for your answer | {n} saattir cevabını bekliyor |
+| `requests.status.sent` | Sent | Gönderildi |
+| `requests.status.seen` | Seen | Görüldü |
+| `requests.status.accepted` | Accepted | Kabul edildi |
+| `requests.status.declined` | Declined | Reddedildi |
+| `requests.status.withdrawn` | Withdrawn | Geri çekildi |
+| `requests.status.filled` | Room taken | Oda tutuldu |
+| `requests.open_match` | Open the match | Eşleşmeyi aç |
+| `requests.for` | For your {kind} in {district} | {district} bölgesindeki ilanın için ({kind}) |
+| `requests.to` | {kind} in {district}, {rent} TL | {kind}, {district}, {rent} TL |
+| `requests.empty_host` | No requests yet. Your post is in {n} groups. | Henüz istek yok. İlanın {n} grupta paylaşıldı. |
+| `requests.empty_host_none` | No requests yet. Share your post so people see it. | Henüz istek yok. İlanını paylaş ki insanlar görsün. |
+| `requests.empty_seeker` | You haven’t sent any requests. | Henüz istek göndermedin. |
+| `requests.find` | Find a room | Oda bul |
+| `requests.share_post` | Share your post | İlanını paylaş |
+| `match.h1` | It’s a match | Eşleştiniz |
+| `match.you_and` | You and {name} | Sen ve {name} |
+| `match.whatsapp` | Message {name} on WhatsApp | {name} ile WhatsApp’ta yazış |
+| `match.wa_text_host` | Hi {name}, this is {me} from Hamkhooneh. I accepted your request for my room in {district}. When can you come to see it? | Merhaba {name}, ben Hamkhooneh’den {me}. {district} bölgesindeki odam için isteğini kabul ettim. Ne zaman görmeye gelebilirsin? |
+| `match.wa_text_seeker` | Hi {name}, this is {me} from Hamkhooneh. Thanks for accepting my request for the room in {district}. When can I come to see it? | Merhaba {name}, ben Hamkhooneh’den {me}. {district} bölgesindeki oda için isteğimi kabul ettiğin için teşekkürler. Ne zaman görmeye gelebilirim? |
+| `match.address` | Address | Adres |
+| `match.safety_h` | Before you pay anything | Para ödemeden önce |
+| `match.safety_1` | Never pay a kapora (deposit) before you have seen the room in person and met the people. | Odayı yüz yüze görmeden ve insanlarla tanışmadan asla kapora ödeme. |
+| `match.safety_2` | Meet in daylight, or bring a friend. | Gündüz buluşun ya da yanında bir arkadaşın olsun. |
+| `match.safety_3` | Check that their ID shows the same first name as their profile. | Kimliğindeki adın profildeki adla aynı olduğuna bak. |
+| `match.safety_4` | If anything feels wrong, report it. We read every report. | Bir şey yanlış gelirse bildir. Her bildirimi okuyoruz. |
+| `match.ikamet_h` | Ask about your ikamet | İkametini sor |
+| `match.ikamet_lease` | They offer your name on the lease. Ask to see the lease draft before you pay. | Adının kira sözleşmesine yazılmasını öneriyorlar. Ödeme yapmadan önce sözleşme taslağını görmek iste. |
+| `match.ikamet_taahhut` | They offer a notarized taahhütname. Agree on when you go to the notary together, and who pays the fee. | Noter onaylı taahhütname öneriyorlar. Notere ne zaman birlikte gideceğinizi ve ücreti kimin ödeyeceğini konuşun. |
+| `match.ikamet_no` | This address can’t be used for your ikamet. Plan another address. | Bu adres ikametin için kullanılamaz. Başka bir adres planla. |
+| `match.ikamet_team` | Rent together with everyone on the lease. Each person needs their passport and tax number. | Herkesin adı sözleşmede olacak şekilde birlikte kiralayın. Herkesin pasaportu ve vergi numarası gerekir. |
+| `match.found` | We moved in together | Birlikte taşındık |
+| `match.report` | Report {name} | {name} adlı kişiyi bildir |
+| `match.block` | Block {name} | {name} adlı kişiyi engelle |
+| `match.not_found` | This match doesn’t exist, or you’re not part of it. | Böyle bir eşleşme yok ya da sen bu eşleşmede değilsin. |
+| `post.h1_room` | Post a room | Oda ilanı ver |
+| `post.h1_team` | Start a team-up | Ekip kur |
+| `post.kind` | What are you posting? | Ne ilanı veriyorsun? |
+| `post.kind_room` | A room in my flat | Evimdeki bir oda |
+| `post.kind_team` | A team looking for a flat | Ev arayan bir ekip |
+| `post.photos` | Photos of the room | Odanın fotoğrafları |
+| `post.photos_hint` | 3 to 8 photos. Put the room first. We remove the location data from them. | 3 ile 8 fotoğraf. Önce oda gelsin. Fotoğraflardaki konum bilgisini sileriz. |
+| `post.money` | Money | Para |
+| `post.rent_share` | Rent share for this room, a month (TL) | Bu odanın aylık kira payı (TL) |
+| `post.budget_each` | Budget for each person, a month (TL) | Kişi başı aylık bütçe (TL) |
+| `post.bills` | Bills | Faturalar |
+| `post.bills_included` | Included in the rent | Kiraya dahil |
+| `post.bills_extra` | Extra | Ayrı |
+| `post.bills_est` | About how much a month for this person (TL) | Bu kişi için aylık yaklaşık ne kadar (TL) |
+| `post.deposit` | Deposit (TL) | Depozito (TL) |
+| `post.where` | Where | Nerede |
+| `post.district` | District | İlçe |
+| `post.district_pick` | Choose a district | İlçe seç |
+| `post.neighborhood` | Neighbourhood | Mahalle |
+| `post.address` | Exact address | Açık adres |
+| `post.address_hint` | Shown only to the people you accept. | Sadece kabul ettiğin kişilere gösterilir. |
+| `post.university` | Nearest university | En yakın üniversite |
+| `post.university_none` | None nearby | Yakında yok |
+| `post.commute` | Minutes to get there | Kaç dakikada gidilir |
+| `post.commute_hint` | Your own estimate, door to door. We show it as yours. | Kapıdan kapıya kendi tahminin. Senin tahminin olarak gösteririz. |
+| `post.when` | When | Ne zaman |
+| `post.move_in` | Free from | Boş olduğu tarih |
+| `post.min_stay` | Minimum stay (months) | En kısa kalış (ay) |
+| `post.ikamet` | Can they register their ikamet here? | Burada ikamet kaydı yapabilirler mi? |
+| `post.ikamet_why` | Every room must answer this. It’s the first thing students ask. | Her oda bu soruyu cevaplamalı. Öğrencilerin ilk sorduğu şey bu. |
+| `post.who_can` | Who can request | Kim istek gönderebilir |
+| `post.women_only` | Women only | Sadece kadınlar |
+| `post.verified_women_only` | Only women with a verified student status | Sadece öğrenci durumu doğrulanmış kadınlar |
+| `post.people` | Who lives there now | Şu an evde kimler yaşıyor |
+| `post.people_team` | Who is in the team now | Şu an ekipte kimler var |
+| `post.person_name` | First name | Ad |
+| `post.person_uni` | University | Üniversite |
+| `post.person_prompt` | A line about them | Onunla ilgili bir cümle |
+| `post.person_answer` | Answer | Cevap |
+| `post.add_person` | Add another person | Bir kişi daha ekle |
+| `post.house` | House habits | Ev alışkanlıkları |
+| `post.team_size` | Team size when complete | Tamamlanınca ekip kaç kişi |
+| `post.note` | Anything else (no phone numbers) | Eklemek istediğin bir şey (telefon numarası yok) |
+| `post.not_agent` | I live in this flat or I am in this team. I am not an agent or a landlord. | Bu evde yaşıyorum veya bu ekipteyim. Emlakçı veya ev sahibi değilim. |
+| `post.closed_warn` | Fatih and Esenyurt were reported closed to new foreign residence registrations in 2026. Students may not be able to register an ikamet at this address. Your listing will show this warning. | Fatih ve Esenyurt’un 2026’da yeni yabancı ikamet kayıtlarına kapalı olduğu bildirildi. Öğrenciler bu adreste ikamet kaydı yapamayabilir. İlanında bu uyarı görünecek. |
+| `post.closed_ok` | I understand, post it with the warning | Anladım, uyarıyla birlikte yayınla |
+| `post.submit_room` | Post room | Odayı yayınla |
+| `post.submit_team` | Post team-up | Ekip ilanını yayınla |
+| `post.err_photos` | Add at least 3 photos of the room. | Odanın en az 3 fotoğrafını ekle. |
+| `post.err_photos_max` | Up to 8 photos. | En fazla 8 fotoğraf. |
+| `post.err_photo_file` | One photo couldn’t be read. Use JPG, PNG or WebP under 12 MB. | Bir fotoğraf okunamadı. 12 MB’tan küçük JPG, PNG veya WebP kullan. |
+| `post.err_fields` | Check the fields marked below. | Aşağıda işaretli alanlara bak. |
+| `post.err.required` | Required | Zorunlu |
+| `post.err.range` | This number looks wrong | Bu sayı yanlış görünüyor |
+| `post.err.invalid` | Choose from the list | Listeden seç |
+| `post.err.phone` | Remove phone numbers. People get your number after you accept them. | Telefon numaralarını sil. Kabul ettiğin kişiler numaranı zaten alır. |
+| `status.h1` | Your post | İlanın |
+| `status.ready_text` | Ready to post in groups | Gruplara yapıştırmaya hazır |
+| `status.ready_hint` | Paste it into your own groups. We also post it in the student groups we work with. | Kendi gruplarına yapıştır. Biz de çalıştığımız öğrenci gruplarında paylaşıyoruz. |
+| `status.text_en` | English | English |
+| `status.text_tr` | Türkçe | Türkçe |
+| `status.text_fa` | فارسی | فارسی |
+| `status.shared_in` | Shared in | Paylaşıldığı yerler |
+| `status.shared_none` | Not shared in any group yet. Our team posts new listings in the student groups during the day. | Henüz hiçbir grupta paylaşılmadı. Ekibimiz yeni ilanları gün içinde öğrenci gruplarında paylaşıyor. |
+| `status.views` | Views | Görüntülenme |
+| `status.views_note` | People who opened the link. Link previews in chats are not counted. | Bağlantıyı açan kişiler. Sohbetlerdeki bağlantı önizlemeleri sayılmaz. |
+| `status.requests` | Requests | İstekler |
+| `status.see_requests` | See requests | İstekleri gör |
+| `status.timeline` | What happened | Neler oldu |
+| `status.ev_posted` | Posted | Yayınlandı |
+| `status.ev_shared` | Shared in {name} | {name} grubunda paylaşıldı |
+| `status.ev_request` | Request from {name} | {name} istek gönderdi |
+| `status.ev_filled` | Marked as filled | Tutuldu olarak işaretlendi |
+| `status.edit` | Edit your post | İlanını düzenle |
+| `status.mark_filled` | Mark as filled | Tutuldu olarak işaretle |
+| `status.view_listing` | View your listing | İlanını gör |
+| `status.filled` | This listing is marked as filled. | Bu ilan tutuldu olarak işaretli. |
+| `status.reopen` | Open it again | Tekrar aç |
+| `find.h1` | Rooms and teams | Odalar ve ekipler |
+| `find.filters` | Filters | Filtreler |
+| `find.kind_room` | Rooms | Odalar |
+| `find.kind_team` | Team-ups | Ekipler |
+| `find.budget` | Max your share (TL) | En fazla payın (TL) |
+| `find.near` | Near | Yakınında |
+| `find.near_any` | Anywhere in Istanbul | İstanbul’un her yeri |
+| `find.universities` | Universities | Üniversiteler |
+| `find.districts` | Districts | İlçeler |
+| `find.move_by` | Move in by | En geç taşınma |
+| `find.ikamet_ready` | Ikamet possible | İkamet mümkün |
+| `find.women_only` | Women only | Sadece kadınlar |
+| `find.apply` | Show results | Sonuçları göster |
+| `find.count` | {n} fit | {n} uygun ilan |
+| `find.count_one` | 1 fits | 1 uygun ilan |
+| `find.empty_h` | No rooms fit yet. | Henüz uygun oda yok. |
+| `find.empty_team_h` | No team-ups fit yet. | Henüz uygun ekip yok. |
+| `find.empty_body` | New rooms come in every week. Here is what you can do now: | Her hafta yeni odalar geliyor. Şimdi yapabileceklerin: |
+| `find.empty_alerts` | Turn on alerts | Bildirimleri aç |
+| `find.empty_alerts_sub` | We message you when a room that fits is posted. | Uygun bir oda eklenince sana yazarız. |
+| `find.empty_share` | Post what you’re looking for | Ne aradığını paylaş |
+| `find.empty_share_sub` | We write a short post you can share in your groups. | Gruplarında paylaşabileceğin kısa bir metin yazarız. |
+| `find.empty_near` | Rooms that almost fit | Neredeyse uyan odalar |
+| `find.empty_none_at_all` | There are no listings yet. We are just starting. Be one of the first: turn on alerts, or post your search. | Henüz hiç ilan yok. Yeni başlıyoruz. İlklerden ol: bildirimleri aç ya da aramanı paylaş. |
+| `find.miss.budget` | over your budget | bütçeni aşıyor |
+| `find.miss.area` | other area | başka bölge |
+| `find.miss.move_by` | free later | daha geç boşalıyor |
+| `find.miss.ikamet` | no ikamet | ikamet yok |
+| `find.miss.women_only` | mixed | karma |
+| `find.seeker_post` | Looking for a room in Istanbul{near}, up to {budget} TL a month{from}. Rooms with ikamet: hamkhooneh link below. | İstanbul’da{near} aylık en fazla {budget} TL’ye oda arıyorum{from}. İkamet bilgili odalar: aşağıdaki Hamkhooneh bağlantısı. |
+| `find.seeker_near` |  near {place} |  {place} yakınında |
+| `find.seeker_from` | , from {date} | , {date} itibarıyla |
+| `alerts.h1` | Alerts | Bildirimler |
+| `alerts.lead` | One message for each new room that fits. Never “we miss you”. | Uygun her yeni oda için bir mesaj. Asla “seni özledik” yok. |
+| `alerts.channel` | Send to | Nereye gönderelim |
+| `alerts.ch.whatsapp` | WhatsApp | WhatsApp |
+| `alerts.ch.telegram` | Telegram | Telegram |
+| `alerts.ch.email` | Email | E-posta |
+| `alerts.save` | Turn on alerts for this search | Bu arama için bildirimleri aç |
+| `alerts.saved` | Alerts are on for this search. | Bu arama için bildirimler açık. |
+| `alerts.list` | Your alerts | Bildirimlerin |
+| `alerts.none` | No alerts yet. Search on Find, then turn on alerts. | Henüz bildirim yok. Ara sayfasında ara, sonra bildirimleri aç. |
+| `alerts.delete` | Stop | Durdur |
+| `alerts.no_channel` | Alerts can’t be sent yet: no message channel is set up. Check back soon. | Bildirimler henüz gönderilemiyor: mesaj kanalı kurulmadı. Yakında tekrar bak. |
+| `guide.h1` | Ikamet and your address | İkamet ve adresin |
+| `guide.lead` | What people report and what official pages say. Rules differ by office, so always check with yours. We never promise approval. | İnsanların anlattıkları ve resmî sayfaların söyledikleri. Kurallar ofise göre değişir, mutlaka kendi ofisine sor. Onay sözü asla vermiyoruz. |
+| `guide.address_h` | The address you need | Gereken adres |
+| `guide.address_1` | A student residence permit (ikamet) needs an address in Turkey. | Öğrenci ikamet izni için Türkiye’de bir adres gerekir. |
+| `guide.address_2` | Either a lease in your own name, or the host gives a notarized taahhütname: a signed promise that you live at their address. | Ya kendi adına bir kira sözleşmesi ya da ev sahibinin noter onaylı taahhütnamesi: senin onun adresinde oturduğuna dair imzalı bir beyan. |
+| `guide.address_3` | Some offices want your name on a notarized lease. Ask your office which they accept. | Bazı ofisler adının noter onaylı kira sözleşmesinde olmasını istiyor. Ofisine hangisini kabul ettiğini sor. |
+| `guide.closed_h` | Is the area open for registration? | Bölge kayda açık mı? |
+| `guide.closed_check` | Check a district | Bir ilçeye bak |
+| `guide.closed_yes` | {d}: reported closed to new foreign residence registrations in 2026 (not officially confirmed). Check with your office. | {d}: 2026’da yeni yabancı ikamet kayıtlarına kapalı olduğu bildirildi (resmî olarak doğrulanmadı). Ofisine sor. |
+| `guide.closed_no` | {d}: no reports of closure that we know of. Check with your office. | {d}: bildiğimiz bir kapanma haberi yok. Ofisine sor. |
+| `guide.closed_pick` | Choose a district | İlçe seç |
+| `guide.deadlines_h` | Deadlines | Süreler |
+| `guide.deadlines_1` | Apply online on e-İkamet and take the appointment you get. Bring the address document to the appointment. | e-İkamet’ten çevrim içi başvur ve aldığın randevuya git. Adres belgesini randevuya götür. |
+| `guide.deadlines_2` | Book your address early: the hostel booking or the end of the visa-free period sets your real deadline. | Adresini erken ayarla: yurt rezervasyonunun ya da vizesiz kalış süresinin bitişi gerçek son tarihindir. |
+| `guide.official_h` | Official pages | Resmî sayfalar |
+| `guide.outcomes_h` | What students report | Öğrencilerin anlattıkları |
+| `guide.outcomes_none` | No reports from students yet. Until there are, check with your office before you sign anything. | Henüz öğrencilerden gelen bir bilgi yok. Gelene kadar, bir şey imzalamadan önce ofisine sor. |
+| `guide.check_office` | Check with your office | Ofisine sor |
+| `safety.h1` | Safety | Güvenlik |
+| `safety.rules_h` | Rules that keep you safe | Seni koruyan kurallar |
+| `safety.rule_1` | Numbers stay hidden until both people accept. | İki kişi de kabul edene kadar numaralar gizli kalır. |
+| `safety.rule_2` | Never pay a kapora before you have seen the room in person. Scammers use photos of real buildings. | Odayı yüz yüze görmeden asla kapora ödeme. Dolandırıcılar gerçek binaların fotoğraflarını kullanıyor. |
+| `safety.rule_3` | Agents and landlords who don’t live in the flat can’t post here. | Evde yaşamayan emlakçılar ve ev sahipleri burada ilan veremez. |
+| `safety.rule_4` | Women-only rooms are checked on our side: men can’t send requests to them. | Sadece kadınlara açık odaları biz kontrol ediyoruz: erkekler bu odalara istek gönderemez. |
+| `safety.badges_h` | What each badge means | Her rozet ne anlama geliyor |
+| `safety.badge_student` | A person on our team checked a student certificate or student ID, then deleted the image. The badge shows what was checked and the date. | Ekibimizden biri öğrenci belgesini veya öğrenci kimliğini kontrol etti, sonra görseli sildi. Rozet neyin ve ne zaman kontrol edildiğini gösterir. |
+| `safety.badge_video` | One of our team walked through the room on a video call with the host. The badge shows the date. | Ekibimizden biri ev sahibiyle görüntülü aramada odayı gezdi. Rozet tarihi gösterir. |
+| `safety.report_h` | Report something | Bir şeyi bildir |
+| `safety.report_body` | Every listing and every match has a report button. Two taps and it’s sent. | Her ilanda ve her eşleşmede bildir düğmesi var. İki dokunuşla gönderilir. |
+| `safety.emergency_h` | Emergency numbers in Turkey | Türkiye’de acil numaralar |
+| `safety.emergency_112` | 112: all emergencies (police, ambulance, fire) | 112: tüm acil durumlar (polis, ambulans, itfaiye) |
+| `safety.emergency_183` | ALO 183: social support line, including violence against women | ALO 183: sosyal destek hattı, kadına yönelik şiddet dahil |
+| `report.h1` | Report | Bildir |
+| `report.why` | What is wrong? | Sorun ne? |
+| `report.reason.scam` | Asks for money before a viewing | Görmeden önce para istiyor |
+| `report.reason.fake` | Fake room or fake photos | Sahte oda veya sahte fotoğraflar |
+| `report.reason.agent` | An agent or a landlord who doesn’t live there | Evde yaşamayan bir emlakçı veya ev sahibi |
+| `report.reason.harassment` | Harassment or unwanted messages | Taciz veya istenmeyen mesajlar |
+| `report.reason.unsafe` | I felt unsafe | Kendimi güvende hissetmedim |
+| `report.reason.other` | Something else | Başka bir şey |
+| `report.sent_h` | Report sent | Bildirim gönderildi |
+| `report.sent_body` | Our team reads every report. We may hide the listing or close the account. You won’t be named. | Ekibimiz her bildirimi okur. İlanı gizleyebilir veya hesabı kapatabiliriz. Adın paylaşılmaz. |
+| `report.note` | Add a note | Not ekle |
+| `report.note_send` | Send note | Notu gönder |
+| `report.danger` | If you are in danger now, call 112. | Şu an tehlikedeysen 112’yi ara. |
+| `me.h1` | Me | Ben |
+| `me.profile` | Your profile | Profilin |
+| `me.preview` | How hosts see you | İlan sahipleri seni nasıl görüyor |
+| `me.university` | University | Üniversite |
+| `me.prompts` | About you | Senin hakkında |
+| `me.verify_h` | Verification | Doğrulama |
+| `me.verify_phone` | Phone: verified on {date}. | Telefon: {date} tarihinde doğrulandı. |
+| `me.verify_student` | Student: {check} on {date}. | Öğrenci: {check}, {date}. |
+| `me.verify_student_none` | Student: not verified yet. | Öğrenci: henüz doğrulanmadı. |
+| `me.verify_student_how` | Upload a student certificate or student ID. A person on our team checks it, then the image is deleted. | Öğrenci belgesi veya öğrenci kimliği yükle. Ekibimizden biri kontrol eder, sonra görsel silinir. |
+| `me.verify_upload` | Upload document | Belge yükle |
+| `me.verify_pending` | Your document is waiting for a check. | Belgen kontrol bekliyor. |
+| `me.search_h` | What you’re looking for | Ne arıyorsun |
+| `me.search_hint` | Used to write your first message and to show what fits. Every field can be skipped. | İlk mesajını yazmak ve neyin uyduğunu göstermek için kullanılır. Her alan atlanabilir. |
+| `me.budget` | Max share a month (TL) | Aylık en fazla pay (TL) |
+| `me.move_in` | Move-in date | Taşınma tarihi |
+| `me.ikamet_need` | Do you need to register your ikamet? | İkamet kaydı yapman gerekiyor mu? |
+| `me.ikamet_yes` | Yes | Evet |
+| `me.ikamet_no` | No | Hayır |
+| `me.ikamet_unsure` | Not sure | Emin değilim |
+| `me.women_pref` | I want women-only places | Sadece kadınlara açık yerler istiyorum |
+| `me.listings` | Your listings | İlanların |
+| `me.no_listings` | You haven’t posted anything. | Henüz ilan vermedin. |
+| `me.alerts` | Alerts | Bildirimler |
+| `me.found` | I found a place | Yer buldum |
+| `me.data` | Download my data | Verilerimi indir |
+| `me.delete` | Delete my account | Hesabımı sil |
+| `me.delete_confirm` | This deletes your account, your listings and your requests. Type DELETE to confirm. | Bu işlem hesabını, ilanlarını ve isteklerini siler. Onaylamak için DELETE yaz. |
+| `me.saved` | Saved. | Kaydedildi. |
+| `me.language` | Language | Dil |
+| `found.h1` | You found a place | Bir yer buldun |
+| `found.who` | Who did you match with? | Kiminle eşleştin? |
+| `found.elsewhere` | I found a place somewhere else | Başka bir yerde buldum |
+| `found.lease_end` | When does your lease end? | Kira sözleşmen ne zaman bitiyor? |
+| `found.lease_hint` | We remind you 6 weeks before, if you want a new room or a flatmate then. | İstersen 6 hafta önce hatırlatırız, o zaman yeni bir oda ya da ev arkadaşı lazım olursa. |
+| `found.submit` | Done | Tamam |
+| `found.thanks_h` | Good luck in your new home. | Yeni evinde bol şans. |
+| `found.thanks_body` | Know someone who is still looking? Send them the link. | Hâlâ arayan birini tanıyor musun? Bağlantıyı gönder. |
+| `found.share_text` | I found my room on Hamkhooneh. Rooms for students in Istanbul, with ikamet info: | Odamı Hamkhooneh’de buldum. İstanbul’da öğrenciler için odalar, ikamet bilgisiyle: |
+| `ops.h1` | Operator console | Operatör paneli |
+| `ops.queue` | Post queue | Paylaşım sırası |
+| `ops.targets` | Groups and channels | Gruplar ve kanallar |
+| `ops.verify` | Verification | Doğrulama |
+| `ops.reports` | Reports | Bildirimler |
+| `ops.numbers` | Numbers | Sayılar |
+| `ops.outbox` | Dev outbox | Geliştirme giden kutusu |
+| `ops.posted` | Posted | Paylaşıldı |
+| `ops.mark_posted` | Mark posted | Paylaşıldı olarak işaretle |
+| `ops.add_target` | Add group | Grup ekle |
+| `ops.target_name` | Name | Ad |
+| `ops.target_kind` | Type | Tür |
+| `ops.target_lang` | Post language | Paylaşım dili |
+| `ops.queue_empty` | Nothing to post. Every active listing is shared in every group. | Paylaşılacak bir şey yok. Her aktif ilan her grupta paylaşıldı. |
+| `ops.no_targets` | Add the groups and channels you post in first. | Önce paylaşım yaptığın grupları ve kanalları ekle. |
+| `ops.approve` | Approve | Onayla |
+| `ops.reject` | Reject | Reddet |
+| `ops.gender_checked` | The document shows a woman’s name and photo | Belgede bir kadın adı ve fotoğrafı var |
+| `ops.check_label` | What was checked | Neler kontrol edildi |
+| `ops.video_done` | Video check done today | Görüntülü kontrol bugün yapıldı |
+| `ops.warn` | Warn | Uyar |
+| `ops.hide` | Hide listing | İlanı gizle |
+| `ops.ban` | Close account | Hesabı kapat |
+| `ops.dismiss` | Dismiss | Kapat |
+| `ops.no_reports` | No open reports. | Açık bildirim yok. |
+| `ops.no_docs` | No documents waiting. | Bekleyen belge yok. |
+| `ops.fa_off` | Persian post text is off until Aryan decides (PLAN open question 1). | Farsça paylaşım metni Aryan karar verene kadar kapalı (PLAN açık soru 1). |
+| `ops.no_queue_listings` | No active listings yet. | Henüz aktif ilan yok. |
+| `ops.time_first` | Median hours to first request | İlk isteğe kadar geçen saat (medyan) |
+| `ops.by_university` | Listings by university | Üniversiteye göre ilanlar |
+| `ops.by_group` | Views by group | Gruba göre görüntülenme |
+| `ops.forbidden` | This page is for the Hamkhooneh team. | Bu sayfa Hamkhooneh ekibi için. |
