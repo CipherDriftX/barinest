@@ -6,6 +6,7 @@ Read these before any work in this repo:
 2. `docs/loop.md`: the build loop. Follow it every session.
 3. `docs/pages.md`: the page guide.
 4. `docs/research.md`: sources and open research.
+5. `docs/skills.md`: which installed skill to use at each step of the loop.
 
 Rules:
 
