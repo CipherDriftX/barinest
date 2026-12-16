@@ -2,7 +2,7 @@
 import { one, all, run } from './db.ts';
 import { shortId } from './ids.ts';
 import { groupPost } from './text.ts';
-import { deleteFile } from './photos.ts';
+import { deleteMedia } from './photos.ts';
 import type { Listing } from './listings.ts';
 import type { Lang } from '../i18n/index.ts';
 
@@ -45,7 +45,7 @@ export async function pendingDocs() {
 export async function reviewDoc(id: string, approve: boolean, check: string, genderChecked: boolean, by: string): Promise<void> {
 	const d = await one('SELECT * FROM student_docs WHERE id = ?', id) as { user_id: string; file: string | null } | undefined;
 	if (!d) return;
-	if (d.file) deleteFile(`docs/${d.file}.webp`); // the image is deleted after review, either way (PLAN 8, KVKK)
+	if (d.file) await deleteMedia(`docs/${d.file}.webp`); // the image is deleted after review, either way (PLAN 8, KVKK)
 	await run("UPDATE student_docs SET status = ?, file = NULL, reviewed_at = datetime('now'), reviewed_by = ? WHERE id = ?", approve ? 'approved' : 'rejected', by, id);
 	if (approve)
 		await run("UPDATE users SET student_verified_at = datetime('now'), student_check = ?, gender_checked = ? WHERE id = ?", check.slice(0, 120), genderChecked ? 1 : 0, d.user_id);

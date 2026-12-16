@@ -3,11 +3,9 @@ import { fail, redirect } from '@sveltejs/kit';
 import { one, all, run } from '#lib/server/db.ts';
 import { FACTS, PROMPTS, type FactKey, type Facts } from '#lib/server/listings.ts';
 import { UNIVERSITIES } from '#lib/server/areas.ts';
-import { processPhoto, validPhoto, uploadsDir, deleteFile } from '#lib/server/photos.ts';
+import { processPhoto, processDoc, validPhoto, deleteMedia, photoNames } from '#lib/server/photos.ts';
 import { longId } from '#lib/server/ids.ts';
 import { endSession, deleteAccount } from '#lib/server/auth.ts';
-import { renameSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const me = locals.user;
@@ -57,10 +55,7 @@ export const actions: Actions = {
 			if (!validPhoto(file)) return fail(400, { error: 'photo' });
 			try {
 				photo = (await processPhoto(Buffer.from(await file.arrayBuffer()))).base;
-				if (me.photo) {
-					deleteFile(`${me.photo}.webp`);
-					deleteFile(`${me.photo}-s.webp`);
-				}
+				if (me.photo) await deleteMedia(...photoNames(me.photo));
 			} catch {
 				return fail(400, { error: 'photo' });
 			}
@@ -86,12 +81,8 @@ export const actions: Actions = {
 		const file = (await request.formData()).get('doc');
 		if (!(file instanceof File) || !validPhoto(file)) return fail(400, { error: 'doc' });
 		try {
-			const { base } = await processPhoto(Buffer.from(await file.arrayBuffer()));
-			// Documents never sit in the public media folder: move them into docs/, served only to operators.
-			const docs = join(uploadsDir(), 'docs');
-			mkdirSync(docs, { recursive: true });
-			renameSync(join(uploadsDir(), `${base}.webp`), join(docs, `${base}.webp`));
-			deleteFile(`${base}-s.webp`);
+			// Documents are stored under docs/, which /media never serves: only operators see them.
+			const base = await processDoc(Buffer.from(await file.arrayBuffer()));
 			await run('INSERT INTO student_docs (id, user_id, file, university) VALUES (?, ?, ?, ?)', longId(), me.id, base, me.university);
 		} catch {
 			return fail(400, { error: 'doc' });
@@ -102,11 +93,6 @@ export const actions: Actions = {
 		const me = locals.user;
 		if (!me) redirect(303, '/login?next=/me');
 		if (str(await request.formData(), 'confirm') !== 'DELETE') return fail(400, { error: 'confirm' });
-		const photos = await all('SELECT p.file FROM photos p JOIN listings l ON l.id = p.listing_id WHERE l.user_id = ?', me.id) as { file: string }[];
-		for (const p of photos) for (const suffix of ['.webp', '-s.webp', '-og.jpg']) deleteFile(p.file + suffix);
-		if (me.photo) for (const suffix of ['.webp', '-s.webp']) deleteFile(me.photo + suffix);
-		const docs = await all('SELECT file FROM student_docs WHERE user_id = ?', me.id) as { file: string | null }[];
-		for (const d of docs) if (d.file) deleteFile(`docs/${d.file}.webp`);
 		await deleteAccount(me.id);
 		await endSession(cookies.get('s'));
 		cookies.delete('s', { path: '/' });

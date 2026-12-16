@@ -143,10 +143,19 @@ export function isOperator(user: User | null): boolean {
 }
 
 // Every row spelled out, in one transaction: deletion must not depend on the database enforcing
-// foreign keys (P15, KVKK). Files are deleted by the caller.
+// foreign keys (P15, KVKK). Photos and documents go in the same transaction.
 export async function deleteAccount(userId: string): Promise<void> {
 	const mine = 'SELECT id FROM listings WHERE user_id = ?';
+	const photo = `SELECT file FROM photos WHERE listing_id IN (${mine})`;
 	await batch([
+		[
+			`DELETE FROM media WHERE name IN (SELECT file || '.webp' FROM (${photo}) UNION ALL SELECT file || '-s.webp' FROM (${photo}) UNION ALL SELECT file || '-og.jpg' FROM (${photo}))`,
+			userId,
+			userId,
+			userId
+		],
+		[`DELETE FROM media WHERE name IN (SELECT photo || '.webp' FROM users WHERE id = ? UNION ALL SELECT photo || '-s.webp' FROM users WHERE id = ?)`, userId, userId],
+		[`DELETE FROM media WHERE name IN (SELECT 'docs/' || file || '.webp' FROM student_docs WHERE user_id = ? AND file IS NOT NULL)`, userId],
 		[`DELETE FROM photos WHERE listing_id IN (${mine})`, userId],
 		[`DELETE FROM shares WHERE listing_id IN (${mine})`, userId],
 		[`DELETE FROM requests WHERE from_user = ? OR listing_id IN (${mine})`, userId, userId],
