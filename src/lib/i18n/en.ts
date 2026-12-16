@@ -616,7 +616,10 @@ export const en = {
 
 	// redesign v2
 	'error.listing_body': 'The host took it down or it was filled. Other rooms are still open.',
-	'guide.see_rooms': 'See rooms with ikamet'
+	'guide.see_rooms': 'See rooms with ikamet',
+
+	// redesign v2
+	'status.shared_by_us': 'Our team posted it in:'
 } as const;
 
 export type Key = keyof typeof en;

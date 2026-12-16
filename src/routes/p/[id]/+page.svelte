@@ -42,7 +42,11 @@
 			<pre class="text" data-testid="post-text">{text}</pre>
 			<a class="btn primary block" href="https://wa.me/?text={encodeURIComponent(text)}" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />{t('common.share_whatsapp')}</a>
 			<CopyButton {text} label={t('status.copy_text')} cls="btn block" />
-			<p class="hint">{t('status.ready_hint')}</p>
+			{#if data.shares.length}
+				<p class="shared"><Icon name="check" size={16} /><span>{t('status.shared_by_us')} {#each data.shares as name, i (i)}<strong>{name}</strong>{i < data.shares.length - 1 ? ', ' : ''}{/each}</span></p>
+			{:else}
+				<p class="hint">{t('status.ready_hint')}</p>
+			{/if}
 		</section>
 	{/if}
 
@@ -121,6 +125,21 @@
 		font: 0.9375rem/1.55 var(--font);
 		white-space: pre-wrap;
 		word-break: break-word;
+	}
+	.shared {
+		display: flex;
+		gap: 6px;
+		font-size: 0.9375rem;
+		color: var(--ink-2);
+	}
+	.shared :global(svg) {
+		flex: none;
+		margin-top: 3px;
+		color: var(--ok);
+	}
+	.shared strong {
+		color: var(--ink);
+		font-weight: 600;
 	}
 	.links {
 		margin-top: 28px;
