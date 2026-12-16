@@ -9,10 +9,8 @@ import { DISTRICTS, UNIVERSITIES } from '#lib/server/areas.ts';
 export const load: PageServerLoad = async ({ locals, url }) => {
 	if (!locals.user) redirect(303, `/login?next=${encodeURIComponent(url.pathname + url.search)}`);
 	return {
-		kind: url.searchParams.get('kind') === 'team' ? 'team' : 'room',
 		districts: DISTRICTS.map((d) => ({ name: d.name, closed: Boolean(d.closed) })),
-		universities: UNIVERSITIES.map((u) => u.name),
-		me: { first_name: locals.user.first_name, university: locals.user.university }
+		universities: UNIVERSITIES.map((u) => u.name)
 	};
 };
 
