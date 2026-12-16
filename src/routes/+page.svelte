@@ -16,10 +16,25 @@
 </svelte:head>
 
 <div class="wrap wide page">
-	<div class="intro">
-		<h1>{t('rooms.h1')}</h1>
-		<p class="lede">{t('rooms.lede')}</p>
-	</div>
+	<section class="hero">
+		<div class="intro">
+			<h1 class="rise">{t('rooms.h1')}</h1>
+			<p class="lede rise d1">{t('rooms.lede')}</p>
+			{#if data.total > 0}
+				<dl class="stats rise d2">
+					<div><dt>{t('stats.rooms')}</dt><dd class="num">{data.total}</dd></div>
+					<div><dt>{t('stats.ikamet')}</dt><dd class="num">{data.summary.ikamet}</dd></div>
+					<div><dt>{t('stats.women')}</dt><dd class="num">{data.summary.women}</dd></div>
+				</dl>
+			{/if}
+		</div>
+		<!-- Desktop only: phones get a 1 px blank, so the photo never costs mobile data. -->
+		<picture class="hero-ph rise d3">
+			<source media="(max-width: 899px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+			<source srcset="/img/istanbul-skyline-800.webp 800w, /img/istanbul-skyline-1400.webp 1400w" sizes="520px" />
+			<img src="/img/istanbul-skyline-800.webp" alt={t('img.skyline')} width="800" height="561" fetchpriority="low" />
+		</picture>
+	</section>
 
 	{#if data.total > 0}
 		<div class="chips" role="group" aria-label={t('rooms.filters')}>
@@ -48,7 +63,7 @@
 	{/if}
 	<div class="results">
 	{#if data.fits.length}
-		<p class="count" aria-live="polite">
+		<p class="count" class:plain={data.active === 0} aria-live="polite">
 			{#if data.active === 0}{t('rooms.summary', { n: data.total, ik: data.summary.ikamet, w: data.summary.women })}{:else}{data.fits.length === 1 ? t('rooms.count_one') : t('rooms.count', { n: data.fits.length })}{/if}
 		</p>
 		<ul class="list">
@@ -56,7 +71,7 @@
 		</ul>
 	{:else if data.total === 0}
 		<div class="empty">
-			<span class="ill"><Icon name="home" size={32} /></span>
+			<img class="ill-img" src="/img/empty-home.svg" alt="" width="160" height="120" />
 			<h2>{t('rooms.none_h')}</h2>
 			<p class="muted">{t('rooms.none_body')}</p>
 			<a class="btn primary block" href="/post">{t('rooms.post')}</a>
@@ -172,6 +187,14 @@
 	.rail {
 		display: none;
 	}
+	.hero-ph,
+	.stats {
+		display: none;
+	}
+	.ill-img {
+		width: 160px;
+		height: auto;
+	}
 	.list {
 		list-style: none;
 		margin: 12px 0 0;
@@ -186,8 +209,53 @@
 		}
 	}
 	@media (min-width: 900px) {
+		.hero {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 520px;
+			gap: 56px;
+			align-items: center;
+		}
 		.intro {
-			max-width: 680px;
+			max-width: 600px;
+		}
+		.hero h1 {
+			font-size: 2.5rem;
+			letter-spacing: -0.02em;
+			line-height: 1.1;
+		}
+		.stats {
+			display: flex;
+			gap: 40px;
+			margin: 28px 0 0;
+		}
+		.stats dt {
+			font-size: 0.8125rem;
+			color: var(--ink-2);
+			order: 2;
+		}
+		.stats div {
+			display: flex;
+			flex-direction: column;
+		}
+		.stats dd {
+			margin: 0;
+			font-size: 2rem;
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			color: var(--accent);
+		}
+		.hero-ph {
+			display: block;
+		}
+		.hero-ph img {
+			width: 100%;
+			height: 300px;
+			object-fit: cover;
+			border-radius: 16px;
+			background: var(--bg-2);
+		}
+		.count.plain {
+			display: none;
 		}
 		.lede {
 			font-size: 1.0625rem;
@@ -250,14 +318,6 @@
 		display: grid;
 		gap: 12px;
 		justify-items: start;
-	}
-	.empty .ill {
-		width: 56px;
-		height: 56px;
-		border-radius: 50%;
-		background: var(--bg-2);
-		display: grid;
-		place-items: center;
 	}
 	.near-h {
 		margin-top: 32px;

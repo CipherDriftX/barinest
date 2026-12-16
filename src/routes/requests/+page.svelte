@@ -26,7 +26,7 @@
 	{#if data.tab === 'received'}
 		{#if data.received.length === 0}
 			<div class="empty">
-				<span class="ill"><Icon name="inbox" size={30} /></span>
+				<img class="ill-img" src="/img/empty-home.svg" alt="" width="160" height="120" />
 				<p>{data.firstListing ? t('requests.empty_host_share') : t('requests.empty_host_none')}</p>
 				{#if data.firstListing}<a class="btn primary block" href="/p/{data.firstListing}">{t('requests.share_post')}</a>{:else}<a class="btn primary block" href="/post">{t('rooms.post')}</a>{/if}
 			</div>
@@ -79,7 +79,7 @@
 		{/if}
 	{:else if data.sent.length === 0}
 		<div class="empty">
-			<span class="ill"><Icon name="message-circle" size={30} /></span>
+			<img class="ill-img" src="/img/empty-home.svg" alt="" width="160" height="120" />
 			<p>{t('requests.empty_seeker')}</p>
 			<a class="btn primary block" href="/">{t('room.other_rooms')}</a>
 		</div>
@@ -217,6 +217,10 @@
 		display: grid;
 		gap: 12px;
 		justify-items: start;
+	}
+	.ill-img {
+		width: 140px;
+		height: auto;
 	}
 	.ill {
 		width: 56px;

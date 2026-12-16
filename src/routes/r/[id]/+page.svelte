@@ -53,7 +53,7 @@
 			     the 640 px file (D3, and mobile data costs students money); a desktop gets 1280 px. -->
 			<div class="gallery n{Math.min(l.photos.length, 5)}" role="region" aria-label={t('listing.photos')} tabindex="-1">
 				{#each l.photos as p, i (p.file)}
-					<figure>
+					<figure class="shimmer">
 						<picture>
 							<source media="(min-width: 900px)" srcset="/media/{p.file}.webp" />
 							<img
@@ -226,7 +226,6 @@
 		height: auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		background: var(--bg-2);
 	}
 	.nophoto {
 		height: 72px;
