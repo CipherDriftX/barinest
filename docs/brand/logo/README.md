@@ -31,8 +31,19 @@ It is a letter first, so it still reads as an h at 16 px and in one colour. The 
 
 - `svg_audit.py` from the logo-design skill: symbol 100/100. The wordmark scores 90/100 only because two of Figtree's own diagonals sit off a clean angle, which is expected for type.
 - Rendered at 512, 64, 32 and 16 px; the door survives in the app icon at 16 px.
+- In the wordmark, the door h is rebuilt on Figtree's own metrics: leg = Figtree stem, arch top = top of Figtree's n, door = 1.1 stems wide.
+- Peer sheet against 4 exemplary library letterforms, and a library search for doors (1 hit, AWS API Gateway, not similar). This is not a trademark search.
+- On dark backgrounds use the white versions: the ink frame disappears on black.
 
 ## Open items
 
 - No trademark search has been done. Run one (Turkish Patent and Trademark Office, EUIPO, USPTO) before printing anything.
-- The wordmark's door h is slightly heavier than Figtree's letters; a final pass should match the weights.
+
+## Rebuild
+
+`src/final.py` writes every SVG. It needs Python with `fonttools` and Figtree (`https://github.com/google/fonts/raw/main/ofl/figtree/Figtree%5Bwght%5D.ttf`):
+
+```
+python3 -m venv .venv && .venv/bin/pip install fonttools
+.venv/bin/python src/final.py src Figtree.ttf <out-dir>
+```
