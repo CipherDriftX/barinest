@@ -3,7 +3,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIX, sql, slow4g, signup, phoneNo, Taps, lastCode } from './helpers.ts';
+import { FIX, sql, slow4g, signup, login, phoneNo, Taps, lastCode } from './helpers.ts';
 import { OPERATOR } from '../../playwright.config.ts';
 
 const OUT = join(process.cwd(), '.e2e', 'dod.json');
@@ -17,6 +17,14 @@ const save = (k: string, v: unknown) => {
 // 0.4 s per typed character, 1.35 s of thinking per decision, 8 s to read a WhatsApp code
 // and come back, 10 s to pick 3 photos from the gallery. Machine waits are measured.
 const KLM = { tap: 1.0, char: 0.4, think: 1.35, code: 8, photos: 10 };
+
+async function signupUntilCode(page: Page, phone: string) {
+	await page.fill('#phone', phone);
+	await page.fill('#first_name', 'Shirin');
+	await page.locator('input[name=gender][value=f]').check();
+	await page.getByRole('button', { name: /WhatsApp/ }).click();
+	await page.waitForSelector('#code');
+}
 
 test.describe.serial('Definition of Done', () => {
 	let listingId = '';
@@ -110,6 +118,15 @@ test.describe.serial('Definition of Done', () => {
 		save('D6_ikamet', { rooms, answered_pct: rooms ? 100 : 0, filter_works: true });
 	});
 
+	test('edit round trip keeps the listing the same', async ({ page }) => {
+		const cols = 'district, university, commute_min, rent_share, deposit, bills_mode, bills_est, move_in, ikamet, women_only, facts, people';
+		const before = sql(`SELECT ${cols} FROM listings WHERE id = ?`, listingId)[0];
+		await login(page, ali.phone, `/p/${listingId}/edit`);
+		await page.getByTestId('submit-post').click();
+		await page.waitForURL(new RegExp(`/p/${listingId}$`));
+		expect(sql(`SELECT ${cols} FROM listings WHERE id = ?`, listingId)[0]).toEqual(before);
+	});
+
 	test('listing page: fast first load on slow 4G and a rich preview (D3)', async ({ page, request }) => {
 		await slow4g(page);
 		await page.goto(`/r/${listingId}?g=test1`, { waitUntil: 'load' });
@@ -158,7 +175,7 @@ test.describe.serial('Definition of Done', () => {
 		const machine = (Date.now() - t0) / 1000;
 		const chars = 13 + 4 + 6;
 		const human = taps.n * KLM.tap + chars * KLM.char + 3 * KLM.think + KLM.code;
-		save('D1_sara', { taps: taps.n, typed_chars: chars, machine_s_slow4g: Math.round(machine * 10) / 10, human_estimate_s: Math.round(human), total_estimate_s: Math.round(human + machine), pass_line: '6 taps, 90 s' });
+		save('D1_sara', { taps: taps.n, counting: 'buttons, links and choices; 2 for reading the WhatsApp code; no taps for autofocused fields', typed_chars: chars, machine_s_slow4g: Math.round(machine * 10) / 10, human_estimate_s: Math.round(human), total_estimate_s: Math.round(human + machine), pass_line: '6 taps, 90 s' });
 		expect(taps.n).toBeLessThanOrEqual(6);
 		expect(human + machine).toBeLessThan(90);
 	});
@@ -222,6 +239,40 @@ test.describe.serial('Definition of Done', () => {
 		await Promise.all([lctx.close(), mctx.close(), sctx.close(), actx.close()]);
 	});
 
+	test('a new user can ask for a new code from the code screen (P2)', async ({ page }) => {
+		const phone = phoneNo();
+		await page.goto('/login');
+		await signupUntilCode(page, phone);
+		const sent = () => sql<{ n: number }>("SELECT COUNT(*) AS n FROM outbox WHERE to_addr = ? AND kind = 'otp'", phone)[0].n;
+		expect(sent()).toBe(1);
+		await page.getByRole('button', { name: 'Send a new code' }).click(); // too soon: stays on the code screen
+		await expect(page.locator('#code')).toBeVisible();
+		await expect(page.getByText(/Wait \d+ s/)).toBeVisible();
+		sql("UPDATE otp SET sent_at = ? WHERE phone = ?", new Date(Date.now() - 60_000).toISOString(), phone);
+		await page.getByRole('button', { name: 'Send a new code' }).click();
+		await expect(page.locator('#code')).toBeVisible();
+		expect(sent()).toBe(2);
+		await page.fill('#code', lastCode(phone));
+		await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+		expect(sql<{ first_name: string }>('SELECT first_name FROM users WHERE phone = ?', phone)[0].first_name).toBe('Shirin');
+	});
+
+	test('a host can report and block a requester from the inbox card (D5)', async ({ page }) => {
+		await login(page, ali.phone, '/requests');
+		const card = page.locator('li.req', { hasText: 'Sara' });
+		await expect(card).toBeVisible();
+		const taps = new Taps();
+		await taps.tap(page, card.getByRole('link', { name: 'Report Sara' }));
+		await taps.tap(page, page.getByRole('button', { name: 'Harassment or unwanted messages' }));
+		await expect(page.getByRole('heading', { name: 'Report sent' })).toBeVisible();
+		const sara = sql<{ id: string }>("SELECT id FROM users WHERE first_name = 'Sara'")[0].id;
+		expect(sql<{ n: number }>("SELECT COUNT(*) AS n FROM reports WHERE user_id = ? AND reason = 'harassment'", sara)[0].n).toBe(1);
+		await page.goto('/requests');
+		await page.locator('li.req', { hasText: 'Sara' }).getByRole('button', { name: 'Block Sara' }).click();
+		await expect(page.locator('li.req', { hasText: 'Sara' })).toHaveCount(0);
+		save('D5_inbox', { report_taps_from_card: taps.n, block_hides_card: true });
+	});
+
 	test('Reza and Mina: a team-up gets a third person (scenario 3)', async ({ browser }) => {
 		const rctx = await browser.newContext({ viewport: { width: 360, height: 760 }, isMobile: true, hasTouch: true });
 		const reza = await rctx.newPage();
@@ -270,12 +321,7 @@ test.describe.serial('Definition of Done', () => {
 		// Ali's status page now names the group.
 		const actx = await browser.newContext();
 		const a = await actx.newPage();
-		sql('DELETE FROM otp WHERE phone = ?', ali.phone); // Ali's last code was under 30 s ago; the resend wait is tested in unit tests
-		await a.goto('/login?next=/p/' + listingId);
-		await a.fill('#phone', ali.phone);
-		await a.getByRole('button', { name: /WhatsApp/ }).click();
-		await a.fill('#code', lastCode(ali.phone));
-		await a.getByRole('button', { name: 'Continue' }).click();
+		await login(a, ali.phone, '/p/' + listingId);
 		await expect(a.getByText('Iranians in Istanbul (WhatsApp)', { exact: true })).toBeVisible();
 		await a.goto(`/found?l=${listingId}`);
 		await a.getByRole('button', { name: 'Done' }).click();

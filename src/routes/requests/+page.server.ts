@@ -1,6 +1,6 @@
 import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
-import { incoming, outgoing, markSeen, decide } from '#lib/server/requests.ts';
+import { incoming, outgoing, markSeen, decide, block } from '#lib/server/requests.ts';
 import { fitFacts } from '#lib/server/text.ts';
 import { db } from '#lib/server/db.ts';
 import type { Facts } from '#lib/server/listings.ts';
@@ -44,6 +44,18 @@ export const actions: Actions = {
 		const id = String((await request.formData()).get('id') ?? '');
 		if (!(await decide(me, id, true, null, url.origin))) return fail(400, { error: true });
 		redirect(303, `/match/${id}`);
+	},
+	block: async ({ locals, request }) => {
+		const me = locals.user;
+		if (!me) redirect(303, '/login?next=/requests');
+		const id = String((await request.formData()).get('id') ?? '');
+		const row = db()
+			.prepare('SELECT r.from_user FROM requests r JOIN listings l ON l.id = r.listing_id WHERE r.id = ? AND l.user_id = ?')
+			.get(id, me.id) as { from_user: string } | undefined;
+		if (!row) return fail(400, { error: true });
+		block(me, row.from_user);
+		db().prepare("UPDATE requests SET status = 'declined', decided_at = datetime('now') WHERE id = ? AND status IN ('sent','seen')").run(id);
+		return { blocked: true };
 	},
 	decline: async ({ locals, request, url }) => {
 		const me = locals.user;

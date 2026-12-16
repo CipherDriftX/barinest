@@ -13,6 +13,11 @@
 	const busy = false;
 </script>
 
+<svelte:head>
+	<!-- 6 digits typed or pasted: submit, so there is no extra tap (D1). -->
+	{@html `<script>document.addEventListener('input',function(e){var c=e.target;if(c&&c.id==='code'&&c.value.replace(/\\D/g,'').length===6&&c.form){c.form.requestSubmit()}})</script>`}
+</svelte:head>
+
 <div class="wrap">
 	{#if step === 'phone'}
 		<form method="POST" action="?/start&next={encodeURIComponent(data.next)}" class="stack sheet" novalidate>
@@ -21,14 +26,15 @@
 
 			<div class="field">
 				<label for="phone">{t('login.phone')}</label>
-				<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required value={form?.phone ?? ''} aria-invalid={form?.error === 'phone'} aria-describedby="phone-hint phone-err" />
+				<!-- svelte-ignore a11y_autofocus -->
+				<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" autofocus required value={form?.phone ?? ''} aria-invalid={form?.error === 'phone'} aria-describedby="phone-hint phone-err" />
 				<span class="hint" id="phone-hint">{t('login.phone_hint')}</span>
 				{#if form?.error === 'phone' || form?.error === 'wait' || form?.error === 'no_channel'}<span class="err" id="phone-err" role="alert">{err(form.error, form.wait)}</span>{/if}
 			</div>
 
 			<div class="field">
 				<label for="first_name">{t('login.name')}</label>
-				<input id="first_name" name="first_name" type="text" autocomplete="given-name" maxlength="40" value={form?.first_name ?? ''} aria-invalid={form?.error === 'name'} aria-describedby="name-hint" />
+				<input id="first_name" name="first_name" type="text" autocomplete="given-name" enterkeyhint="done" maxlength="40" value={form?.first_name ?? ''} aria-invalid={form?.error === 'name'} aria-describedby="name-hint" />
 				<span class="hint" id="name-hint">{t('login.name_hint')} {t('login.existing')}</span>
 				{#if form?.error === 'name'}<span class="err" role="alert">{err('name')}</span>{/if}
 			</div>
@@ -56,13 +62,14 @@
 				<label for="code">{t('login.code')}</label>
 				<!-- svelte-ignore a11y_autofocus -->
 				<input id="code" class="code num" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required autofocus aria-invalid={Boolean(form?.error)} />
-				{#if form?.error}<span class="err" role="alert">{err(form.error)}</span>{/if}
+				{#if form?.error}<span class="err" role="alert">{err(form.error, form.wait)}</span>{/if}
 			</div>
 			<button class="btn primary block" disabled={busy}>{t('login.verify')}</button>
 			{#if data.devCodes}<p class="notice info small">{t('login.dev_note')}</p>{/if}
 		</form>
 		<form method="POST" action="?/start&next={encodeURIComponent(data.next)}" class="resend">
 			<input type="hidden" name="phone" value={form?.phone} />
+			<input type="hidden" name="from" value="code" />
 			<p class="muted small">{t('login.resend_in', { n: form?.resendIn || 30 })}</p>
 			<button class="link">{t('login.resend')}</button>
 			<a class="link" href="/login?next={encodeURIComponent(data.next)}">{t('login.change')}</a>

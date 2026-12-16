@@ -35,8 +35,12 @@ export async function slow4g(page: Page): Promise<CDPSession> {
 	return cdp;
 }
 
-// Counts taps the way a person would: every click on a button, link, radio or checkbox.
-// Typing into a field is not a tap (the field focus is part of typing).
+// Counting rule for D1 and D2 (every thumb action except typing):
+// - each tap on a button, link, choice tile or checkbox counts 1;
+// - focusing a field by tapping counts 1, unless the page autofocuses it or the keyboard's
+//   Next key moves there (that key is typing);
+// - getting the WhatsApp code counts a fixed 2 (pull down the notification, push it back up);
+// - typing characters is not a tap.
 export class Taps {
 	n = 0;
 	async tap(page: Page, selector: string | ReturnType<Page['locator']>) {
@@ -46,9 +50,11 @@ export class Taps {
 	}
 }
 
+export const CODE_READ_TAPS = 2;
+
 export async function signup(page: Page, opts: { phone: string; name: string; gender: 'f' | 'm' | 'x' }, taps?: Taps) {
-	await page.fill('#phone', opts.phone);
-	await page.fill('#first_name', opts.name);
+	await page.fill('#phone', opts.phone); // autofocused
+	await page.fill('#first_name', opts.name); // reached with the keyboard's Next key
 	const g = page.locator(`input[name=gender][value=${opts.gender}]`);
 	if (taps) await taps.tap(page, g.locator('xpath=..'));
 	else await g.check();
@@ -56,10 +62,19 @@ export async function signup(page: Page, opts: { phone: string; name: string; ge
 	if (taps) await taps.tap(page, send);
 	else await send.click();
 	await page.waitForSelector('#code');
-	await page.fill('#code', lastCode(opts.phone));
-	const cont = page.getByRole('button', { name: /Continue|Devam/ });
-	if (taps) await taps.tap(page, cont);
-	else await cont.click();
+	if (taps) taps.n += CODE_READ_TAPS;
+	await page.fill('#code', lastCode(opts.phone)); // autofocused; 6 digits submit by themselves
+	await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+}
+
+// Sign in again as someone who already has an account.
+export async function login(page: Page, phone: string, next: string) {
+	sql('DELETE FROM otp WHERE phone = ?', phone); // skip the 30 s resend wait between test steps
+	await page.goto('/login?next=' + encodeURIComponent(next));
+	await page.fill('#phone', phone);
+	await page.getByRole('button', { name: /WhatsApp/ }).click();
+	await page.waitForSelector('#code');
+	await page.fill('#code', lastCode(phone));
 	await page.waitForURL((u) => !u.pathname.startsWith('/login'));
 }
 

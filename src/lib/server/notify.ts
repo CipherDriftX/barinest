@@ -8,8 +8,8 @@ export type Channel = 'whatsapp' | 'telegram' | 'email';
 
 export function providerReady(channel: Channel): boolean {
 	if (channel === 'whatsapp') return Boolean(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_ID);
-	if (channel === 'telegram') return Boolean(process.env.TELEGRAM_BOT_TOKEN);
-	return Boolean(process.env.SMTP_URL);
+	// Telegram and email senders don't exist yet; never mark their messages as sent.
+	return false;
 }
 
 export function devDelivery(): boolean {

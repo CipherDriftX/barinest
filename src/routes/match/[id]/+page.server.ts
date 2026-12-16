@@ -18,7 +18,8 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		kind: m.listing.kind,
 		ikamet: m.listing.ikamet,
 		iAmHost: m.iAmHost,
-		listingId: m.listing.id
+		listingId: m.listing.id,
+		address: m.listing.exact_address ? [m.listing.exact_address, m.listing.neighborhood, m.listing.district].filter(Boolean).join(', ') : null
 	};
 };
 

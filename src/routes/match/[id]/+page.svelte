@@ -19,6 +19,10 @@
 
 	<a class="btn primary block wa" href={data.wa} target="_blank" rel="noopener" data-testid="whatsapp"><Icon name="whatsapp" size={22} />{t('match.whatsapp', { name: data.other.first_name })}</a>
 
+	{#if data.address}
+		<p class="address"><Icon name="map-pin" size={20} /><span><strong>{t('match.address')}</strong><br />{data.address}</span></p>
+	{/if}
+
 	<section class="safety" aria-labelledby="safe-h">
 		<h2 id="safe-h"><Icon name="shield-check" size={20} />{t('match.safety_h')}</h2>
 		<ol>
@@ -79,6 +83,14 @@
 	.wa {
 		min-height: 56px;
 		font-size: 1.05rem;
+	}
+	.address {
+		display: flex;
+		gap: 10px;
+	}
+	.address :global(svg) {
+		flex: none;
+		margin-top: 2px;
 	}
 	.safety {
 		padding: 16px;

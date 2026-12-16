@@ -33,4 +33,4 @@ A notice board you can trust. The listing reads like a well-set rent notice: the
 - Phone first at 360 px. The main action sits in a sticky bar above the bottom nav.
 - Pages opened from chat links (listing, login, request) ship no framework JS.
 - No kickers, no nested boxes, no fade-in on scroll, no testimonials, no invented numbers.
-- `impeccable detect` on the rendered pages must return nothing.
+- `impeccable detect` must return nothing on the rendered signed-out pages (home, listing, find, login, ikamet, safety: checked 2026-12-16). Signed-in pages are not covered by the detector yet; they were checked by eye from screenshots.

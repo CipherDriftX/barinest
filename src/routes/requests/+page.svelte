@@ -41,6 +41,10 @@
 						{#if r.fit.length}
 							<ul class="fit">{#each r.fit as f (f.key)}<li class:clash={/clash|over/.test(f.key)}>{t(f.key, f.params)}</li>{/each}</ul>
 						{/if}
+						<div class="row safety">
+							<a class="link" href="/report?r={r.id}"><Icon name="flag" size={16} />{t('match.report', { name: r.from.first_name })}</a>
+							<form method="POST" action="?/block" use:enhance><input type="hidden" name="id" value={r.id} /><button class="link">{t('match.block', { name: r.from.first_name })}</button></form>
+						</div>
 						{#if r.status === 'sent' || r.status === 'seen'}
 							{#if hoursSince(r.created_at) >= 48}<p class="chip warn">{t('requests.waiting', { n: hoursSince(r.created_at) })}</p>{/if}
 							<form method="POST" action="?/accept" use:enhance>
@@ -158,9 +162,11 @@
 	}
 	.intro {
 		white-space: pre-line;
-		padding: 12px 14px;
-		background: var(--paper);
-		border-radius: var(--r-m);
+		font-size: 1.02rem;
+	}
+	.safety {
+		gap: 14px;
+		font-size: 0.9rem;
 	}
 	.fit {
 		margin: 0;

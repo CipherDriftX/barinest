@@ -250,6 +250,7 @@ export const en = {
 	'match.whatsapp': 'Message {name} on WhatsApp',
 	'match.wa_text_host': 'Hi {name}, this is {me} from Hamkhooneh. I accepted your request for my room in {district}. When can you come to see it?',
 	'match.wa_text_seeker': 'Hi {name}, this is {me} from Hamkhooneh. Thanks for accepting my request for the room in {district}. When can I come to see it?',
+	'match.address': 'Address',
 	'match.safety_h': 'Before you pay anything',
 	'match.safety_1': 'Never pay a kapora (deposit) before you have seen the room in person and met the people.',
 	'match.safety_2': 'Meet in daylight, or bring a friend.',
@@ -412,7 +413,7 @@ export const en = {
 	'guide.deadlines_2': 'Book your address early: the hostel booking or the end of the visa-free period sets your real deadline.',
 	'guide.official_h': 'Official pages',
 	'guide.outcomes_h': 'What students report',
-	'guide.outcomes_none': 'No reports yet. After your appointment, tell us what your office accepted, so the next student knows.',
+	'guide.outcomes_none': 'No reports from students yet. Until there are, check with your office before you sign anything.',
 	'guide.check_office': 'Check with your office',
 
 	// P14 safety and report

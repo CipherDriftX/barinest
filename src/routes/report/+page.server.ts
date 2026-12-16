@@ -7,6 +7,13 @@ import { db } from '#lib/server/db.ts';
 function target(url: URL, user: App.Locals['user']): { listingId?: string; userId?: string } | null {
 	const l = url.searchParams.get('l');
 	if (l && getListing(l)) return { listingId: l, userId: getListing(l)!.user_id };
+	const r = url.searchParams.get('r');
+	if (r && user) {
+		const row = db()
+			.prepare('SELECT r.from_user, r.listing_id FROM requests r JOIN listings l ON l.id = r.listing_id WHERE r.id = ? AND l.user_id = ?')
+			.get(r, user.id) as { from_user: string; listing_id: string } | undefined;
+		if (row) return { listingId: row.listing_id, userId: row.from_user };
+	}
 	const m = url.searchParams.get('m');
 	if (m && user) {
 		const match = matchFor(user, m);
