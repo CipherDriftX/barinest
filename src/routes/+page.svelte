@@ -46,7 +46,7 @@
 				<Icon name="adjustments-horizontal" size={16} />{t('rooms.filters')}{#if data.active}<span class="n num">{data.active}</span>{/if}
 			</button>
 			<button type="button" class="fchip" class:on={f.district} onclick={open} aria-haspopup="dialog">
-				<Icon name="map-pin" size={16} />{f.district ?? t('rooms.area_any')}<Icon name="chevron-down" size={16} />
+				<Icon name="map-pin" size={16} />{f.district ?? t('rooms.area')}<Icon name="chevron-down" size={16} />
 			</button>
 			<button type="button" class="fchip" class:on={f.budget} onclick={open} aria-haspopup="dialog">
 				{f.budget ? t('rooms.max_n', { n: money(f.budget) }) : t('rooms.max')}<Icon name="chevron-down" size={16} />
@@ -74,12 +74,27 @@
 			{#each data.fits as l, i (l.id)}<li><ListingCard {l} eager={i === 0} /></li>{/each}
 		</ul>
 	{:else if data.total === 0}
-		<div class="empty">
-			<img class="ill-img" src="/img/empty-home.svg" alt="" width="160" height="120" />
-			<h2>{t('rooms.none_h')}</h2>
-			<p class="muted">{t('rooms.none_body')}</p>
-			<a class="btn primary block" href="/post">{t('rooms.post')}</a>
-			<a class="link" href="/ikamet">{t('rooms.guide')}</a>
+		<!-- No rooms yet: two clear next steps across the full width, not a lone corner block. -->
+		<div class="start">
+			<section class="sc">
+				<img src="/img/empty-home.svg" alt="" width="120" height="90" />
+				<div>
+					<h2>{t('start.have_h')}</h2>
+					<p>{t('start.have')}</p>
+					<a class="btn primary" href="/post">{t('rooms.post')}</a>
+				</div>
+			</section>
+			<section class="sc">
+				<span class="sc-ic"><Icon name="search" size={26} /></span>
+				<div>
+					<h2>{t('start.need_h')}</h2>
+					<p>{t('start.need')}</p>
+					<div class="sc-links">
+						<a class="btn" href="/ikamet">{t('me.guide_ikamet')}</a>
+						<a class="link" href="/safety">{t('me.guide_safety')}</a>
+					</div>
+				</div>
+			</section>
 		</div>
 	{:else}
 		<div class="empty">
@@ -159,7 +174,7 @@
 		align-items: center;
 		gap: 6px;
 		min-height: 40px;
-		padding: 0 14px;
+		padding: 0 12px;
 		border-radius: 999px;
 		border: 1px solid var(--field);
 		background: var(--bg);
@@ -220,10 +235,6 @@
 		font-size: 0.75rem;
 		font-weight: 700;
 		margin-top: 1px;
-	}
-	.ill-img {
-		width: 160px;
-		height: auto;
 	}
 	.list {
 		list-style: none;
@@ -317,6 +328,27 @@
 		.empty {
 			max-width: 440px;
 		}
+		/* No rooms means no filter rail: the content takes the full width. */
+		.layout:not(:has(> .rail)) {
+			grid-template-columns: 1fr;
+		}
+		.start {
+			grid-template-columns: 1fr 1fr;
+			gap: 16px;
+			margin-top: 32px;
+		}
+		.sc {
+			padding: 28px;
+			gap: 24px;
+			align-items: center;
+		}
+		.sc img {
+			width: 120px;
+		}
+		/* The rail shows titles only; the explanations live in the phone sheet. */
+		.rail-form .switch small {
+			display: none;
+		}
 	}
 	@media (min-width: 900px) {
 		.list {
@@ -326,6 +358,52 @@
 		.list:has(> li:nth-child(-n + 2):last-child) {
 			grid-template-columns: repeat(2, minmax(0, 360px));
 		}
+	}
+	.start {
+		display: grid;
+		gap: 12px;
+		margin-top: 24px;
+	}
+	.sc {
+		display: flex;
+		gap: 16px;
+		align-items: flex-start;
+		padding: 20px;
+		border-radius: 16px;
+		background: var(--bg-2);
+	}
+	.sc img {
+		width: 88px;
+		height: auto;
+		flex: none;
+	}
+	.sc-ic {
+		width: 52px;
+		height: 52px;
+		border-radius: 50%;
+		background: var(--bg);
+		display: grid;
+		place-items: center;
+		flex: none;
+		color: var(--accent);
+	}
+	.sc h2 {
+		font-size: 1.125rem;
+	}
+	.sc p {
+		margin: 4px 0 14px;
+		color: var(--ink-2);
+		font-size: 0.9375rem;
+	}
+	.sc .btn:not(.primary) {
+		background: var(--bg);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.sc-links {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		flex-wrap: wrap;
 	}
 	.empty {
 		margin-top: 32px;

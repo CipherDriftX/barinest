@@ -697,7 +697,13 @@ export const en = {
 	'how.h': 'How BARINEST works',
 	'how.1': 'Pick a room that says yes to ikamet.',
 	'how.2': 'Send a short request. Your number stays hidden.',
-	'how.3': 'If you both say yes, you get each other’s WhatsApp.'
+	'how.3': 'If you both say yes, you get each other’s WhatsApp.',
+
+	// redesign v2
+	'start.have_h': 'Have a room?',
+	'start.have': 'Post it in about a minute. We write the post for your groups, in English and Turkish.',
+	'start.need_h': 'Looking for a room?',
+	'start.need': 'Rooms show up here as soon as they are posted. Until then, see what the ikamet office asks for.'
 } as const;
 
 export type Key = keyof typeof en;
