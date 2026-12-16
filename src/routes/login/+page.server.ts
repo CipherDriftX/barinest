@@ -34,7 +34,7 @@ export const actions: Actions = {
 		const f = await request.formData();
 		const phone = String(f.get('phone') ?? '');
 		const code = String(f.get('code') ?? '').replace(/\D/g, '');
-		const r = verifyLogin(phone, code);
+		const r = await verifyLogin(phone, code);
 		if (!r.ok) return fail(400, { step: 'code' as const, error: r.error, phone, resendIn: 0 });
 		cookies.set('s', r.session, {
 			path: '/',

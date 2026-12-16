@@ -33,7 +33,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		cookies.set('v', visitor, { path: '/', maxAge: YEAR, httpOnly: true, sameSite: 'lax' });
 	}
 	event.locals.visitor = visitor;
-	event.locals.user = userFromSession(cookies.get('s'));
+	event.locals.user = await userFromSession(cookies.get('s'));
 	event.locals.isOperator = isOperator(event.locals.user);
 
 	const response = await resolve(event, {

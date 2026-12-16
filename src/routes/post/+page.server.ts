@@ -28,9 +28,9 @@ export const actions: Actions = {
 		} catch {
 			return fail(400, { errors: { photos: 'post.err_photo_file' }, closedWarn: false, values: r.values });
 		}
-		const id = createListing(me, r.value);
-		attachPhotos(id, prepared);
-		await alertNewListing(getListing(id)!, url.origin);
+		const id = await createListing(me, r.value);
+		await attachPhotos(id, prepared);
+		await alertNewListing((await getListing(id))!, url.origin);
 		redirect(303, `/p/${id}?new=1`);
 	}
 };

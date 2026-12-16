@@ -1,8 +1,9 @@
-// SQLite through Node's built-in driver: one file, no native build.
+// SQLite through libSQL: a local file in development and tests, Turso in production
+// (TURSO_DATABASE_URL + TURSO_AUTH_TOKEN). Every query is async because Turso is over the network.
 // Plain TypeScript (erasable syntax only) so `node --test` can import it directly.
-import { DatabaseSync } from 'node:sqlite';
+import { createClient, type Client, type InValue, type ResultSet } from '@libsql/client';
 import { mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 const MIGRATIONS: string[] = [
 	// 1: core schema
@@ -186,42 +187,123 @@ const MIGRATIONS: string[] = [
 	`
 ];
 
-let instance: DatabaseSync | null = null;
+export type Arg = InValue;
+export type Row = Record<string, unknown>;
+
+let instance: Client | null = null;
+const ready = new WeakMap<Client, Promise<void>>();
 
 export function dataDir(): string {
 	return process.env.DATA_DIR || './data';
 }
 
-export function openDb(file?: string): DatabaseSync {
-	const path = file ?? join(dataDir(), 'hamkhooneh.db');
-	if (path !== ':memory:') mkdirSync(join(path, '..'), { recursive: true });
-	const db = new DatabaseSync(path);
-	db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 3000;');
-	migrate(db);
-	return db;
+export function dbUrl(): string {
+	if (process.env.TURSO_DATABASE_URL) return process.env.TURSO_DATABASE_URL;
+	// Serverless disks are wiped between requests: refuse to run there on a local file.
+	if (process.env.VERCEL) throw new Error('TURSO_DATABASE_URL is not set. Connect a Turso database to this Vercel project.');
+	return 'file:' + resolve(dataDir(), 'hamkhooneh.db');
 }
 
-export function migrate(db: DatabaseSync): void {
-	const row = db.prepare('PRAGMA user_version').get() as { user_version: number };
-	for (let v = row.user_version; v < MIGRATIONS.length; v++) {
-		db.exec('BEGIN');
+const fileClients = new WeakSet<Client>();
+
+export function openDb(url: string = dbUrl()): Client {
+	if (url === ':memory:') return createClient({ url, concurrency: 1 });
+	if (!url.startsWith('file:')) return createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN });
+	mkdirSync(join(url.slice(5), '..'), { recursive: true });
+	// One connection for a local file, so the pragmas below hold for every query.
+	const c = createClient({ url, concurrency: 1 });
+	fileClients.add(c);
+	return c;
+}
+
+async function prepare(c: Client): Promise<void> {
+	if (fileClients.has(c)) {
+		// WAL plus a busy wait, because the e2e helper writes to the same file.
+		await c.execute('PRAGMA journal_mode = WAL');
+		await c.execute('PRAGMA busy_timeout = 3000');
+	}
+	// Turso enforces foreign keys by default; a local connection needs it switched on.
+	await c.execute('PRAGMA foreign_keys = ON');
+	await migrate(c);
+}
+
+// The schema version lives in a table, not PRAGMA user_version, so it works the same on Turso.
+async function version(c: Client): Promise<number> {
+	await c.execute('CREATE TABLE IF NOT EXISTS schema_version (v INTEGER NOT NULL)');
+	let rs = await c.execute('SELECT v FROM schema_version');
+	if (!rs.rows.length) {
+		// Databases made before this table kept the version in PRAGMA user_version.
+		let legacy = 0;
 		try {
-			db.exec(MIGRATIONS[v]);
-			db.exec(`PRAGMA user_version = ${v + 1}`);
-			db.exec('COMMIT');
+			legacy = Number((await c.execute('PRAGMA user_version')).rows[0]?.[0] ?? 0);
+		} catch {
+			legacy = 0;
+		}
+		await c.execute({ sql: 'INSERT INTO schema_version (v) SELECT ? WHERE NOT EXISTS (SELECT 1 FROM schema_version)', args: [legacy] });
+		rs = await c.execute('SELECT v FROM schema_version');
+	}
+	return Number(rs.rows[0][0]);
+}
+
+export function statements(sql: string): string[] {
+	return sql
+		.split(/;\s*(?:\n|$)/)
+		.map((s) => s.trim())
+		.filter(Boolean);
+}
+
+export async function migrate(c: Client): Promise<void> {
+	for (let v = await version(c); v < MIGRATIONS.length; v = await version(c)) {
+		try {
+			// One write batch is one transaction: the migration and its version bump land together.
+			await c.batch([...statements(MIGRATIONS[v]), { sql: 'UPDATE schema_version SET v = ? WHERE v = ?', args: [v + 1, v] }], 'write');
 		} catch (e) {
-			db.exec('ROLLBACK');
+			// Two cold starts can race: if the other one finished this step, carry on.
+			if ((await version(c)) > v) continue;
 			throw e;
 		}
 	}
 }
 
-export function db(): DatabaseSync {
+export async function db(): Promise<Client> {
 	if (!instance) instance = openDb();
-	return instance;
+	const c = instance;
+	if (!ready.has(c)) {
+		const p = prepare(c);
+		ready.set(c, p);
+		p.catch(() => ready.delete(c));
+	}
+	await ready.get(c);
+	return c;
 }
 
 // For tests: point the module at a fresh database.
-export function useDb(d: DatabaseSync): void {
-	instance = d;
+export function useDb(c: Client): void {
+	instance = c;
+}
+
+function rows(rs: ResultSet): Row[] {
+	return rs.rows.map((r) => Object.fromEntries(rs.columns.map((name, i) => [name, r[i]])));
+}
+
+export async function one(sql: string, ...args: Arg[]): Promise<Row | undefined> {
+	return rows(await (await db()).execute({ sql, args }))[0];
+}
+
+export async function all(sql: string, ...args: Arg[]): Promise<Row[]> {
+	return rows(await (await db()).execute({ sql, args }));
+}
+
+export async function run(sql: string, ...args: Arg[]): Promise<{ changes: number; lastId: number }> {
+	const rs = await (await db()).execute({ sql, args });
+	return { changes: rs.rowsAffected, lastId: Number(rs.lastInsertRowid ?? 0) };
+}
+
+// Several writes as one transaction.
+export async function batch(stmts: [string, ...Arg[]][]): Promise<{ changes: number; rows: Row[] }[]> {
+	const out = await (await db()).batch(
+		stmts.map(([sql, ...args]) => ({ sql, args })),
+		'write'
+	);
+	return out.map((rs) => ({ changes: rs.rowsAffected, rows: rows(rs) }));
 }

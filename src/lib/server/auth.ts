@@ -1,5 +1,5 @@
 // Phone login: a 6-digit code by WhatsApp (P2). No passwords, no email required.
-import { db } from './db.ts';
+import { one, run, batch } from './db.ts';
 import { longId, sha256, otpCode, shortId } from './ids.ts';
 import { send, providerReady, devDelivery } from './notify.ts';
 
@@ -47,8 +47,8 @@ export async function startLogin(
 ): Promise<StartResult & { phone?: string }> {
 	const phone = normalizePhone(rawPhone);
 	if (!phone) return { ok: false, error: 'phone' };
-	const existing = db().prepare('SELECT id FROM users WHERE phone = ?').get(phone);
-	const prevRow = db().prepare('SELECT sent_at, pending FROM otp WHERE phone = ?').get(phone) as { sent_at: string; pending: string } | undefined;
+	const existing = await one('SELECT id FROM users WHERE phone = ?', phone);
+	const prevRow = await one('SELECT sent_at, pending FROM otp WHERE phone = ?', phone) as { sent_at: string; pending: string } | undefined;
 	if (!existing && !pending.first_name && !pending.gender && prevRow) {
 		// "Send a new code" from the code screen posts only the phone: keep what they gave the first time.
 		pending = { ...(JSON.parse(prevRow.pending) as typeof pending), ...(pending.lang ? { lang: pending.lang } : {}) };
@@ -65,79 +65,96 @@ export async function startLogin(
 	if (!providerReady('whatsapp') && !devDelivery()) return { ok: false, error: 'no_channel', phone };
 	const code = otpCode();
 	const now = new Date();
-	db().prepare(
+	// The resend wait is part of the write, so two quick taps can't send two codes.
+	const saved = await run(
 		`INSERT INTO otp (phone, code_hash, expires_at, attempts, sent_at, pending) VALUES (?, ?, ?, 0, ?, ?)
 		 ON CONFLICT(phone) DO UPDATE SET code_hash=excluded.code_hash, expires_at=excluded.expires_at,
-		 attempts=0, sent_at=excluded.sent_at, pending=excluded.pending`
-	).run(
+		 attempts=0, sent_at=excluded.sent_at, pending=excluded.pending WHERE otp.sent_at <= ?`,
 		phone,
 		sha256(phone + ':' + code),
 		new Date(now.getTime() + CODE_TTL_MIN * 60_000).toISOString(),
 		now.toISOString(),
-		JSON.stringify({ first_name: pending.first_name?.trim(), gender: pending.gender, lang: pending.lang })
+		JSON.stringify({ first_name: pending.first_name?.trim(), gender: pending.gender, lang: pending.lang }),
+		new Date(now.getTime() - RESEND_AFTER_S * 1000).toISOString()
 	);
+	if (!saved.changes) return { ok: false, error: 'wait', wait: RESEND_AFTER_S, phone };
 	await send('whatsapp', phone, 'otp', `Hamkhooneh code: ${code}. Never share it with anyone.`);
 	return { ok: true, resendIn: RESEND_AFTER_S, phone };
 }
 
 export type VerifyResult = { ok: true; user: User; session: string; isNew: boolean } | { ok: false; error: 'code' | 'expired' | 'locked' | 'banned' };
 
-export function verifyLogin(rawPhone: string, code: string): VerifyResult {
+export async function verifyLogin(rawPhone: string, code: string): Promise<VerifyResult> {
 	const phone = normalizePhone(rawPhone);
 	if (!phone) return { ok: false, error: 'code' };
-	const row = db().prepare('SELECT * FROM otp WHERE phone = ?').get(phone) as
-		| { code_hash: string; expires_at: string; attempts: number; pending: string }
+	// Each try spends an attempt before the compare, in one statement, so parallel guesses
+	// can't get past MAX_ATTEMPTS.
+	const row = (await one('UPDATE otp SET attempts = attempts + 1 WHERE phone = ? AND attempts < ? RETURNING code_hash, expires_at, pending', phone, MAX_ATTEMPTS)) as
+		| { code_hash: string; expires_at: string; pending: string }
 		| undefined;
-	if (!row) return { ok: false, error: 'expired' };
-	if (row.attempts >= MAX_ATTEMPTS) return { ok: false, error: 'locked' };
+	if (!row) return { ok: false, error: (await one('SELECT 1 FROM otp WHERE phone = ?', phone)) ? 'locked' : 'expired' };
 	if (Date.parse(row.expires_at) < Date.now()) return { ok: false, error: 'expired' };
-	if (sha256(phone + ':' + code.trim()) !== row.code_hash) {
-		db().prepare('UPDATE otp SET attempts = attempts + 1 WHERE phone = ?').run(phone);
-		return { ok: false, error: 'code' };
-	}
-	db().prepare('DELETE FROM otp WHERE phone = ?').run(phone);
-	let user = db().prepare('SELECT * FROM users WHERE phone = ?').get(phone) as User | undefined;
+	if (sha256(phone + ':' + code.trim()) !== row.code_hash) return { ok: false, error: 'code' };
+	// A code works once: only the request that deletes it signs in.
+	if (!(await run('DELETE FROM otp WHERE phone = ? AND code_hash = ?', phone, row.code_hash)).changes) return { ok: false, error: 'expired' };
+	let user = (await one('SELECT * FROM users WHERE phone = ?', phone)) as User | undefined;
 	let isNew = false;
 	if (!user) {
 		const p = JSON.parse(row.pending) as { first_name: string; gender: Gender; lang?: string };
-		const id = shortId(10);
-		db().prepare(
-			`INSERT INTO users (id, phone, first_name, gender, lang, phone_verified_at) VALUES (?, ?, ?, ?, ?, datetime('now'))`
-		).run(id, phone, p.first_name, p.gender, p.lang === 'tr' ? 'tr' : 'en');
-		user = db().prepare('SELECT * FROM users WHERE id = ?').get(id) as User;
-		isNew = true;
+		// Two first logins at the same moment: the second insert does nothing and both read the same user.
+		const created = await run(
+			`INSERT INTO users (id, phone, first_name, gender, lang, phone_verified_at) VALUES (?, ?, ?, ?, ?, datetime('now')) ON CONFLICT(phone) DO NOTHING`,
+			shortId(10),
+			phone,
+			p.first_name,
+			p.gender,
+			p.lang === 'tr' ? 'tr' : 'en'
+		);
+		isNew = created.changes > 0;
+		user = (await one('SELECT * FROM users WHERE phone = ?', phone)) as User;
 	}
 	if (user.banned_at) return { ok: false, error: 'banned' };
-	return { ok: true, user, session: createSession(user.id), isNew };
+	return { ok: true, user, session: await createSession(user.id), isNew };
 }
 
-export function createSession(userId: string): string {
+export async function createSession(userId: string): Promise<string> {
 	const token = longId();
-	db().prepare('INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)').run(
-		sha256(token),
+	await run('INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)', sha256(token),
 		userId,
-		new Date(Date.now() + SESSION_DAYS * 86_400_000).toISOString()
-	);
+		new Date(Date.now() + SESSION_DAYS * 86_400_000).toISOString());
 	return token;
 }
 
-export function userFromSession(token: string | undefined): User | null {
+export async function userFromSession(token: string | undefined): Promise<User | null> {
 	if (!token) return null;
-	const row = db()
-		.prepare(
-			`SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id
-			 WHERE s.id = ? AND s.expires_at > ? AND u.banned_at IS NULL`
-		)
-		.get(sha256(token), new Date().toISOString()) as User | undefined;
+	const row = await one(`SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id
+			 WHERE s.id = ? AND s.expires_at > ? AND u.banned_at IS NULL`, sha256(token), new Date().toISOString()) as User | undefined;
 	return row ?? null;
 }
 
-export function endSession(token: string | undefined): void {
-	if (token) db().prepare('DELETE FROM sessions WHERE id = ?').run(sha256(token));
+export async function endSession(token: string | undefined): Promise<void> {
+	if (token) await run('DELETE FROM sessions WHERE id = ?', sha256(token));
 }
 
 export function isOperator(user: User | null): boolean {
 	if (!user) return false;
 	const list = (process.env.OPERATOR_PHONES ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 	return list.includes(user.phone);
+}
+
+// Every row spelled out, in one transaction: deletion must not depend on the database enforcing
+// foreign keys (P15, KVKK). Files are deleted by the caller.
+export async function deleteAccount(userId: string): Promise<void> {
+	const mine = 'SELECT id FROM listings WHERE user_id = ?';
+	await batch([
+		[`DELETE FROM photos WHERE listing_id IN (${mine})`, userId],
+		[`DELETE FROM shares WHERE listing_id IN (${mine})`, userId],
+		[`DELETE FROM requests WHERE from_user = ? OR listing_id IN (${mine})`, userId, userId],
+		['DELETE FROM listings WHERE user_id = ?', userId],
+		['DELETE FROM sessions WHERE user_id = ?', userId],
+		['DELETE FROM profiles WHERE user_id = ?', userId],
+		['DELETE FROM saved_searches WHERE user_id = ?', userId],
+		['DELETE FROM student_docs WHERE user_id = ?', userId],
+		['DELETE FROM users WHERE id = ?', userId]
+	]);
 }

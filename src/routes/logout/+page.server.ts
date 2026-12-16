@@ -4,7 +4,7 @@ import { endSession } from '#lib/server/auth.ts';
 
 export const actions: Actions = {
 	default: async ({ cookies }) => {
-		endSession(cookies.get('s'));
+		await endSession(cookies.get('s'));
 		cookies.delete('s', { path: '/' });
 		redirect(303, '/');
 	}
