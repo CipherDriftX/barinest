@@ -178,6 +178,11 @@ const MIGRATIONS: string[] = [
 		reviewed_at TEXT,
 		reviewed_by TEXT
 	);
+	`,
+	// 2: alert address (email) and the 48 h host nudge
+	`
+	ALTER TABLE saved_searches ADD COLUMN to_addr TEXT;
+	ALTER TABLE requests ADD COLUMN nudged_at TEXT;
 	`
 ];
 

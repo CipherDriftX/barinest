@@ -1,0 +1,33 @@
+import type { Actions, PageServerLoad } from './$types';
+import { error, redirect } from '@sveltejs/kit';
+import { matchFor, block } from '#lib/server/requests.ts';
+import { translator } from '#lib/i18n/index.ts';
+
+export const load: PageServerLoad = async ({ params, locals }) => {
+	const me = locals.user;
+	if (!me) redirect(303, `/login?next=/match/${params.id}`);
+	const m = matchFor(me, params.id);
+	if (!m) error(404, 'match');
+	const t = translator(locals.lang);
+	const text = t(m.iAmHost ? 'match.wa_text_host' : 'match.wa_text_seeker', { name: m.other.first_name, me: me.first_name, district: m.listing.district });
+	return {
+		id: params.id,
+		me: me.first_name,
+		other: { first_name: m.other.first_name, university: m.other.university },
+		wa: `https://wa.me/${m.other.phone.replace('+', '')}?text=${encodeURIComponent(text)}`,
+		kind: m.listing.kind,
+		ikamet: m.listing.ikamet,
+		iAmHost: m.iAmHost,
+		listingId: m.listing.id
+	};
+};
+
+export const actions: Actions = {
+	block: async ({ params, locals }) => {
+		const me = locals.user;
+		if (!me) redirect(303, '/login');
+		const m = matchFor(me, params.id);
+		if (m) block(me, m.iAmHost ? m.request.from_user : m.listing.user_id);
+		redirect(303, '/requests');
+	}
+};

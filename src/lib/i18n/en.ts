@@ -341,6 +341,7 @@ export const en = {
 	'status.ev_shared': 'Shared in {name}',
 	'status.ev_request': 'Request from {name}',
 	'status.ev_filled': 'Marked as filled',
+	'status.edit': 'Edit your post',
 	'status.mark_filled': 'Mark as filled',
 	'status.view_listing': 'View your listing',
 	'status.filled': 'This listing is marked as filled.',

@@ -34,13 +34,20 @@ export async function makePreview(base: string): Promise<void> {
 	await sharp(join(dir, `${base}.webp`)).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 78, mozjpeg: true }).toFile(join(dir, `${base}-og.jpg`));
 }
 
-export async function addListingPhotos(listingId: string, files: File[]): Promise<void> {
-	let idx = 0;
-	for (const f of files) {
-		const { base, w, h } = await processPhoto(Buffer.from(await f.arrayBuffer()));
-		if (idx === 0) await makePreview(base);
-		db().prepare('INSERT INTO photos (id, listing_id, idx, file, w, h) VALUES (?, ?, ?, ?, ?, ?)').run(shortId(10), listingId, idx++, base, w, h);
-	}
+export type Prepared = { base: string; w: number; h: number };
+
+// Process every photo before the listing exists, so a bad file never leaves a half listing.
+export async function preparePhotos(files: File[]): Promise<Prepared[]> {
+	const out: Prepared[] = [];
+	for (const f of files) out.push(await processPhoto(Buffer.from(await f.arrayBuffer())));
+	if (out[0]) await makePreview(out[0].base);
+	return out;
+}
+
+export function attachPhotos(listingId: string, prepared: Prepared[], startIdx = 0): void {
+	prepared.forEach((p, i) => {
+		db().prepare('INSERT INTO photos (id, listing_id, idx, file, w, h) VALUES (?, ?, ?, ?, ?, ?)').run(shortId(10), listingId, startIdx + i, p.base, p.w, p.h);
+	});
 }
 
 export function deleteFile(name: string): void {
