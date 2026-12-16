@@ -294,8 +294,8 @@
 		}
 		.sc-tag {
 			position: absolute;
-			right: 0;
-			top: 0;
+			left: 0;
+			top: 28px;
 			z-index: 4;
 			padding: 3px 10px;
 			border-radius: 999px;
@@ -314,8 +314,8 @@
 			animation: rise 600ms var(--ease) both;
 		}
 		.sc-card {
-			left: 24px;
-			top: 28px;
+			left: 0;
+			top: 64px;
 			width: 260px;
 			padding: 10px 10px 14px;
 			z-index: 2;
@@ -348,9 +348,9 @@
 			justify-self: start;
 		}
 		.sc-req {
-			right: 8px;
-			top: 40px;
-			width: 250px;
+			right: 0;
+			top: 0;
+			width: 236px;
 			padding: 16px;
 			z-index: 1;
 			animation-delay: 80ms;
@@ -375,8 +375,8 @@
 			font-weight: 600;
 		}
 		.sc-match {
-			left: 180px;
-			bottom: 8px;
+			right: 24px;
+			bottom: 24px;
 			z-index: 3;
 			display: flex;
 			align-items: center;
