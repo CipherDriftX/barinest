@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-delegated: SvelteKit 3, server-rendered, on Vercel (adapter-vercel, `fra1`) with adapter-node for local runs and tests. SQLite through libSQL: Turso in production, a local file in development; photos are stored in the same database. sharp for WebP photos. Why: `PLAN.md` section 8 names SvelteKit. The dev laptop has about 820 MB of free RAM (measured 2026-12-16), so there is no native compile and no client framework beyond Svelte.
+delegated: SvelteKit 3, server-rendered, on Vercel (adapter-vercel, `dub1`) with adapter-node for local runs and tests. SQLite through libSQL: Turso in production, a local file in development; photos are stored in the same database. sharp for WebP photos. Why: `PLAN.md` section 8 names SvelteKit. The dev laptop has about 820 MB of free RAM (measured 2026-12-16), so there is no native compile and no client framework beyond Svelte.
 
 ## Users
 

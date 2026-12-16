@@ -6,8 +6,9 @@ import { defineConfig } from 'vite';
 // Vercel sets VERCEL=1 during its build. Everywhere else (local runs, the e2e tests, a VPS)
 // the app builds as a plain Node server.
 const adapter = process.env.VERCEL
-	? // Frankfurt is the closest region to Istanbul; keep the Turso database there too.
-		adapterVercel({ runtime: 'nodejs24.x', regions: ['fra1'] })
+	? // Dublin: the closest region where the Vercel Marketplace offers Turso (it has no Frankfurt).
+		// Functions and database share a region, because a page makes several queries.
+		adapterVercel({ runtime: 'nodejs24.x', regions: ['dub1'] })
 	: adapterNode();
 
 export default defineConfig({
