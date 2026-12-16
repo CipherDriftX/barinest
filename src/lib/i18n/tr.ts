@@ -689,5 +689,11 @@ export const tr: Record<Key, string> = {
 	// redesign v2
 	'ex.h': 'Burada bir oda nasıl görünür',
 	'ex.note': 'Biçimi görebilmen için uydurma bilgilerle örnekler. Gerçek odalar ilan verildiğinde burada görünür.',
-	'ex.badge': 'Örnek'
+	'ex.badge': 'Örnek',
+
+	// redesign v2
+	'scene.req': 'Elif’e istek',
+	'scene.msg': 'Merhaba Elif, ben Sara, Marmara’da yüksek lisans öğrencisiyim. 1 Şubat’ta taşınmak istiyorum.',
+	'scene.lock': 'İkiniz de evet diyene kadar numaralar gizli',
+	'scene.match': 'Eşleştiniz · Elif’e yaz'
 };

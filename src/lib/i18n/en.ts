@@ -708,7 +708,13 @@ export const en = {
 	// redesign v2
 	'ex.h': 'What a room looks like here',
 	'ex.note': 'Examples with made-up details, so you can see the format. Real rooms appear here when posted.',
-	'ex.badge': 'Example'
+	'ex.badge': 'Example',
+
+	// redesign v2
+	'scene.req': 'Request to Elif',
+	'scene.msg': 'Hi Elif, I’m Sara, a master’s student at Marmara. I’d like to move in on 1 February.',
+	'scene.lock': 'Numbers hidden until you both say yes',
+	'scene.match': 'It’s a match · Message Elif'
 } as const;
 
 export type Key = keyof typeof en;

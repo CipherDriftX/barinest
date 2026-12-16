@@ -226,7 +226,7 @@
 	.rail {
 		display: none;
 	}
-	.hero-ph {
+	.scene {
 		display: none;
 	}
 	.how {
@@ -287,15 +287,105 @@
 			letter-spacing: -0.02em;
 			line-height: 1.1;
 		}
-		.hero-ph {
+		.scene {
 			display: block;
+			position: relative;
+			height: 340px;
 		}
-		.hero-ph img {
-			width: 100%;
-			height: 280px;
-			object-fit: cover;
+		.sc-tag {
+			position: absolute;
+			right: 0;
+			top: 0;
+			z-index: 4;
+			padding: 3px 10px;
+			border-radius: 999px;
+			background: var(--accent);
+			color: var(--on-accent);
+			font-size: 0.75rem;
+			font-weight: 700;
+		}
+		.sc-card,
+		.sc-req,
+		.sc-match {
+			position: absolute;
+			background: var(--bg);
 			border-radius: 16px;
+			box-shadow: 0 12px 32px rgb(21 23 26 / 0.12), 0 0 0 1px var(--line);
+			animation: rise 600ms var(--ease) both;
+		}
+		.sc-card {
+			left: 24px;
+			top: 28px;
+			width: 260px;
+			padding: 10px 10px 14px;
+			z-index: 2;
+			display: grid;
+			gap: 4px;
+		}
+		.sc-card img {
+			width: 100%;
+			height: 150px;
+			object-fit: cover;
+			border-radius: 10px;
+			margin-bottom: 6px;
+		}
+		.sc-price {
+			font-weight: 700;
+			font-size: 1.0625rem;
+		}
+		.sc-price span {
+			font-weight: 400;
+			font-size: 0.8125rem;
+			color: var(--ink-2);
+			margin-left: 3px;
+		}
+		.sc-where {
+			font-size: 0.875rem;
+			color: var(--ink-2);
+			margin-bottom: 4px;
+		}
+		.sc-card .chip {
+			justify-self: start;
+		}
+		.sc-req {
+			right: 8px;
+			top: 40px;
+			width: 250px;
+			padding: 16px;
+			z-index: 1;
+			animation-delay: 80ms;
+		}
+		.sc-k {
+			font-weight: 700;
+			font-size: 0.875rem;
+		}
+		.sc-msg {
+			font-size: 0.875rem;
+			margin: 8px 0;
+			padding: 10px 12px;
+			border-radius: 10px;
 			background: var(--bg-2);
+		}
+		.sc-lock {
+			display: flex;
+			gap: 6px;
+			align-items: center;
+			font-size: 0.8125rem;
+			color: var(--ok);
+			font-weight: 600;
+		}
+		.sc-match {
+			left: 180px;
+			bottom: 8px;
+			z-index: 3;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 12px 18px;
+			border-radius: 999px;
+			font-weight: 700;
+			font-size: 0.9375rem;
+			animation-delay: 160ms;
 		}
 
 		.lede {
