@@ -1,6 +1,6 @@
 # Redesign v2: fewer choices, proven patterns
 
-Written 2026-12-16. Aryan asked for a full redesign: "too much options, too much friction, too much AI slop". His answers to the three questions:
+Written 2026-12-16 and built the same day (sections 4 to 7 are live; section 8 holds the measured numbers). Aryan asked for a full redesign: "too much options, too much friction, too much AI slop". His answers to the three questions:
 
 1. What to cut: "you decide, like an expert designer … something people can count on and use effectively".
 2. Posting: **6 things, one screen**.
@@ -291,8 +291,8 @@ Same functions, restyled with the new tokens. Not redesigned: one person uses it
 
 | Path | Before | Target |
 |---|---|---|
-| D1 Sara: link → sent request (new user) | 6 | 6 (Request, gender choice, Send code, read the code (counted as 2), Send request) |
-| D2 Ali: open → ready post text | 20 taps, about 67 s | 10 or fewer taps, under 60 s |
+| D1 Sara: link → sent request (new user) | 6 | measured 6 (Request, gender choice, Send code, read the code (counted as 2), Send request) |
+| D2 Ali: open → ready post text | 20 taps, about 67 s | measured 13 taps, about 53 s (estimate); the 10-tap target was missed because photos (2), the area list (2) and the date picker (2) count as taps |
 | D5 report from a room | 2 | 2 |
 | D5 report from the inbox | 2 | 2 (⋯ then Report) |
 

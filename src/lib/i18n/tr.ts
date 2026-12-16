@@ -600,5 +600,8 @@ export const tr: Record<Key, string> = {
 	'guide.see_rooms': 'İkamet alınabilen odalara bak',
 
 	// redesign v2
-	'status.shared_by_us': 'Ekibimiz şuralarda paylaştı:'
+	'status.shared_by_us': 'Ekibimiz şuralarda paylaştı:',
+
+	// redesign v2
+	'room.anyone': 'Kadın ve erkek herkes istek gönderebilir'
 };

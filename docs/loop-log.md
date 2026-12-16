@@ -16,9 +16,9 @@ Measured by `npx playwright test` against the production build (`node build`) on
 
 | D | Pass line | Now | Status |
 |---|---|---|---|
-| D1 | 6 taps, 90 s | 6 taps (rule: every button, link or choice tap, plus 2 to read the WhatsApp code from the notification; autofocused fields and the keyboard's Next key are typing; the code submits itself at 6 digits); 4.2 s machine on slow 4G + about 27 s human (estimate) | green, at the line (estimate) |
-| D2 | 2 min | 20 taps, 38 typed characters; 1.8 s machine + about 65 s human (estimate), run of 2026-12-16 after the Vercel changes | green (estimate) |
-| D3 | under 2 s on slow 4G, rich preview | FCP 452 ms, LCP 1,256 ms, load 1,802 ms (last local run, photos served from the database); og:title "Room in Kadıköy · 11,000 TL", JPEG og:image; a WhatsApp-UA fetch adds no view | green on the local server; **not yet measured on Vercel** |
+| D1 | 6 taps, 90 s | 6 taps (Request, gender, Send code, read the code (2), Send request); 5.9 s machine on slow 4G + about 27 s human (estimate), redesign v2 run of 2026-12-16 | green, at the line (estimate) |
+| D2 | 2 min | 13 taps (was 20 before redesign v2), 31 typed characters; 1.9 s machine + about 52 s human (estimate) | green (estimate) |
+| D3 | under 2 s on slow 4G, rich preview | FCP 440 ms, LCP 1,028 ms (first photo is the 640 px file), load 3,588 ms (redesign v2, local run); og:title "Room in Kadıköy · 11,000 TL", JPEG og:image; a WhatsApp-UA fetch adds no view | green on the local server; **not yet measured on Vercel** |
 | D4 | no dead ends | empty home, empty Find (alerts, ready seeker post, near misses), missing listing, missing match, empty inbox, ikamet guide: each has a next action | green (pages tested: 6) |
 | D5 | no number before accept, report in 2 taps, women-only on the server | men refused in the UI and on a forged POST; no phone in listing or sent-requests HTML before accept; wa.me for both after; report in 2 taps from a listing without signing in, and in 2 taps from a requester's card in the host's inbox; block hides the card; 8 unit tests on the server rules | green |
 | D6 | 100% of rooms answer ikamet, filter works | DB CHECK constraint plus a required field; filter hides "no ikamet" rooms | green |

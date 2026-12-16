@@ -1,36 +1,48 @@
 # Design
 
-Recorded from the shipped build on 2026-12-16 (iteration 1). Tokens live in `src/app.css`.
+Recorded from the shipped build on 2026-12-16 (redesign v2, `docs/redesign.md`). It replaces the iteration 1 "notice board" look. Tokens live in `src/app.css`.
 
 ## Direction
 
-A notice board you can trust. The listing reads like a well-set rent notice: the rent figure is the headline, the ikamet answer is its own block, and every check is a stamp that says what was checked and when. The look comes from the product's own materials, not from a template.
+The usual, done right. Aryan asked for patterns people already trust instead of an invented look ("steal like an artist, copy perfectly"). So the room page works like an Airbnb listing (photo first, facts with icons, a fixed bar with the price and one button). Home is the list, like Divar. Requests look like WhatsApp chat rows. The room photos carry the colour; the interface stays white and quiet around them.
 
 ## Palette
 
-- Ground `#edf1f2` (Bosphorus grey-blue), cards `#ffffff`, lines `#cdd6d9`.
-- Ink `#121a1e`, secondary `#3c4a52`, meta `#52616a` (about 5.5:1 on the ground).
-- One action colour, the ferry life-ring orange `#b8380f` (white text about 5.9:1). Nothing else is orange except "clash" dots in fit facts.
-- Stamp green `#17663a` on `#e0f0e5`, only for real checks and the ikamet answer. Teal `#0b5560` marks women-only. Amber for warnings, red for refusals.
-- Dark mode: harbour night `#0e1417` with orange `#ff7a45`.
-- Never violet or lavender. Never a warm cream ground.
+- Ground `#ffffff`, a grey surface `#f4f5f7` for chips, tracks and quiet buttons, a deeper grey `#e9ebef` for avatars and hover, and hairlines `#e4e6ea`.
+- Field edges `#8f96a0`, at least 3:1 on white.
+- Ink `#15171a`, with secondary text `#5d636e`.
+- One action colour, orange `#c2410c` with white text. It is used for the one main button on a screen, the active tab and the request badge. The tint `#fff1e9` marks new items.
+- The ikamet answer has three colours: green `#067647` on `#e7f6ec` (your name on the lease), amber `#93370d` on `#fef0c7` (taahhütname), grey (no ikamet). Green also marks real checks ("Phone verified").
+- Errors, report and delete use red `#b42318`.
+- Dark mode uses ground `#101215` with orange `#fb8a4c`, following the phone's setting.
+- Never violet or lavender. Never a cream ground.
 
 ## Type
 
-- Display: Schibsted Grotesk, self-hosted variable woff2 (47 KB latin, 21 KB latin-ext for Turkish), not preloaded, `font-display: swap`. Used for headings, rent figures and stamps.
-- Body: the system UI font, for speed on slow 4G.
-- Headline prices use proportional lining digits. Counters use tabular digits.
+- One face: the phone's own system font (`system-ui`, Roboto, Segoe UI and so on). It costs 0 KB on slow 4G, covers every Turkish letter, and is what WhatsApp and the phone's own apps use. The brief earns this; the craft floor lists a platform sans as a display voice only as a default to justify.
+- Sizes: 26 (page title), 20 (section), 18 (prices and names), 16 (body), 15 (secondary), 13 (chips and meta). Weights 400, 600 and 700.
+- Prices use tabular figures.
 
 ## Components
 
-- One button pair: primary (orange, one per screen, in the thumb zone) and secondary (white with an outline). A text link for quiet actions.
-- One card (radius 22), one choice tile (radius 14, the whole tile is the tap target), one stamp (radius 8, uppercase, icon first).
-- Radius scale 8 / 14 / 22. Tap targets 44 px or more. Fields 48 px tall.
-- Icons: Tabler outline at a 1.8 stroke, and the real WhatsApp mark. No emoji or glyphs as icons.
+- Buttons: one filled orange button per screen. Everything else is a grey button (`--bg-2`) or a text link. There are no outlined buttons. Buttons are at least 48 px tall with a 10 px radius.
+- The fixed bar sits at the bottom with a soft top shadow. On the room page it holds the price on the left and Request on the right. On forms it holds the submit button. It always sits above the tab bar.
+- The tab bar has 4 items (Rooms, Post, Requests, Me), with an icon above a 12 px label. It is hidden on pages opened from chat links.
+- Room card: a full-width 4:3 photo (radius 12); then the price and time ago; then the area and the free-from date; then the ikamet chip and "Women only".
+- Rows: lists divided by hairlines, never boxed. Each row is 56 px or taller, with an icon, a label and a value or chevron. Used on Me, Your room, the inbox and the match page.
+- Facts: a 24 px icon with a line of text and an optional grey line under it.
+- Chips are round, 13 px and 600, on one line.
+- Choices: big choice rows (the selected one gets a dark 2 px edge), a segmented control (grey track, the selected part white), and a phone-style switch.
+- Sheet: a `<dialog>` that slides up from the bottom (220 ms), with the content and one button. It is used for the room filters.
+- Avatars are round, showing a photo or an initial.
+- Icons are Tabler outline at a 1.8 stroke, plus the real WhatsApp mark. The mark is green on white, and white inside the orange button.
+- The radius scale is 8, 10 and 12, plus full round for chips and avatars. Tap targets are 44 px or more.
 
 ## Rules
 
-- Phone first at 360 px. The main action sits in a sticky bar above the bottom nav.
-- Pages opened from chat links (listing, login, request) ship no framework JS.
-- No kickers, no nested boxes, no fade-in on scroll, no testimonials, no invented numbers.
-- `impeccable detect` must return nothing on the rendered signed-out pages (home, listing, find, login, ikamet, safety: checked 2026-12-16). Signed-in pages are not covered by the detector yet; they were checked by eye from screenshots.
+- Phone first at 360 px. The main action is always in the thumb zone.
+- Pages opened from chat links (room, request, login) ship no framework JS.
+- No boxes inside boxes, no kickers above headings, no fade-in on scroll, no testimonials, no invented numbers.
+- One idea per screen. A screen gets a second filled button only if the first one is gone.
+- The first room photo is the 640 px file, so the room page paints in about 1 s on slow 4G (D3 measured 1,028 ms LCP on 2026-12-16).
+- `impeccable detect` returned nothing on 2026-12-16, on the rendered home, room, login, ikamet and safety pages at 360 px and on the source of every route and component.

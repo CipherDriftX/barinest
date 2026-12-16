@@ -619,7 +619,10 @@ export const en = {
 	'guide.see_rooms': 'See rooms with ikamet',
 
 	// redesign v2
-	'status.shared_by_us': 'Our team posted it in:'
+	'status.shared_by_us': 'Our team posted it in:',
+
+	// redesign v2
+	'room.anyone': 'Women and men can request'
 } as const;
 
 export type Key = keyof typeof en;
