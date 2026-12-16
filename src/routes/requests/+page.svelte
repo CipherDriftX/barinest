@@ -89,7 +89,7 @@
 				<li>
 					<a class="rowlink" href={r.status === 'accepted' ? `/match/${r.id}` : `/r/${r.listing.id}`}>
 						<span class="avatar" aria-hidden="true"><Icon name="home" size={22} /></span>
-						<span class="grow"><strong>{t('listing.room_in', { district: r.listing.district })}</strong><span class="muted small line">{money(r.listing.rent_share)} TL · {ago(r.created_at)}</span></span>
+						<span class="grow"><strong>{t('listing.room_in', { district: r.listing.district })}</strong><span class="muted small line">{money(r.listing.rent_share)} TL · {ago(r.created_at)}</span><span class="state {r.status}">{t(`sent.${r.status}` as Key)}</span></span>
 						<span class="chip {chip(r.status)}">{t(`requests.status.${r.status}` as Key)}</span>
 					</a>
 				</li>
@@ -197,6 +197,15 @@
 	}
 	.grow {
 		display: grid;
+	}
+	.state {
+		font-size: 0.875rem;
+		margin-top: 2px;
+		color: var(--ink-2);
+	}
+	.state.accepted {
+		color: var(--ok);
+		font-weight: 600;
 	}
 	.line {
 		overflow: hidden;
