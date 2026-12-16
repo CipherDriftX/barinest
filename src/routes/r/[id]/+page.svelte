@@ -54,22 +54,23 @@
 			<a class="round" href="https://wa.me/?text={encodeURIComponent(shareText)}" target="_blank" rel="noopener" aria-label={t('common.share_whatsapp')}><Icon name="share" size={20} /></a>
 		</nav>
 		{#if l.photos.length}
-			<div class="gallery" role="region" aria-label={t('listing.photos')} tabindex="-1">
+			<!-- Phone: a swipe strip. Desktop: one big photo and up to four small ones. A phone always gets
+			     the 640 px file (D3, and mobile data costs students money); a desktop gets 1280 px. -->
+			<div class="gallery n{Math.min(l.photos.length, 5)}" role="region" aria-label={t('listing.photos')} tabindex="-1">
 				{#each l.photos as p, i (p.file)}
 					<figure>
-						<!-- The first photo is the 640 px file, so it paints fast on slow 4G (D3). The others ask for
-						     640 px on most phones too (88vw): mobile data costs students money. -->
-						<img
-							src="/media/{p.file}{i === 0 ? '-s' : ''}.webp"
-							srcset={i === 0 ? undefined : `/media/${p.file}-s.webp 640w, /media/${p.file}.webp ${p.w}w`}
-							sizes={i === 0 ? undefined : '(max-width: 600px) 88vw, 540px'}
+						<picture>
+							<source media="(min-width: 900px)" srcset="/media/{p.file}.webp" />
+							<img
+							src="/media/{p.file}-s.webp"
 							width={p.w}
 							height={p.h}
 							alt={p.label ?? t('listing.photo_alt', { n: i + 1, district: l.district })}
 							loading={i === 0 ? 'eager' : 'lazy'}
 							fetchpriority={i === 0 ? 'high' : undefined}
 							decoding="async"
-						/>
+							/>
+						</picture>
 						{#if l.photos.length > 1}<span class="count num">{i + 1} / {l.photos.length}</span>{/if}
 					</figure>
 				{/each}
@@ -79,6 +80,7 @@
 		{/if}
 	</div>
 
+	<div class="body">
 	<div class="wrap">
 		{#if filled}<p class="notice info taken" role="status"><Icon name="check" size={18} /><strong>{t('listing.filled_h')}</strong></p>{/if}
 
@@ -151,7 +153,7 @@
 		{/if}
 	</div>
 
-	<div class="bar">
+	<aside class="bar book" aria-label={t('room.book')}>
 		<div class="wrap">
 			<p class="price"><strong class="num">{money(l.rent_share)} TL</strong><span>{t('rooms.month')}</span></p>
 			{#if data.own}
@@ -165,7 +167,10 @@
 			{:else}
 				<a class="btn primary" href="/r/{l.id}/request" data-testid="request">{t('listing.request_room')}</a>
 			{/if}
+			<p class="book-note"><Icon name="lock" size={16} />{t('request.promise')}</p>
+			<p class="book-share"><a href="https://wa.me/?text={encodeURIComponent(shareText)}" target="_blank" rel="noopener"><Icon name="whatsapp" size={16} />{t('common.share_whatsapp')}</a></p>
 		</div>
+	</aside>
 	</div>
 </article>
 
@@ -334,5 +339,152 @@
 		font-size: 0.9375rem;
 		text-align: right;
 		max-width: 60%;
+	}
+	.book-note,
+	.book-share {
+		display: none;
+	}
+	@media (max-width: 899px) {
+		.gallery figure img {
+			aspect-ratio: 4 / 3;
+		}
+	}
+	@media (min-width: 900px) {
+		.media {
+			max-width: 1200px;
+			padding: 24px var(--gutter) 0;
+		}
+		.over,
+		.count {
+			display: none;
+		}
+		.gallery {
+			display: grid;
+			gap: 8px;
+			height: 440px;
+			border-radius: var(--r-photo);
+			overflow: hidden;
+			grid-template-rows: 1fr 1fr;
+		}
+		.gallery figure {
+			min-width: 0;
+			min-height: 0;
+		}
+		.gallery picture {
+			display: block;
+			height: 100%;
+		}
+		.gallery figure img {
+			width: 100%;
+			height: 100%;
+			aspect-ratio: auto;
+			border-radius: 0;
+			transition: filter 200ms var(--ease);
+		}
+		.gallery figure:hover img {
+			filter: brightness(0.92);
+		}
+		.gallery figure:first-child {
+			grid-row: 1 / span 2;
+		}
+		.gallery figure:nth-child(n + 6) {
+			display: none;
+		}
+		.n1 {
+			grid-template-columns: 1fr;
+		}
+		.n2 {
+			grid-template-columns: 1fr 1fr;
+		}
+		.n2 figure:nth-child(2) {
+			grid-row: 1 / span 2;
+		}
+		.n3 {
+			grid-template-columns: 2fr 1fr;
+		}
+		.n4,
+		.n5 {
+			grid-template-columns: 2fr 1fr 1fr;
+		}
+		.n4 figure:nth-child(4) {
+			grid-column: 2 / span 2;
+		}
+		.body {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 var(--gutter);
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 360px;
+			gap: 72px;
+			align-items: start;
+		}
+		.body > .wrap {
+			max-width: none;
+			padding: 0;
+		}
+		.head {
+			padding-top: 32px;
+		}
+		.head h1 {
+			font-size: 1.75rem;
+		}
+		.book {
+			position: sticky;
+			top: 104px;
+			margin-top: 32px;
+			padding: 24px;
+			border: 1px solid var(--line);
+			border-radius: var(--r-photo);
+			background: var(--bg);
+			box-shadow: 0 6px 24px rgb(21 23 26 / 0.08);
+		}
+		.book > .wrap {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 16px;
+		}
+		.book .price {
+			display: flex;
+			align-items: baseline;
+			gap: 6px;
+		}
+		.book .price strong {
+			font-size: 1.5rem;
+		}
+		.book .btn {
+			width: 100%;
+			min-height: 52px;
+		}
+		.book-note {
+			display: flex;
+			gap: 8px;
+			font-size: 0.875rem;
+			color: var(--ink-2);
+		}
+		.book-note :global(svg) {
+			flex: none;
+			margin-top: 2px;
+			color: var(--ok);
+		}
+		.book-share {
+			display: block;
+			border-top: 1px solid var(--line);
+			padding-top: 14px;
+		}
+		.book-share a {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			font-weight: 600;
+			font-size: 0.9375rem;
+			text-decoration: none;
+		}
+		.blocked {
+			text-align: left;
+			max-width: none;
+		}
+		.similar {
+			grid-template-columns: repeat(2, 1fr);
+		}
 	}
 </style>

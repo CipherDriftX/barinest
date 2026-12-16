@@ -622,7 +622,23 @@ export const en = {
 	'status.shared_by_us': 'Our team posted it in:',
 
 	// redesign v2
-	'room.anyone': 'Women and men can request'
+	'room.anyone': 'Women and men can request',
+
+	// redesign v2
+	'foot.line': 'Rooms for students in Istanbul. Free, and no agents.',
+
+	// redesign v2
+	'room.book': 'Price and request',
+
+	// redesign v2
+	'post.how_h': 'What happens next',
+	'post.how_1': 'You get a ready post',
+	'post.how_1_sub': 'Five short lines with a link, in English and Turkish, for your own groups.',
+	'post.how_2': 'Students send requests',
+	'post.how_2_sub': 'Each one comes with a short message. Your number stays hidden.',
+	'post.how_3': 'You accept who you like',
+	'post.how_3_sub': 'Only then do you both get each other’s WhatsApp.',
+	'post.how_free': 'Free. No agents, no fees.'
 } as const;
 
 export type Key = keyof typeof en;

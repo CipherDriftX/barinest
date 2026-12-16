@@ -603,5 +603,21 @@ export const tr: Record<Key, string> = {
 	'status.shared_by_us': 'Ekibimiz şuralarda paylaştı:',
 
 	// redesign v2
-	'room.anyone': 'Kadın ve erkek herkes istek gönderebilir'
+	'room.anyone': 'Kadın ve erkek herkes istek gönderebilir',
+
+	// redesign v2
+	'foot.line': 'İstanbul’da öğrenciler için odalar. Ücretsiz ve emlakçısız.',
+
+	// redesign v2
+	'room.book': 'Fiyat ve istek',
+
+	// redesign v2
+	'post.how_h': 'Sonra ne olur',
+	'post.how_1': 'Hazır bir ilan metni alırsın',
+	'post.how_1_sub': 'Kendi grupların için İngilizce ve Türkçe, bağlantılı beş kısa satır.',
+	'post.how_2': 'Öğrenciler istek gönderir',
+	'post.how_2_sub': 'Her istek kısa bir mesajla gelir. Numaran gizli kalır.',
+	'post.how_3': 'Beğendiğini kabul edersin',
+	'post.how_3_sub': 'Ancak o zaman birbirinizin WhatsApp’ını alırsınız.',
+	'post.how_free': 'Ücretsiz. Emlakçı yok, ücret yok.'
 };

@@ -15,9 +15,11 @@
 	<meta property="og:description" content={t('meta.description')} />
 </svelte:head>
 
-<div class="wrap page">
-	<h1>{t('rooms.h1')}</h1>
-	<p class="lede">{t('rooms.lede')}</p>
+<div class="wrap wide page">
+	<div class="intro">
+		<h1>{t('rooms.h1')}</h1>
+		<p class="lede">{t('rooms.lede')}</p>
+	</div>
 
 	{#if data.total > 0}
 		<div class="chips" role="group" aria-label={t('rooms.filters')}>
@@ -151,6 +153,35 @@
 		padding: 0;
 		display: grid;
 		gap: 28px;
+	}
+	@media (min-width: 640px) {
+		.list {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 36px 24px;
+		}
+	}
+	@media (min-width: 900px) {
+		.intro {
+			max-width: 680px;
+		}
+		.lede {
+			font-size: 1.0625rem;
+		}
+		.chips {
+			margin: 24px 0 0;
+			padding: 0;
+		}
+		.count {
+			margin-top: 24px;
+		}
+		.empty {
+			max-width: 440px;
+		}
+	}
+	@media (min-width: 1100px) {
+		.list {
+			grid-template-columns: repeat(3, 1fr);
+		}
 	}
 	.empty {
 		margin-top: 32px;
