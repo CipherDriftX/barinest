@@ -3,11 +3,28 @@
 	import { t, date, money } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
+	import { shrinkInput, fileBytes, UPLOAD_MAX } from '#lib/shrink.ts';
 	let { data, form }: PageProps = $props();
 	const u = $derived(data.user);
 	const p = $derived(data.profile);
 	const pr = (i: number) => u.prompts[i] ?? { prompt: '', answer: '' };
 	const fv = (k: string) => (p?.facts as Record<string, string> | undefined)?.[k] ?? '';
+
+	// Shrink on the phone before upload, so the form fits the host's 4.5 MB cap (see #lib/shrink.ts).
+	let shrinking = $state(0);
+	let tooBig = $state('');
+	async function shrink(e: Event, max: number) {
+		shrinking++;
+		tooBig = '';
+		await shrinkInput(e.currentTarget as HTMLInputElement, max, 1);
+		shrinking--;
+	}
+	function guard(e: SubmitEvent, which: string) {
+		if (shrinking || fileBytes(e.currentTarget as HTMLFormElement) > UPLOAD_MAX) {
+			e.preventDefault();
+			if (!shrinking) tooBig = which;
+		}
+	}
 </script>
 
 <div class="wrap stack page">
@@ -38,15 +55,17 @@
 		{:else}
 			<p>{t('me.verify_student_none')}</p>
 			<p class="hint">{t('me.verify_student_how')}</p>
-			<form method="POST" action="?/verify" enctype="multipart/form-data" class="row">
-				<input type="file" name="doc" accept="image/*" required aria-label={t('me.verify_upload')} />
-				<button class="btn secondary">{t('me.verify_upload')}</button>
+			<form method="POST" action="?/verify" enctype="multipart/form-data" class="row" onsubmit={(e) => guard(e, 'doc')}>
+				<!-- 1600 px keeps a student card readable for the operator -->
+				<input type="file" name="doc" accept="image/*" required aria-label={t('me.verify_upload')} onchange={(e) => shrink(e, 1600)} />
+				<button class="btn secondary" disabled={shrinking > 0}>{t('me.verify_upload')}</button>
 			</form>
 			{#if form?.error === 'doc'}<p class="err">{t('post.err_photo_file')}</p>{/if}
+			{#if tooBig === 'doc'}<p class="err" role="alert">{t('upload.too_big')}</p>{/if}
 		{/if}
 	</section>
 
-	<form method="POST" action="?/profile" enctype="multipart/form-data" class="card stack" aria-labelledby="prof-h">
+	<form method="POST" action="?/profile" enctype="multipart/form-data" class="card stack" aria-labelledby="prof-h" onsubmit={(e) => guard(e, 'photo')}>
 		<h2 id="prof-h">{t('me.profile')}</h2>
 		<div class="field">
 			<label for="university">{t('me.university')}</label>
@@ -57,8 +76,9 @@
 		</div>
 		<div class="field">
 			<label for="photo">{t('listing.photos')} <span class="muted">({t('common.optional')})</span></label>
-			<input id="photo" name="photo" type="file" accept="image/*" />
+			<input id="photo" name="photo" type="file" accept="image/*" onchange={(e) => shrink(e, 1280)} />
 			{#if form?.error === 'photo'}<span class="err">{t('post.err_photo_file')}</span>{/if}
+			{#if tooBig === 'photo'}<span class="err" role="alert">{t('upload.too_big')}</span>{/if}
 		</div>
 		<fieldset class="field">
 			<legend>{t('me.prompts')}</legend>
@@ -102,7 +122,7 @@
 			</div>
 		{/each}
 		{#if form?.saved}<p class="notice ok" role="status"><Icon name="check" />{t('me.saved')}</p>{/if}
-		<button class="btn primary block">{t('common.save')}</button>
+		<button class="btn primary block" disabled={shrinking > 0}>{t('common.save')}</button>
 	</form>
 
 	<section class="card stack">

@@ -318,6 +318,7 @@ export const en = {
 	'post.err_photos': 'Add at least 3 photos of the room.',
 	'post.err_photos_max': 'Up to 8 photos.',
 	'post.err_photo_file': 'One photo couldn’t be read. Use JPG, PNG or WebP under 12 MB.',
+	'upload.too_big': 'These photos are too big to send together. Pick fewer photos, or smaller ones.',
 	'post.err_fields': 'Check the fields marked below.',
 	'post.err.required': 'Required',
 	'post.err.range': 'This number looks wrong',

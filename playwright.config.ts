@@ -32,7 +32,7 @@ export default defineConfig({
 			PORT: '4173',
 			ORIGIN: BASE,
 			DATA_DIR: DATA,
-			BODY_SIZE_LIMIT: '64M',
+			BODY_SIZE_LIMIT: '4500000', // Vercel's request cap, so the tests catch a form that won't fit
 			OPERATOR_PHONES: OPERATOR,
 			NODE_ENV: 'production',
 			DEV_OUTBOX: '1'
