@@ -326,9 +326,9 @@ export const en = {
 	'post.err.phone': 'Remove phone numbers. People get your number after you accept them.',
 
 	// P11 status
-	'status.h1': 'Your post',
+	'status.h1': 'Your room',
 	'status.ready_text': 'Ready to post in groups',
-	'status.ready_hint': 'Paste it into your own groups. We also post it in the student groups we work with.',
+	'status.ready_hint': 'We also post it in the student groups we work with.',
 	'status.text_en': 'English',
 	'status.text_tr': 'Türkçe',
 	'status.text_fa': 'فارسی',
@@ -343,7 +343,7 @@ export const en = {
 	'status.ev_shared': 'Shared in {name}',
 	'status.ev_request': 'Request from {name}',
 	'status.ev_filled': 'Marked as filled',
-	'status.edit': 'Edit your post',
+	'status.edit': 'Edit room',
 	'status.mark_filled': 'Mark as filled',
 	'status.view_listing': 'View your listing',
 	'status.filled': 'This listing is marked as filled.',
@@ -562,7 +562,37 @@ export const en = {
 	'room.no_similar': 'No similar rooms right now.',
 
 	// redesign v2
-	'room.free_from': 'Free from {date}'
+	'room.free_from': 'Free from {date}',
+
+	// redesign v2
+	'post.lede': 'Six things, then we write the post for your groups.',
+	'post.photos_add': 'Add 3 to 8 photos',
+	'post.photos_more': '{n} photos added. Tap to add more.',
+	'post.photos_hint2': 'Put the room first. We remove location data.',
+	'post.photos_change': 'Change photos',
+	'post.photos_ready': 'Getting your photos ready…',
+	'post.rent': 'Rent for this room',
+	'post.tl_month': 'TL / month',
+	'post.bills_in': 'Bills included',
+	'post.bills_out': 'Bills extra',
+	'post.bills_est_short': 'Bills, about (optional)',
+	'post.area': 'Area',
+	'post.ik.lease': 'Their name goes on the lease',
+	'post.ik.taahhut': 'I give a taahhütname',
+	'post.ik.no': 'No ikamet at this address',
+	'post.women_only_sub': 'Only women can request it. We check this on our side.',
+	'post.more': 'More details',
+	'post.confirm': 'By posting you confirm you live there or rent it, and you are not an agent.',
+
+	// redesign v2
+	'status.live': 'Your room is live',
+	'status.live_new': 'Your room is live',
+	'status.filled_h': 'This room is marked as filled',
+	'status.views_n': '{n} views',
+	'status.share_h': 'Share it in your groups',
+	'status.copy_text': 'Copy text',
+	'status.requests_row': 'Requests',
+	'status.new_n': '{n} new'
 } as const;
 
 export type Key = keyof typeof en;

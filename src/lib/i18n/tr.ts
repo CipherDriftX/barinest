@@ -314,9 +314,9 @@ export const tr: Record<Key, string> = {
 	'post.err.invalid': 'Listeden seç',
 	'post.err.phone': 'Telefon numaralarını sil. Kabul ettiğin kişiler numaranı zaten alır.',
 
-	'status.h1': 'İlanın',
+	'status.h1': 'Odan',
 	'status.ready_text': 'Gruplara yapıştırmaya hazır',
-	'status.ready_hint': 'Kendi gruplarına yapıştır. Biz de çalıştığımız öğrenci gruplarında paylaşıyoruz.',
+	'status.ready_hint': 'Birlikte çalıştığımız öğrenci gruplarında biz de paylaşırız.',
 	'status.text_en': 'English',
 	'status.text_tr': 'Türkçe',
 	'status.text_fa': 'فارسی',
@@ -331,11 +331,11 @@ export const tr: Record<Key, string> = {
 	'status.ev_shared': '{name} grubunda paylaşıldı',
 	'status.ev_request': '{name} istek gönderdi',
 	'status.ev_filled': 'Tutuldu olarak işaretlendi',
-	'status.edit': 'İlanını düzenle',
-	'status.mark_filled': 'Tutuldu olarak işaretle',
+	'status.edit': 'Odayı düzenle',
+	'status.mark_filled': 'Dolu olarak işaretle',
 	'status.view_listing': 'İlanını gör',
 	'status.filled': 'Bu ilan tutuldu olarak işaretli.',
-	'status.reopen': 'Tekrar aç',
+	'status.reopen': 'Yeniden aç',
 
 	'find.h1': 'Odalar ve ekipler',
 	'find.filters': 'Filtreler',
@@ -543,5 +543,35 @@ export const tr: Record<Key, string> = {
 	'room.no_similar': 'Şu an benzer oda yok.',
 
 	// redesign v2
-	'room.free_from': '{date} itibarıyla boş'
+	'room.free_from': '{date} itibarıyla boş',
+
+	// redesign v2
+	'post.lede': 'Altı bilgi yeter, gruplar için ilan metnini biz yazarız.',
+	'post.photos_add': '3 ile 8 arası fotoğraf ekle',
+	'post.photos_more': '{n} fotoğraf eklendi. Daha fazla eklemek için dokun.',
+	'post.photos_hint2': 'Önce odanın fotoğrafını koy. Konum bilgisini sileriz.',
+	'post.photos_change': 'Fotoğrafları değiştir',
+	'post.photos_ready': 'Fotoğrafların hazırlanıyor…',
+	'post.rent': 'Bu odanın kirası',
+	'post.tl_month': 'TL / ay',
+	'post.bills_in': 'Faturalar dahil',
+	'post.bills_out': 'Faturalar ayrı',
+	'post.bills_est_short': 'Faturalar, yaklaşık (isteğe bağlı)',
+	'post.area': 'Bölge',
+	'post.ik.lease': 'Adı sözleşmeye yazılır',
+	'post.ik.taahhut': 'Taahhütname veririm',
+	'post.ik.no': 'Bu adreste ikamet yok',
+	'post.women_only_sub': 'Sadece kadınlar istek gönderebilir. Bunu biz kontrol ederiz.',
+	'post.more': 'Diğer bilgiler',
+	'post.confirm': 'İlan vererek orada yaşadığını ya da kiracı olduğunu ve emlakçı olmadığını onaylarsın.',
+
+	// redesign v2
+	'status.live': 'Odan yayında',
+	'status.live_new': 'Odan yayında',
+	'status.filled_h': 'Bu oda dolu olarak işaretlendi',
+	'status.views_n': '{n} görüntülenme',
+	'status.share_h': 'Gruplarında paylaş',
+	'status.copy_text': 'Metni kopyala',
+	'status.requests_row': 'İstekler',
+	'status.new_n': '{n} yeni'
 };

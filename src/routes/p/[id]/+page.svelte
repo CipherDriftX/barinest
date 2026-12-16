@@ -1,139 +1,132 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import CopyButton from '#lib/components/CopyButton.svelte';
-	import { t, date, ago } from '#lib/t.ts';
+	import { t, money } from '#lib/t.ts';
 	import type { PageProps } from './$types';
+
+	// Your room (docs/redesign.md 7.6): the ready group post and one way to share it.
 	let { data }: PageProps = $props();
 	let lang = $state<'en' | 'tr'>('en');
 	const text = $derived(data.posts[lang]);
-	const filled = $derived(data.listing.status === 'filled');
+	const l = $derived(data.listing);
+	const filled = $derived(l.status === 'filled');
 </script>
 
-<div class="wrap stack page">
-	<h1>{t('status.h1')}</h1>
+<svelte:head><title>{t('status.h1')} · Hamkhooneh</title></svelte:head>
+
+<div class="wrap page">
+	<h1 class="title">
+		{#if filled}{t('status.filled_h')}{:else}<Icon name="check" size={26} />{data.isNew ? t('status.live_new') : t('status.live')}{/if}
+	</h1>
+
+	<a class="summary" href="/r/{l.id}">
+		{#if l.photo}<img src="/media/{l.photo}-s.webp" alt="" width="72" height="72" />{:else}<span class="ph"><Icon name="photo" size={22} /></span>{/if}
+		<span class="grow">
+			<strong>{t('listing.room_in', { district: l.district })}</strong>
+			<span class="muted">{money(l.rent_share)} TL{' · '}{t('status.views_n', { n: data.views })}</span>
+		</span>
+		<Icon name="chevron-right" size={20} />
+	</a>
+
 	{#if filled}
-		<div class="notice info"><Icon name="check" />{t('status.filled')}<form method="POST" action="?/reopen"><button class="link">{t('status.reopen')}</button></form></div>
+		<form method="POST" action="?/reopen"><button class="btn block">{t('status.reopen')}</button></form>
+	{:else}
+		<section class="share" aria-labelledby="share-h">
+			<div class="share-top">
+				<h2 id="share-h">{t('status.share_h')}</h2>
+				<div class="seg langs" role="radiogroup" aria-label={t('me.language')}>
+					<label class="choice"><input type="radio" bind:group={lang} value="en" />EN</label>
+					<label class="choice"><input type="radio" bind:group={lang} value="tr" />TR</label>
+				</div>
+			</div>
+			<pre class="text" data-testid="post-text">{text}</pre>
+			<a class="btn primary block" href="https://wa.me/?text={encodeURIComponent(text)}" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />{t('common.share_whatsapp')}</a>
+			<CopyButton {text} label={t('status.copy_text')} cls="btn block" />
+			<p class="hint">{t('status.ready_hint')}</p>
+		</section>
 	{/if}
 
-	<section class="card post-card" aria-labelledby="ready-h">
-		<h2 id="ready-h">{t('status.ready_text')}</h2>
-		<p class="hint">{t('status.ready_hint')}</p>
-		<div class="seg langs" role="radiogroup" aria-label={t('me.language')}>
-			<label class="choice"><input type="radio" bind:group={lang} value="en" />{t('status.text_en')}</label>
-			<label class="choice"><input type="radio" bind:group={lang} value="tr" />{t('status.text_tr')}</label>
-		</div>
-		<pre class="text" data-testid="post-text">{text}</pre>
-		<div class="row">
-			<CopyButton {text} cls="btn primary" />
-			<a class="btn secondary" href="https://wa.me/?text={encodeURIComponent(text)}" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />{t('common.share_whatsapp')}</a>
-		</div>
-	</section>
-
-	<section class="nums">
-		<div class="card stat">
-			<p class="n num">{data.shares.length}</p>
-			<p>{t('status.shared_in')}</p>
-		</div>
-		<div class="card stat">
-			<p class="n num">{data.views.total}</p>
-			<p>{t('status.views')}</p>
-		</div>
-		<a class="card stat" href="/requests">
-			<p class="n num">{data.requests.total}</p>
-			<p>{t('status.requests')}</p>
-		</a>
-	</section>
-	<p class="hint">{t('status.views_note')}</p>
-
-	<section class="card">
-		<h2>{t('status.shared_in')}</h2>
-		{#if data.shares.length}
-			<ul class="plain">{#each data.shares as s (s.code)}<li><Icon name={s.kind === 'whatsapp' ? 'whatsapp' : 'share'} size={18} /><span>{s.name}</span><span class="muted small">{ago(s.posted_at)}</span></li>{/each}</ul>
-		{:else}
-			<p class="muted">{t('status.shared_none')}</p>
+	<ul class="rows links">
+		<li>
+			<a class="rowlink" href="/requests">
+				<Icon name="inbox" size={22} /><span class="grow">{t('status.requests_row')}</span>
+				<span class="end">{#if data.requests.open}<span class="chip new">{t('status.new_n', { n: data.requests.open })}</span>{:else}{data.requests.total}{/if}<Icon name="chevron-right" size={18} /></span>
+			</a>
+		</li>
+		<li><a class="rowlink" href="/p/{l.id}/edit"><Icon name="file-certificate" size={22} /><span class="grow">{t('status.edit')}</span><span class="end"><Icon name="chevron-right" size={18} /></span></a></li>
+		{#if !filled}
+			<li>
+				<form method="POST" action="?/filled">
+					<button class="rowlink"><Icon name="check" size={22} /><span class="grow">{t('status.mark_filled')}</span><span class="end"><Icon name="chevron-right" size={18} /></span></button>
+				</form>
+			</li>
 		{/if}
-	</section>
-
-	<section class="card">
-		<h2>{t('status.timeline')}</h2>
-		<ol class="timeline">
-			{#each data.timeline as e, i (i)}
-				<li><span class="muted small">{date(e.at, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span><span>{t(e.key, { name: e.name })}</span></li>
-			{/each}
-		</ol>
-	</section>
-
-	<div class="stack end">
-		<a class="btn secondary block" href="/r/{data.listing.id}">{t('status.view_listing')}</a>
-		<a class="btn secondary block" href="/p/{data.listing.id}/edit">{t('status.edit')}</a>
-		{#if !filled}<a class="btn secondary block" href="/found?l={data.listing.id}"><Icon name="check" size={18} />{t('status.mark_filled')}</a>{/if}
-	</div>
+	</ul>
 </div>
 
 <style>
-	.page {
-		padding-top: 14px;
-		--gap: 14px;
+	.title {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 8px;
 	}
-	.post-card {
+	.title :global(svg) {
+		color: var(--ok);
+	}
+	.summary {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin: 20px 0 24px;
+		text-decoration: none;
+	}
+	.summary img,
+	.ph {
+		width: 72px;
+		height: 72px;
+		border-radius: var(--r);
+		object-fit: cover;
+		background: var(--bg-2);
+		flex: none;
+		display: grid;
+		place-items: center;
+	}
+	.grow {
+		flex: 1;
+		display: grid;
+	}
+	.share {
 		display: grid;
 		gap: 12px;
-		border-color: var(--act);
+	}
+	.share-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
 	}
 	.langs {
-		max-width: 260px;
+		width: 120px;
+	}
+	.langs .choice {
+		min-height: 36px;
+		padding: 4px 8px;
 	}
 	.text {
 		margin: 0;
+		padding: 14px;
+		border-radius: var(--r);
+		background: var(--bg-2);
+		font: 0.9375rem/1.55 var(--font);
 		white-space: pre-wrap;
 		word-break: break-word;
-		font: 500 0.98rem/1.5 var(--body);
-		padding: 14px;
-		background: var(--paper);
-		border-radius: var(--r-m);
 	}
-	.nums {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 8px;
+	.links {
+		margin-top: 28px;
+		border-top: 1px solid var(--line);
 	}
-	.stat {
-		padding: 14px 10px;
-		text-align: center;
-		text-decoration: none;
-	}
-	.stat .n {
-		font-size: 1.9rem;
-		font-weight: 850;
-		line-height: 1;
-	}
-	.stat p:last-child {
-		font-size: 0.85rem;
-		color: var(--ink-3);
-		margin-top: 4px;
-	}
-	.plain,
-	.timeline {
-		list-style: none;
-		margin: 10px 0 0;
-		padding: 0;
-		display: grid;
-		gap: 10px;
-	}
-	.plain li {
-		display: flex;
-		gap: 10px;
-		align-items: center;
-	}
-	.plain li span:nth-child(2) {
-		flex: 1;
-	}
-	.timeline li {
-		display: grid;
-		grid-template-columns: 110px 1fr;
-		gap: 10px;
-	}
-	.end {
-		--gap: 8px;
+	.links form {
+		margin: 0;
 	}
 </style>
