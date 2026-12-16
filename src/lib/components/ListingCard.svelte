@@ -19,11 +19,13 @@
 		photos: { file: string; w?: number; h?: number }[];
 		host?: { first_name: string; phone_verified: boolean; student_verified_at: string | null };
 		requests?: number;
+		near?: { kind: string; name: string; min: number; meters: number; mode: string }[];
 	};
 	let { l, misses = [], eager = false, example = false }: { l: Card; misses?: string[]; eager?: boolean; example?: boolean } = $props();
 	const photo = $derived(l.photos[0]?.file);
 	const src = $derived(photo?.startsWith('img:') ? `/img/${photo.slice(4)}-800.webp` : `/media/${photo}-s.webp`);
 	const ik = $derived(l.ikamet ?? 'no');
+	const stop = $derived((l.near ?? []).find((n) => n.kind !== 'university'));
 	const bills = $derived(l.bills_mode === 'included' ? t('card.bills_in') : l.bills_est ? t('card.bills_plus', { n: money(l.bills_est) }) : '');
 </script>
 
@@ -55,6 +57,7 @@
 		</p>
 		{#if bills}<p class="bills">{bills}{#if l.deposit}{' · '}{t('card.deposit', { n: money(l.deposit) })}{/if}</p>{:else if l.deposit}<p class="bills">{t('card.deposit', { n: money(l.deposit) })}</p>{/if}
 		<p class="where"><Icon name="map-pin" size={15} /><span>{l.neighborhood ? `${l.neighborhood}, ${l.district}` : l.district}{#if l.university}{' · '}{l.commute_min ? t('listing.commute', { min: l.commute_min, uni: l.university }) : t('listing.near_uni', { uni: l.university })}{/if}</span></p>
+		{#if stop}<p class="where"><Icon name="train" size={15} /><span>{t(`near.${stop.kind}` as Key, { min: stop.min })}</span></p>{/if}
 		<p class="where"><Icon name="calendar" size={15} /><span>{t('card.free', { date: date(l.move_in, { day: 'numeric', month: 'short' }) })}</span></p>
 		<p class="tags">
 			<span class="chip {ik === 'lease' ? 'ok' : ik === 'taahhut' ? 'mid' : 'no'}">

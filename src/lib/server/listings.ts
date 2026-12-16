@@ -1,6 +1,7 @@
 import { one, all, run } from './db.ts';
 import { shortId } from './ids.ts';
 import { isDistrict, isClosed, UNIVERSITIES, universityDistrict } from './areas.ts';
+import type { Near } from './maps.ts';
 import type { User } from './auth.ts';
 
 export const FACTS = {
@@ -51,6 +52,7 @@ export type PublicListing = Omit<Listing, 'exact_address' | 'user_id' | 'facts' 
 	photos: { file: string; w: number; h: number; label: string | null }[];
 	host: { first_name: string; phone_verified: boolean; student_verified_at: string | null; student_check: string | null };
 	closed_area: boolean;
+	near: Near[];
 };
 
 export type ListingInput = Record<string, FormDataEntryValue | FormDataEntryValue[] | undefined>;
@@ -172,10 +174,14 @@ export async function toPublicAll(ls: Listing[]): Promise<PublicListing[]> {
 		`SELECT listing_id, file, w, h, label FROM photos WHERE listing_id IN (${marks(ls.length)}) ORDER BY listing_id, idx`,
 		...ls.map((l) => l.id)
 	)) as (PublicListing['photos'][number] & { listing_id: string })[];
+	const placeRows = (await all(
+		`SELECT listing_id, kind, name, minutes, meters, mode FROM listing_places WHERE listing_id IN (${marks(ls.length)}) ORDER BY mode DESC, minutes`,
+		...ls.map((l) => l.id)
+	)) as { listing_id: string; kind: Near['kind']; name: string; minutes: number; meters: number; mode: Near['mode'] }[];
 	return ls.map((l) => {
 		const host = hosts.get(l.user_id)!;
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-		const { exact_address, user_id, ...rest } = l;
+		const { exact_address, user_id, lat, lng, ...rest } = l as Listing & { lat?: number; lng?: number };
 		return {
 			...rest,
 			facts: JSON.parse(l.facts),
@@ -187,7 +193,8 @@ export async function toPublicAll(ls: Listing[]): Promise<PublicListing[]> {
 				student_verified_at: host.student_verified_at,
 				student_check: host.student_check
 			},
-			closed_area: isClosed(l.district)
+			closed_area: isClosed(l.district),
+			near: placeRows.filter((p) => p.listing_id === l.id).map((p) => ({ kind: p.kind, name: p.name, min: p.minutes, meters: p.meters, mode: p.mode }))
 		};
 	});
 }

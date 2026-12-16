@@ -3,6 +3,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import { createListing, getListing } from '#lib/server/listings.ts';
 import { alertNewListing } from '#lib/server/alerts.ts';
 import { preparePhotos, attachPhotos } from '#lib/server/photos.ts';
+import { refreshPlaces } from '#lib/server/maps.ts';
 import { readPost } from '#lib/server/post.ts';
 import { DISTRICTS, UNIVERSITIES } from '#lib/server/areas.ts';
 
@@ -28,6 +29,7 @@ export const actions: Actions = {
 		}
 		const id = await createListing(me, r.value);
 		await attachPhotos(id, prepared);
+		await refreshPlaces(id);
 		await alertNewListing((await getListing(id))!, url.origin);
 		redirect(303, `/p/${id}?new=1`);
 	}

@@ -2,6 +2,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { getListing } from '#lib/server/listings.ts';
 import { preparePhotos, attachPhotos } from '#lib/server/photos.ts';
+import { refreshPlaces } from '#lib/server/maps.ts';
 import { readPost } from '#lib/server/post.ts';
 import { DISTRICTS, UNIVERSITIES } from '#lib/server/areas.ts';
 import { one, run } from '#lib/server/db.ts';
@@ -59,6 +60,7 @@ export const actions: Actions = {
 			 facts=?, people=?, note=?, updated_at=datetime('now') WHERE id=?`, v.district, v.neighborhood, v.exact_address, v.university, v.commute_min, v.rent_share, v.deposit, v.bills_mode, v.bills_est,
 			v.move_in, v.min_stay_months, v.kind === 'room' ? v.ikamet : null, v.women_only, v.verified_women_only, v.team_size, v.facts, v.people, v.note, l.id);
 		await attachPhotos(l.id, prepared, have);
+		await refreshPlaces(l.id);
 		redirect(303, `/p/${l.id}`);
 	}
 };

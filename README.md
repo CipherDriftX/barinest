@@ -18,8 +18,9 @@ npm run test:e2e            # builds, then runs the Definition of Done scenarios
 The build switches to `@sveltejs/adapter-vercel` when `VERCEL=1` is set, which Vercel does. Functions run in `dub1` (Dublin), next to the database.
 
 1. Connect a Turso database in Dublin: `npx vercel integration add tursocloud/database --billing-plan starter --meta region=dub1 -e production`. The Marketplace has no Frankfurt. This sets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. Give Production and Preview separate databases, so a preview can't write into real data.
-2. Set `CRON_SECRET` (any long random string) and `OPERATOR_PHONES`. Once the Meta account exists, also set `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` and `WHATSAPP_OTP_TEMPLATE`.
-3. Deploy. The schema is created on the first request. `vercel.json` runs the 48 h host nudge once a day.
+2. Set `GOOGLE_MAPS_API_KEY` (Geocoding API, Places API (New) and Routes API enabled; restrict it to those three APIs). Each room's walking times are computed once when it is posted or edited and stored in `listing_places`. Without a key no times are shown.
+3. Set `CRON_SECRET` (any long random string) and `OPERATOR_PHONES`. Once the Meta account exists, also set `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` and `WHATSAPP_OTP_TEMPLATE`.
+4. Deploy. The schema is created on the first request. `vercel.json` runs the 48 h host nudge once a day.
 
 Never set `DEV_OUTBOX=1` on a public deployment: it shows login codes in the operator console. Without a WhatsApp account, production refuses to send login codes instead of pretending, so nobody can log in until it exists.
 

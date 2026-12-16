@@ -195,6 +195,26 @@ const MIGRATIONS: string[] = [
 		data BLOB NOT NULL,
 		created_at TEXT NOT NULL DEFAULT (datetime('now'))
 	);
+	`,
+	// 4: getting around, from Google Maps (src/lib/server/maps.ts). lat/lng stay private, like the address.
+	`
+	ALTER TABLE listings ADD COLUMN lat REAL;
+	ALTER TABLE listings ADD COLUMN lng REAL;
+	CREATE TABLE listing_places (
+		listing_id TEXT NOT NULL REFERENCES listings(id) ON DELETE CASCADE,
+		kind TEXT NOT NULL CHECK (kind IN ('marmaray','metro','metrobus','tram','ferry','university')),
+		name TEXT NOT NULL,
+		minutes INTEGER NOT NULL,
+		meters INTEGER NOT NULL,
+		mode TEXT NOT NULL CHECK (mode IN ('walk','transit')),
+		computed_at TEXT NOT NULL DEFAULT (datetime('now')),
+		PRIMARY KEY (listing_id, kind)
+	);
+	CREATE TABLE geo_cache (
+		key TEXT PRIMARY KEY,
+		value TEXT NOT NULL,
+		created_at TEXT NOT NULL DEFAULT (datetime('now'))
+	);
 	`
 ];
 

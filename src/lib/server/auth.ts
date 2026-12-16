@@ -158,6 +158,7 @@ export async function deleteAccount(userId: string): Promise<void> {
 		[`DELETE FROM media WHERE name IN (SELECT 'docs/' || file || '.webp' FROM student_docs WHERE user_id = ? AND file IS NOT NULL)`, userId],
 		[`DELETE FROM photos WHERE listing_id IN (${mine})`, userId],
 		[`DELETE FROM shares WHERE listing_id IN (${mine})`, userId],
+		[`DELETE FROM listing_places WHERE listing_id IN (${mine})`, userId],
 		[`DELETE FROM requests WHERE from_user = ? OR listing_id IN (${mine})`, userId, userId],
 		['DELETE FROM listings WHERE user_id = ?', userId],
 		['DELETE FROM sessions WHERE user_id = ?', userId],

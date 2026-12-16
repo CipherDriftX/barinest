@@ -714,7 +714,21 @@ export const en = {
 	'scene.req': 'Request to Elif',
 	'scene.msg': 'Hi Elif, I’m Sara, a master’s student at Marmara. I’d like to move in on 1 February.',
 	'scene.lock': 'Numbers hidden until you both say yes',
-	'scene.match': 'It’s a match · Message Elif'
+	'scene.match': 'It’s a match · Message Elif',
+
+	// redesign v2
+	'near.h': 'Getting around',
+	'near.note': 'Times from Google Maps, from the room’s address.',
+
+	// redesign v2
+	'near.marmaray': '{min} min walk to Marmaray',
+	'near.metro': '{min} min walk to the metro',
+	'near.metrobus': '{min} min walk to the Metrobüs',
+	'near.tram': '{min} min walk to the tram',
+	'near.ferry': '{min} min walk to the ferry',
+	'near.university': '{min} min to {uni} by public transport',
+	'post.address_main': 'Street address (private)',
+	'post.address_main_hint': 'Only for walking times to the metro, Marmaray and your university. Shown only to the person you accept.'
 } as const;
 
 export type Key = keyof typeof en;
