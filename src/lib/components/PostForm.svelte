@@ -84,7 +84,7 @@
 			</div>
 		</fieldset>
 	{:else}
-		<input type="hidden" name="kind" value={k} />
+		<input type="hidden" name="kind" defaultValue={k} />
 	{/if}
 
 	{#if k === 'room'}
@@ -113,7 +113,7 @@
 		<h2>{t('post.money')}</h2>
 		<div class="field">
 			<label for="rent_share">{k === 'room' ? t('post.rent_share') : t('post.budget_each')}</label>
-			<input id="rent_share" name="rent_share" type="number" inputmode="numeric" min="1000" step="100" required value={v('rent_share')} aria-invalid={Boolean(errors.rent_share)} />
+			<input id="rent_share" name="rent_share" type="number" inputmode="numeric" min="1000" step="100" required defaultValue={v('rent_share')} aria-invalid={Boolean(errors.rent_share)} />
 			{#if errors.rent_share}<span class="err">{err('rent_share')}</span>{/if}
 		</div>
 		{#if k === 'room'}
@@ -127,13 +127,13 @@
 			{#if bills === 'extra'}
 				<div class="field">
 					<label for="bills_est">{t('post.bills_est')} <span class="muted">({t('common.optional')})</span></label>
-					<input id="bills_est" name="bills_est" type="number" inputmode="numeric" min="0" step="50" value={v('bills_est')} />
+					<input id="bills_est" name="bills_est" type="number" inputmode="numeric" min="0" step="50" defaultValue={v('bills_est')} />
 					{#if errors.bills_est}<span class="err">{err('bills_est')}</span>{/if}
 				</div>
 			{/if}
 			<div class="field">
 				<label for="deposit">{t('post.deposit')} <span class="muted">({t('common.optional')})</span></label>
-				<input id="deposit" name="deposit" type="number" inputmode="numeric" min="0" step="100" value={v('deposit')} />
+				<input id="deposit" name="deposit" type="number" inputmode="numeric" min="0" step="100" defaultValue={v('deposit')} />
 				{#if errors.deposit}<span class="err">{err('deposit')}</span>{/if}
 			</div>
 		{/if}
@@ -160,12 +160,12 @@
 		{/if}
 		<div class="field">
 			<label for="neighborhood">{t('post.neighborhood')} <span class="muted">({t('common.optional')})</span></label>
-			<input id="neighborhood" name="neighborhood" type="text" maxlength="60" value={v('neighborhood')} />
+			<input id="neighborhood" name="neighborhood" type="text" maxlength="60" defaultValue={v('neighborhood')} />
 		</div>
 		{#if k === 'room'}
 			<div class="field">
 				<label for="exact_address">{t('post.address')} <span class="muted">({t('common.optional')})</span></label>
-				<input id="exact_address" name="exact_address" type="text" maxlength="200" autocomplete="street-address" value={v('exact_address')} aria-describedby="addr-hint" />
+				<input id="exact_address" name="exact_address" type="text" maxlength="200" autocomplete="street-address" defaultValue={v('exact_address')} aria-describedby="addr-hint" />
 				<span class="hint" id="addr-hint"><Icon name="lock" size={14} /> {t('post.address_hint')}</span>
 			</div>
 		{/if}
@@ -179,7 +179,7 @@
 			</div>
 			<div class="field">
 				<label for="commute_min">{t('post.commute')}</label>
-				<input id="commute_min" name="commute_min" type="number" inputmode="numeric" min="1" max="180" value={v('commute_min')} aria-describedby="commute-hint" />
+				<input id="commute_min" name="commute_min" type="number" inputmode="numeric" min="1" max="180" defaultValue={v('commute_min')} aria-describedby="commute-hint" />
 			</div>
 		</div>
 		<span class="hint" id="commute-hint">{t('post.commute_hint')}</span>
@@ -190,12 +190,12 @@
 		<div class="two">
 			<div class="field">
 				<label for="move_in">{t('post.move_in')}</label>
-				<input id="move_in" name="move_in" type="date" min={today} required value={v('move_in')} aria-invalid={Boolean(errors.move_in)} />
+				<input id="move_in" name="move_in" type="date" min={today} required defaultValue={v('move_in')} aria-invalid={Boolean(errors.move_in)} />
 				{#if errors.move_in}<span class="err">{err('move_in')}</span>{/if}
 			</div>
 			<div class="field">
 				<label for="min_stay_months">{t('post.min_stay')}</label>
-				<input id="min_stay_months" name="min_stay_months" type="number" inputmode="numeric" min="1" max="36" value={v('min_stay_months')} />
+				<input id="min_stay_months" name="min_stay_months" type="number" inputmode="numeric" min="1" max="36" defaultValue={v('min_stay_months')} />
 			</div>
 		</div>
 		{#if k === 'team'}
@@ -216,7 +216,7 @@
 			<div class="choices">
 				{#each ['lease', 'taahhut', 'no'] as a (a)}
 					<label class="choice">
-						<input type="radio" name="ikamet" value={a} required checked={v('ikamet') === a} />
+						<input type="radio" name="ikamet" defaultValue={a} required checked={v('ikamet') === a} />
 						<span>{t(`ikamet.${a}` as Key)}<small>{t(`ikamet.${a}_help` as Key)}</small></span>
 					</label>
 				{/each}
@@ -285,11 +285,11 @@
 		<div class="two">
 			<div class="field">
 				<label for="p{i}n">{t('post.person_name')}</label>
-				<input id="p{i}n" name="person_{i}_name" type="text" maxlength="40" value={v(`person_${i}_name`)} />
+				<input id="p{i}n" name="person_{i}_name" type="text" maxlength="40" defaultValue={v(`person_${i}_name`)} />
 			</div>
 			<div class="field">
 				<label for="p{i}u">{t('post.person_uni')}</label>
-				<input id="p{i}u" name="person_{i}_university" type="text" maxlength="80" value={v(`person_${i}_university`)} list="unis" />
+				<input id="p{i}u" name="person_{i}_university" type="text" maxlength="80" defaultValue={v(`person_${i}_university`)} list="unis" />
 			</div>
 		</div>
 		<div class="field">
@@ -301,7 +301,7 @@
 		</div>
 		<div class="field">
 			<label for="p{i}a">{t('post.person_answer')}</label>
-			<input id="p{i}a" name="person_{i}_answer" type="text" maxlength="140" value={v(`person_${i}_answer`)} />
+			<input id="p{i}a" name="person_{i}_answer" type="text" maxlength="140" defaultValue={v(`person_${i}_answer`)} />
 		</div>
 	</div>
 {/snippet}
