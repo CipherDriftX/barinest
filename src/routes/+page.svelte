@@ -2,6 +2,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import ListingCard from '#lib/components/ListingCard.svelte';
 	import { page } from '$app/state';
+	import { EXAMPLES } from '#lib/examples.ts';
 	import { t, money } from '#lib/t.ts';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
@@ -96,6 +97,15 @@
 				</div>
 			</section>
 		</div>
+		<section class="examples" aria-labelledby="ex-h">
+			<div class="ex-head">
+				<h2 id="ex-h">{t('ex.h')}</h2>
+				<p>{t('ex.note')}</p>
+			</div>
+			<ul class="list ex-list">
+				{#each EXAMPLES as l (l.id)}<li><ListingCard {l} example /></li>{/each}
+			</ul>
+		</section>
 	{:else}
 		<div class="empty">
 			<h2>{t('rooms.nofit_h')}</h2>
@@ -394,6 +404,22 @@
 		margin: 4px 0 14px;
 		color: var(--ink-2);
 		font-size: 0.9375rem;
+	}
+	.examples {
+		margin-top: 32px;
+	}
+	.ex-head h2 {
+		font-size: 1.125rem;
+	}
+	.ex-head p {
+		color: var(--ink-2);
+		font-size: 0.875rem;
+		margin-top: 2px;
+	}
+	@media (min-width: 900px) {
+		.ex-list {
+			grid-template-columns: repeat(3, 1fr) !important;
+		}
 	}
 	.sc .btn:not(.primary) {
 		background: var(--bg);

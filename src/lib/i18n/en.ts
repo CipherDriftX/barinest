@@ -703,7 +703,12 @@ export const en = {
 	'start.have_h': 'Have a room?',
 	'start.have': 'Post it in about a minute. We write the post for your groups, in English and Turkish.',
 	'start.need_h': 'Looking for a room?',
-	'start.need': 'Rooms show up here as soon as they are posted. Until then, see what the ikamet office asks for.'
+	'start.need': 'Rooms show up here as soon as they are posted. Until then, see what the ikamet office asks for.',
+
+	// redesign v2
+	'ex.h': 'What a room looks like here',
+	'ex.note': 'Examples with made-up details, so you can see the format. Real rooms appear here when posted.',
+	'ex.badge': 'Example'
 } as const;
 
 export type Key = keyof typeof en;

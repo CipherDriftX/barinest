@@ -684,5 +684,10 @@ export const tr: Record<Key, string> = {
 	'start.have_h': 'Odan mı var?',
 	'start.have': 'Yaklaşık bir dakikada ilan ver. Grupların için İngilizce ve Türkçe ilan metnini biz yazarız.',
 	'start.need_h': 'Oda mı arıyorsun?',
-	'start.need': 'Odalar ilan verildiği anda burada görünür. O zamana kadar ikamet ofisinin ne istediğine bak.'
+	'start.need': 'Odalar ilan verildiği anda burada görünür. O zamana kadar ikamet ofisinin ne istediğine bak.',
+
+	// redesign v2
+	'ex.h': 'Burada bir oda nasıl görünür',
+	'ex.note': 'Biçimi görebilmen için uydurma bilgilerle örnekler. Gerçek odalar ilan verildiğinde burada görünür.',
+	'ex.badge': 'Örnek'
 };
