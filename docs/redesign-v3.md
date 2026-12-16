@@ -71,4 +71,5 @@ No violet, no cream ground, no gradients standing in for design.
 ## 7. Status
 
 - 2026-12-16 16:40: plan written.
-- Step 1 done (PR "pomegranate theme"): `static/logo/mark.svg`, `tile.svg`, `tile-512.png`, `favicon.svg`, `apple-touch-icon.png`; tokens in `src/app.css`; dark mode removed. Next: step 2, the dense room card, the summary line and the desktop filter rail.
+- Step 1 done (PR "pomegranate theme"): `static/logo/mark.svg`, `tile.svg`, `tile-512.png`, `favicon.svg`, `apple-touch-icon.png`; tokens in `src/app.css`; dark mode removed. 
+- Step 2 done (PR "dense cards"): room card shows price, bills and deposit, neighbourhood and university, free-from, the ikamet chip, women-only flag on the photo, photo count, host with check, open requests; the home has a real summary line and a sticky filter rail on desktop. Next: step 3, the room page key-facts strip.

@@ -638,7 +638,16 @@ export const en = {
 	'post.how_2_sub': 'Each one comes with a short message. Your number stays hidden.',
 	'post.how_3': 'You accept who you like',
 	'post.how_3_sub': 'Only then do you both get each other’s WhatsApp.',
-	'post.how_free': 'Free. No agents, no fees.'
+	'post.how_free': 'Free. No agents, no fees.',
+
+	// redesign v2
+	'card.bills_in': 'Bills included',
+	'card.bills_plus': '+ about {n} TL bills',
+	'card.deposit': 'deposit {n} TL',
+	'card.free': 'Free from {date}',
+	'card.req_one': '1 request',
+	'card.req_n': '{n} requests',
+	'rooms.summary': '{n} rooms · {ik} with ikamet · {w} women only'
 } as const;
 
 export type Key = keyof typeof en;
