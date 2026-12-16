@@ -16,7 +16,11 @@ function safeNext(n: string | null): string {
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	if (locals.user) redirect(303, safeNext(url.searchParams.get('next')));
-	return { next: safeNext(url.searchParams.get('next')), devCodes: !providerReady('whatsapp') };
+	const wa = providerReady('whatsapp');
+	const tg = providerReady('telegram');
+	// The hint names the app the code will really come through (auth.ts startLogin picks it).
+	const via = wa && tg ? 'both' : tg ? 'telegram' : 'whatsapp';
+	return { next: safeNext(url.searchParams.get('next')), devCodes: !wa, via };
 };
 
 export const actions: Actions = {
