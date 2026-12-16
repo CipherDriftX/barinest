@@ -29,7 +29,7 @@
 <!-- Enough to decide without opening it (docs/redesign-v3.md 5): price and bills, where, when,
      the ikamet answer, and who posted it. Fields the host left empty are not shown. -->
 <a class="room" href="/r/{l.id}">
-	<div class="ph shimmer">
+	<div class="ph shimmer" class:nophoto={!photo}>
 		{#if photo}
 			<img
 				src="/media/{photo}-s.webp"
@@ -89,6 +89,12 @@
 		aspect-ratio: 4 / 3;
 		border-radius: var(--r-photo);
 		overflow: hidden;
+	}
+	/* A phone list has no row to line up with, so a missing photo takes less room there. */
+	@media (max-width: 639px) {
+		.ph.nophoto {
+			aspect-ratio: 16 / 7;
+		}
 	}
 	.ph img {
 		width: 100%;

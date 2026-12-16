@@ -26,13 +26,11 @@
 		<div class="intro">
 			<h1 class="rise">{t('rooms.h1')}</h1>
 			<p class="lede rise d1">{t('rooms.lede')}</p>
-			{#if data.total > 0}
-				<dl class="stats rise d2">
-					<div><dt>{t('stats.rooms')}</dt><dd class="num">{data.total}</dd></div>
-					<div><dt>{t('stats.ikamet')}</dt><dd class="num">{data.summary.ikamet}</dd></div>
-					<div><dt>{t('stats.women')}</dt><dd class="num">{data.summary.women}</dd></div>
-				</dl>
-			{/if}
+			<ol class="how rise d1" aria-label={t('how.h')}>
+				<li><span class="n">1</span>{t('how.1')}</li>
+				<li><span class="n">2</span>{t('how.2')}</li>
+				<li><span class="n">3</span>{t('how.3')}</li>
+			</ol>
 		</div>
 		<!-- Desktop only: phones get a 1 px blank, so the photo never costs mobile data. -->
 		<picture class="hero-ph rise d3">
@@ -65,20 +63,11 @@
 				<button class="btn primary block">{t('rooms.show')}</button>
 				{#if data.active}<a class="link" href="/">{t('rooms.clear')}</a>{/if}
 			</form>
-			<section class="how" aria-labelledby="how-h">
-				<h2 id="how-h">{t('how.h')}</h2>
-				<ol>
-					<li><span class="n">1</span>{t('how.1')}</li>
-					<li><span class="n">2</span>{t('how.2')}</li>
-					<li><span class="n">3</span>{t('how.3')}</li>
-				</ol>
-				<a class="link" href="/ikamet">{t('rooms.guide')}</a>
-			</section>
 		</aside>
 	{/if}
 	<div class="results">
 	{#if data.fits.length}
-		<p class="count" class:plain={data.active === 0} aria-live="polite">
+		<p class="count" aria-live="polite">
 			{#if data.active === 0}{t('rooms.summary', { n: data.total, ik: data.summary.ikamet, w: data.summary.women })}{:else}{data.fits.length === 1 ? t('rooms.count_one') : t('rooms.count', { n: data.fits.length })}{/if}
 		</p>
 		<ul class="list">
@@ -202,9 +191,35 @@
 	.rail {
 		display: none;
 	}
-	.hero-ph,
-	.stats {
+	.hero-ph {
 		display: none;
+	}
+	.how {
+		list-style: none;
+		margin: 16px 0 0;
+		padding: 0;
+		display: grid;
+		gap: 8px;
+	}
+	.how li {
+		display: grid;
+		grid-template-columns: 22px 1fr;
+		gap: 10px;
+		align-items: start;
+		font-size: 0.9375rem;
+		line-height: 1.4;
+	}
+	.how .n {
+		width: 22px;
+		height: 22px;
+		border-radius: 50%;
+		background: var(--accent-bg);
+		color: var(--accent);
+		display: grid;
+		place-items: center;
+		font-size: 0.75rem;
+		font-weight: 700;
+		margin-top: 1px;
 	}
 	.ill-img {
 		width: 160px;
@@ -219,16 +234,19 @@
 	}
 	@media (min-width: 640px) {
 		.list {
-			grid-template-columns: repeat(2, 1fr);
-			gap: 36px 24px;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 32px 24px;
 		}
 	}
 	@media (min-width: 900px) {
 		.hero {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) 520px;
-			gap: 56px;
+			grid-template-columns: minmax(0, 1fr) 480px;
+			gap: 48px;
 			align-items: center;
+		}
+		.how {
+			margin-top: 24px;
 		}
 		.intro {
 			max-width: 600px;
@@ -238,40 +256,17 @@
 			letter-spacing: -0.02em;
 			line-height: 1.1;
 		}
-		.stats {
-			display: flex;
-			gap: 40px;
-			margin: 28px 0 0;
-		}
-		.stats dt {
-			font-size: 0.8125rem;
-			color: var(--ink-2);
-			order: 2;
-		}
-		.stats div {
-			display: flex;
-			flex-direction: column;
-		}
-		.stats dd {
-			margin: 0;
-			font-size: 2rem;
-			font-weight: 700;
-			letter-spacing: -0.02em;
-			color: var(--accent);
-		}
 		.hero-ph {
 			display: block;
 		}
 		.hero-ph img {
 			width: 100%;
-			height: 300px;
+			height: 280px;
 			object-fit: cover;
 			border-radius: 16px;
 			background: var(--bg-2);
 		}
-		.count.plain {
-			display: none;
-		}
+
 		.lede {
 			font-size: 1.0625rem;
 		}
@@ -290,7 +285,7 @@
 			grid-template-columns: 288px minmax(0, 1fr);
 			gap: 40px;
 			align-items: start;
-			margin-top: 32px;
+			margin-top: 28px;
 		}
 		.rail {
 			display: block;
@@ -308,41 +303,6 @@
 		.rail-form h2 {
 			font-size: 1rem;
 		}
-		.how {
-			margin-top: 16px;
-			padding: 20px;
-			border-radius: var(--r-photo);
-			background: var(--bg-2);
-		}
-		.how h2 {
-			font-size: 1rem;
-			margin-bottom: 12px;
-		}
-		.how ol {
-			list-style: none;
-			margin: 0 0 6px;
-			padding: 0;
-			display: grid;
-			gap: 10px;
-		}
-		.how li {
-			display: grid;
-			grid-template-columns: 24px 1fr;
-			gap: 10px;
-			font-size: 0.9375rem;
-			line-height: 1.4;
-		}
-		.how .n {
-			width: 24px;
-			height: 24px;
-			border-radius: 50%;
-			background: var(--accent);
-			color: var(--on-accent);
-			display: grid;
-			place-items: center;
-			font-size: 0.75rem;
-			font-weight: 700;
-		}
 		.rail-form .rows {
 			border-top: 1px solid var(--line);
 		}
@@ -358,9 +318,13 @@
 			max-width: 440px;
 		}
 	}
-	@media (min-width: 1180px) {
+	@media (min-width: 900px) {
 		.list {
-			grid-template-columns: repeat(3, 1fr);
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		}
+		/* Two or fewer rooms: keep cards at a sensible width instead of stretching. */
+		.list:has(> li:nth-child(-n + 2):last-child) {
+			grid-template-columns: repeat(2, minmax(0, 360px));
 		}
 	}
 	.empty {
