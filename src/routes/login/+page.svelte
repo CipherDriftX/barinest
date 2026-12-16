@@ -29,8 +29,8 @@
 				<label for="phone">{t('login.phone')}</label>
 				<!-- svelte-ignore a11y_autofocus -->
 				<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" autofocus required value={form?.phone ?? ''} aria-invalid={form?.error === 'phone'} aria-describedby="phone-hint phone-err" />
-				<span class="hint" id="phone-hint">{t('login.phone_hint')} {t(data.via === 'both' ? 'login.via_both' : data.via === 'telegram' ? 'login.via_telegram' : 'login.via_whatsapp')}</span>
-				{#if form?.error === 'phone' || form?.error === 'wait' || form?.error === 'no_channel'}<span class="err" id="phone-err" role="alert">{err(form.error, form.wait)}</span>{/if}
+				<span class="hint" id="phone-hint">{t('login.phone_hint')}</span>
+				{#if form?.error === 'phone' || form?.error === 'phone_tr' || form?.error === 'wait' || form?.error === 'no_channel'}<span class="err" id="phone-err" role="alert">{err(form.error, form.wait)}</span>{/if}
 			</div>
 
 			<div class="field">
@@ -52,24 +52,12 @@
 			</fieldset>
 
 			<p class="promise"><Icon name="lock" size={18} />{t('login.promise')}</p>
-			<button class="btn primary block" disabled={busy}>{t('login.send')}</button>
+			<button class="btn primary block" disabled={busy}><Icon name="whatsapp" size={20} />{t('login.send')}</button>
 		</form>
 	{:else}
 		<form method="POST" action="?/verify&next={encodeURIComponent(data.next)}" class="stack sheet">
 			<h1>{t('login.code_h1')}</h1>
-			{#if form?.channel === 'telegram' && form?.tgLink}
-				<!-- Telegram confirms the number: open the bot, tap Start, share your number, get the code. -->
-				<ol class="tg-steps">
-					<li>{t('tg.step1')}</li>
-					<li>{t('tg.step2')}</li>
-					<li>{t('tg.step3')}</li>
-				</ol>
-				<a class="btn primary block tg" href={form.tgLink} target="_blank" rel="noopener">{t('tg.open')}</a>
-			{:else if form?.channel === 'telegram'}
-				<p class="lead">{t('tg.sent', { phone: form?.phone ?? '' })}</p>
-			{:else}
-				<p class="lead">{t('login.code_sent', { phone: form?.phone ?? '' })}</p>
-			{/if}
+			<p class="lead">{t('login.code_sent', { phone: form?.phone ?? '' })}</p>
 			<input type="hidden" name="phone" value={form?.phone} />
 			<div class="field">
 				<label for="code">{t('login.code')}</label>
@@ -127,19 +115,6 @@
 		font-size: 1.8rem;
 		letter-spacing: 0.3em;
 		text-align: center;
-	}
-	.tg-steps {
-		margin: 0;
-		padding-left: 20px;
-		display: grid;
-		gap: 6px;
-		color: var(--ink-2);
-	}
-	.tg {
-		background: #229ed9;
-	}
-	.tg:hover {
-		background: #1b8bc0;
 	}
 	.resend {
 		margin-top: 12px;

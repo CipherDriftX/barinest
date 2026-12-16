@@ -164,8 +164,8 @@ export const en = {
 	'login.why_request': 'Sign in to send your request. It takes about 30 seconds.',
 	'login.why_post': 'Sign in to post. It takes about 30 seconds.',
 	'login.why_alerts': 'Sign in to get alerts.',
-	'login.phone': 'Phone number',
-	'login.phone_hint': 'Turkish or Iranian number, for example 0532 123 45 67',
+	'login.phone': 'WhatsApp number',
+	'login.phone_hint': 'Turkish number, for example 0532 123 45 67',
 	'login.name': 'First name',
 	'login.name_hint': 'Others see only your first name.',
 	'login.gender': 'You are',
@@ -175,7 +175,7 @@ export const en = {
 	'login.gender_why': 'We ask so that only women can request women-only rooms.',
 	'login.existing': 'Signed up before? Just enter your number.',
 	'login.promise': 'Your number is never shown to anyone until you both accept.',
-	'login.send': 'Get my code',
+	'login.send': 'Send code on WhatsApp',
 	'login.code_h1': 'Enter the code',
 	'login.code_sent': 'We sent a 6-digit code to {phone} on WhatsApp.',
 	'login.code': 'Code',
@@ -731,16 +731,11 @@ export const en = {
 	'post.address_main_hint': 'Only for walking times to the metro, Marmaray and your university. Shown only to the person you accept.',
 
 	// redesign v2
-	'tg.step1': 'Open our Telegram bot and tap Start.',
-	'tg.step2': 'Tap “Share my number”. Telegram confirms it is yours.',
-	'tg.step3': 'The bot sends you a 6-digit code. Type it below.',
-	'tg.open': 'Open Telegram',
-	'tg.sent': 'We sent a 6-digit code to your Telegram for {phone}.',
 
 	// redesign v2
-	'login.via_both': 'The code comes on WhatsApp, or on Telegram for Iranian (+98) numbers.',
-	'login.via_telegram': 'The code comes on Telegram.',
-	'login.via_whatsapp': 'The code comes on WhatsApp.'
+
+	// redesign v2
+	'login.err_phone_tr': 'For now, sign in with a Turkish (+90) number.'
 } as const;
 
 export type Key = keyof typeof en;

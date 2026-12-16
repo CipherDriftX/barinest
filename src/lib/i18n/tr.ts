@@ -157,8 +157,8 @@ export const tr: Record<Key, string> = {
 	'login.why_request': 'İsteğini göndermek için giriş yap. Yaklaşık 30 saniye sürer.',
 	'login.why_post': 'İlan vermek için giriş yap. Yaklaşık 30 saniye sürer.',
 	'login.why_alerts': 'Bildirim almak için giriş yap.',
-	'login.phone': 'Telefon numarası',
-	'login.phone_hint': 'Türkiye veya İran numarası, örneğin 0532 123 45 67',
+	'login.phone': 'WhatsApp numarası',
+	'login.phone_hint': 'Türk numarası, örneğin 0532 123 45 67',
 	'login.name': 'Adın',
 	'login.name_hint': 'Diğerleri sadece adını görür.',
 	'login.gender': 'Sen',
@@ -168,7 +168,7 @@ export const tr: Record<Key, string> = {
 	'login.gender_why': 'Sadece kadınların, kadınlara özel odalara istek gönderebilmesi için soruyoruz.',
 	'login.existing': 'Daha önce kayıt oldun mu? Sadece numaranı yaz.',
 	'login.promise': 'İkiniz de kabul edene kadar numaran hiç kimseye gösterilmez.',
-	'login.send': 'Kodumu al',
+	'login.send': 'Kodu WhatsApp’tan gönder',
 	'login.code_h1': 'Kodu gir',
 	'login.code_sent': '{phone} numarasına WhatsApp’tan 6 haneli bir kod gönderdik.',
 	'login.code': 'Kod',
@@ -712,14 +712,9 @@ export const tr: Record<Key, string> = {
 	'post.address_main_hint': 'Sadece metro, Marmaray ve üniversiteye yürüme süreleri için. Yalnızca kabul ettiğin kişiye gösterilir.',
 
 	// redesign v2
-	'tg.step1': 'Telegram botumuzu aç ve Başlat’a dokun.',
-	'tg.step2': '“Numaramı paylaş”a dokun. Telegram numaranın sana ait olduğunu doğrular.',
-	'tg.step3': 'Bot sana 6 haneli bir kod gönderir. Aşağıya yaz.',
-	'tg.open': 'Telegram’ı aç',
-	'tg.sent': '{phone} için Telegram’ına 6 haneli bir kod gönderdik.',
 
 	// redesign v2
-	'login.via_both': 'Kod WhatsApp’tan gelir; İran (+98) numaralarına Telegram’dan.',
-	'login.via_telegram': 'Kod Telegram’dan gelir.',
-	'login.via_whatsapp': 'Kod WhatsApp’tan gelir.'
+
+	// redesign v2
+	'login.err_phone_tr': 'Şimdilik bir Türk (+90) numarasıyla giriş yap.'
 };

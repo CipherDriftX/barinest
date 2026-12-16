@@ -22,7 +22,7 @@ async function signupUntilCode(page: Page, phone: string) {
 	await page.fill('#phone', phone);
 	await page.fill('#first_name', 'Shirin');
 	await page.locator('input[name=gender][value=f]').check();
-	await page.getByRole('button', { name: 'Get my code' }).click();
+	await page.getByRole('button', { name: /WhatsApp/ }).click();
 	await page.waitForSelector('#code');
 }
 
@@ -323,7 +323,7 @@ test('Turkish: the listing and login render in Turkish from the device language 
 	await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('İstanbul’da odalar');
 	await page.goto('/login');
-	await expect(page.getByRole('button', { name: 'Kodumu al' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Kodu WhatsApp’tan gönder' })).toBeVisible();
 	await page.getByRole('link', { name: 'English' }).click();
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 	await ctx.close();

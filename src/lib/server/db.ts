@@ -216,7 +216,7 @@ const MIGRATIONS: string[] = [
 		created_at TEXT NOT NULL DEFAULT (datetime('now'))
 	);
 	`,
-	// 5: Telegram login and messages (src/lib/server/telegram.ts).
+	// 5: Telegram login and messages (removed in 6).
 	`
 	CREATE TABLE telegram_links (
 		phone TEXT PRIMARY KEY,
@@ -230,6 +230,11 @@ const MIGRATIONS: string[] = [
 		chat_id TEXT,
 		expires_at TEXT NOT NULL
 	);
+	`,
+	// 6: Telegram login removed (Aryan, 2026-12-16: WhatsApp only, +90 numbers only).
+	`
+	DROP TABLE IF EXISTS tg_tokens;
+	DROP TABLE IF EXISTS telegram_links;
 	`
 ];
 
