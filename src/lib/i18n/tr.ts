@@ -709,5 +709,12 @@ export const tr: Record<Key, string> = {
 	'near.ferry': 'Vapura {min} dk yürüme',
 	'near.university': '{uni}: toplu taşımayla {min} dk',
 	'post.address_main': 'Açık adres (gizli)',
-	'post.address_main_hint': 'Sadece metro, Marmaray ve üniversiteye yürüme süreleri için. Yalnızca kabul ettiğin kişiye gösterilir.'
+	'post.address_main_hint': 'Sadece metro, Marmaray ve üniversiteye yürüme süreleri için. Yalnızca kabul ettiğin kişiye gösterilir.',
+
+	// redesign v2
+	'tg.step1': 'Telegram botumuzu aç ve Başlat’a dokun.',
+	'tg.step2': '“Numaramı paylaş”a dokun. Telegram numaranın sana ait olduğunu doğrular.',
+	'tg.step3': 'Bot sana 6 haneli bir kod gönderir. Aşağıya yaz.',
+	'tg.open': 'Telegram’ı aç',
+	'tg.sent': '{phone} için Telegram’ına 6 haneli bir kod gönderdik.'
 };

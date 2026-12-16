@@ -215,6 +215,21 @@ const MIGRATIONS: string[] = [
 		value TEXT NOT NULL,
 		created_at TEXT NOT NULL DEFAULT (datetime('now'))
 	);
+	`,
+	// 5: Telegram login and messages (src/lib/server/telegram.ts).
+	`
+	CREATE TABLE telegram_links (
+		phone TEXT PRIMARY KEY,
+		chat_id TEXT NOT NULL,
+		tg_user_id TEXT NOT NULL,
+		linked_at TEXT NOT NULL DEFAULT (datetime('now'))
+	);
+	CREATE TABLE tg_tokens (
+		token TEXT PRIMARY KEY,
+		phone TEXT NOT NULL,
+		chat_id TEXT,
+		expires_at TEXT NOT NULL
+	);
 	`
 ];
 

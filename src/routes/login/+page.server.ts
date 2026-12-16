@@ -28,7 +28,7 @@ export const actions: Actions = {
 		const fromCode = f.get('from') === 'code';
 		const r = await startLogin(phone, { first_name, gender, lang: locals.lang });
 		if (!r.ok) return fail(400, { step: fromCode && r.error === 'wait' ? ('code' as const) : ('phone' as const), error: r.error, wait: r.wait ?? 0, phone: r.phone ?? phone, first_name, gender, resendIn: r.wait ?? 0 });
-		return { step: 'code' as const, phone: r.phone!, resendIn: r.resendIn };
+		return { step: 'code' as const, phone: r.phone!, resendIn: r.resendIn, channel: r.channel, tgLink: r.tgLink ?? null, tgSent: Boolean(r.tgSent) };
 	},
 	verify: async ({ request, cookies, url }) => {
 		const f = await request.formData();

@@ -57,7 +57,19 @@
 	{:else}
 		<form method="POST" action="?/verify&next={encodeURIComponent(data.next)}" class="stack sheet">
 			<h1>{t('login.code_h1')}</h1>
-			<p class="lead">{t('login.code_sent', { phone: form?.phone ?? '' })}</p>
+			{#if form?.channel === 'telegram' && form?.tgLink}
+				<!-- Telegram confirms the number: open the bot, tap Start, share your number, get the code. -->
+				<ol class="tg-steps">
+					<li>{t('tg.step1')}</li>
+					<li>{t('tg.step2')}</li>
+					<li>{t('tg.step3')}</li>
+				</ol>
+				<a class="btn primary block tg" href={form.tgLink} target="_blank" rel="noopener">{t('tg.open')}</a>
+			{:else if form?.channel === 'telegram'}
+				<p class="lead">{t('tg.sent', { phone: form?.phone ?? '' })}</p>
+			{:else}
+				<p class="lead">{t('login.code_sent', { phone: form?.phone ?? '' })}</p>
+			{/if}
 			<input type="hidden" name="phone" value={form?.phone} />
 			<div class="field">
 				<label for="code">{t('login.code')}</label>
@@ -115,6 +127,19 @@
 		font-size: 1.8rem;
 		letter-spacing: 0.3em;
 		text-align: center;
+	}
+	.tg-steps {
+		margin: 0;
+		padding-left: 20px;
+		display: grid;
+		gap: 6px;
+		color: var(--ink-2);
+	}
+	.tg {
+		background: #229ed9;
+	}
+	.tg:hover {
+		background: #1b8bc0;
 	}
 	.resend {
 		margin-top: 12px;

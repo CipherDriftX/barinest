@@ -728,7 +728,14 @@ export const en = {
 	'near.ferry': '{min} min walk to the ferry',
 	'near.university': '{min} min to {uni} by public transport',
 	'post.address_main': 'Street address (private)',
-	'post.address_main_hint': 'Only for walking times to the metro, Marmaray and your university. Shown only to the person you accept.'
+	'post.address_main_hint': 'Only for walking times to the metro, Marmaray and your university. Shown only to the person you accept.',
+
+	// redesign v2
+	'tg.step1': 'Open our Telegram bot and tap Start.',
+	'tg.step2': 'Tap “Share my number”. Telegram confirms it is yours.',
+	'tg.step3': 'The bot sends you a 6-digit code. Type it below.',
+	'tg.open': 'Open Telegram',
+	'tg.sent': 'We sent a 6-digit code to your Telegram for {phone}.'
 } as const;
 
 export type Key = keyof typeof en;
