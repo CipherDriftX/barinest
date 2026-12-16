@@ -115,7 +115,7 @@ Each word maps to a feature:
 
 Ali's flatmate left. He pays 32,000 TL for a 2+1 in Kadıköy and can't afford it alone past next month. He wants: **"Fill my room in 2 weeks with someone reliable, without 200 random DMs."** He gets a 2-minute post form and a ready post text. A status page shows "shared in 14 groups, 410 views, 7 requests". He accepts 2 requests and both get his WhatsApp.
 
-### Reza and Mina, team-up
+### Reza and Mina, team-up (later: cut from the screens in redesign v2, see section 4)
 
 They study at the same university and neither has a flat. They want: **"Find one more person and rent a 3+1 together, all names on the lease."** They make a team, list what they're looking for, and others request to join.
 
@@ -124,17 +124,23 @@ They study at the same university and neither has a flat. They want: **"Find one
 ### Want
 
 - A listing page that loads fast from WhatsApp, with a rich preview and no signup to view.
-- Post a room in 2 minutes or less. Make a seeker profile in 90 seconds or less.
+- Post a room in 2 minutes or less: 6 things on one screen (redesign v2, `docs/redesign.md`).
 - A required ikamet field on every room listing, and a filter on it.
-- Team-up profiles and teams.
 - Mutual opt-in contact, ending in a WhatsApp handoff.
-- Saved search with instant alerts (WhatsApp message, Telegram or email, the user's choice).
 - Poster status page showing where the post went and what came back.
 - Operator console: post queue per group with copy buttons, verification queue, reports.
 - Verification ladder with exact names: phone verified, student verified (university email or a document a human checks, then deletes), room video-checked by the operator.
 - Ikamet guide page (documents, taahhütname, closed neighborhoods), useful even with zero listings.
-- A "found it" closing flow: mark filled, say who you matched with, refer a friend, and give your lease end date so we can remind you next time.
+- A closing step: the host marks the room filled, and a matched pair can say "we moved in together" (the success number).
 - English and Turkish for every string.
+
+### Later (cut from the screens in redesign v2, data model kept)
+
+- Team-ups (a second listing type): back when there are enough rooms to fill a team.
+- Saved search with alerts: back when a sender exists (WhatsApp, Telegram or email). A button that can't deliver breaks trust.
+- Seeker profile with house habits and prompts, and the fit facts built on it.
+- Verified-women-only listings: back when the student check runs at scale. Women-only stays.
+- Lease end date and refer a friend in the closing flow.
 
 ### Don't want (this stage)
 
