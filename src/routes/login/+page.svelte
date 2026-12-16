@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import Icon from '#lib/components/Icon.svelte';
+		import Icon from '#lib/components/Icon.svelte';
 	import { t } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
@@ -11,27 +10,12 @@
 		data.next.includes('/request') ? 'login.why_request' : data.next.startsWith('/post') ? 'login.why_post' : data.next.startsWith('/alerts') ? 'login.why_alerts' : null
 	);
 	const err = (e: string | undefined, wait = 0) => (e ? t(`login.err_${e}` as Key, { n: wait }) : '');
-	let busy = $state(false);
-	let left = $state(0);
-	$effect(() => {
-		if (form?.step === 'code') {
-			left = form.resendIn ?? 30;
-			const id = setInterval(() => (left = Math.max(0, left - 1)), 1000);
-			return () => clearInterval(id);
-		}
-	});
-	const submit = () => {
-		busy = true;
-		return async ({ update }: { update: () => Promise<void> }) => {
-			await update();
-			busy = false;
-		};
-	};
+	const busy = false;
 </script>
 
 <div class="wrap">
 	{#if step === 'phone'}
-		<form method="POST" action="?/start&next={encodeURIComponent(data.next)}" class="stack sheet" use:enhance={submit} novalidate>
+		<form method="POST" action="?/start&next={encodeURIComponent(data.next)}" class="stack sheet" novalidate>
 			<h1>{t('login.h1')}</h1>
 			{#if why}<p class="lead">{t(why)}</p>{/if}
 
@@ -64,7 +48,7 @@
 			<button class="btn primary block" disabled={busy}><Icon name="whatsapp" size={20} />{t('login.send')}</button>
 		</form>
 	{:else}
-		<form method="POST" action="?/verify&next={encodeURIComponent(data.next)}" class="stack sheet" use:enhance={submit}>
+		<form method="POST" action="?/verify&next={encodeURIComponent(data.next)}" class="stack sheet">
 			<h1>{t('login.code_h1')}</h1>
 			<p class="lead">{t('login.code_sent', { phone: form?.phone ?? '' })}</p>
 			<input type="hidden" name="phone" value={form?.phone} />
@@ -77,13 +61,10 @@
 			<button class="btn primary block" disabled={busy}>{t('login.verify')}</button>
 			{#if data.devCodes}<p class="notice info small">{t('login.dev_note')}</p>{/if}
 		</form>
-		<form method="POST" action="?/start&next={encodeURIComponent(data.next)}" class="resend" use:enhance={submit}>
+		<form method="POST" action="?/start&next={encodeURIComponent(data.next)}" class="resend">
 			<input type="hidden" name="phone" value={form?.phone} />
-			{#if left > 0}
-				<p class="muted small" aria-live="polite">{t('login.resend_in', { n: left })}</p>
-			{:else}
-				<button class="link">{t('login.resend')}</button>
-			{/if}
+			<p class="muted small">{t('login.resend_in', { n: form?.resendIn || 30 })}</p>
+			<button class="link">{t('login.resend')}</button>
 			<a class="link" href="/login?next={encodeURIComponent(data.next)}">{t('login.change')}</a>
 		</form>
 	{/if}

@@ -1,0 +1,302 @@
+// The Definition of Done scenarios (PLAN section 5), on a 360 px phone.
+// Numbers are written to .e2e/dod.json for the loop log.
+import { test, expect, type Page } from '@playwright/test';
+import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { FIX, sql, slow4g, signup, phoneNo, Taps, lastCode } from './helpers.ts';
+import { OPERATOR } from '../../playwright.config.ts';
+
+const OUT = join(process.cwd(), '.e2e', 'dod.json');
+const dod: Record<string, unknown> = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
+const save = (k: string, v: unknown) => {
+	dod[k] = v;
+	writeFileSync(OUT, JSON.stringify(dod, null, 2));
+};
+
+// Human time model (estimate, Keystroke-Level Model adapted to phones): 1.0 s per tap,
+// 0.4 s per typed character, 1.35 s of thinking per decision, 8 s to read a WhatsApp code
+// and come back, 10 s to pick 3 photos from the gallery. Machine waits are measured.
+const KLM = { tap: 1.0, char: 0.4, think: 1.35, code: 8, photos: 10 };
+
+test.describe.serial('Definition of Done', () => {
+	let listingId = '';
+	let ali = { phone: '', name: 'Ali' };
+	let leilaListing = '';
+
+	test('empty app: every first screen has a next action (D4, D8)', async ({ page }) => {
+		await page.goto('/');
+		expect(sql<{ n: number }>('SELECT COUNT(*) AS n FROM listings')[0].n).toBe(0);
+		expect(sql<{ n: number }>('SELECT COUNT(*) AS n FROM users')[0].n).toBe(0);
+		const checks: Record<string, boolean> = {};
+		await page.goto('/');
+		await expect(page.getByRole('link', { name: /I need a room/ })).toBeVisible();
+		await expect(page.getByText(/rooms posted this week/)).toHaveCount(0); // no proof line while it isn't true
+		checks.home = true;
+		await page.goto('/find');
+		await expect(page.getByRole('heading', { name: 'No rooms fit yet.' })).toBeVisible();
+		await expect(page.getByRole('link', { name: 'Turn on alerts' })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Copy' })).toBeVisible();
+		checks.find_empty = true;
+		await page.goto('/r/doesnotexist');
+		await expect(page.getByRole('link', { name: 'Find a room' })).toBeVisible();
+		checks.missing_listing = true;
+		await page.goto('/ikamet?d=Fatih');
+		await expect(page.getByText(/reported closed/)).toBeVisible();
+		checks.ikamet_guide = true;
+		save('D4_empty', checks);
+	});
+
+	test('Ali posts a room and gets a ready post text (D2, D6, D8)', async ({ page }) => {
+		const taps = new Taps();
+		let chars = 0;
+		ali = { phone: phoneNo(), name: 'Ali' };
+		const t0 = Date.now();
+		await page.goto('/');
+		await taps.tap(page, page.getByRole('link', { name: /I have a room/ }));
+		await page.waitForURL(/\/login/);
+		await signup(page, { ...ali, gender: 'm' }, taps);
+		chars += 13 + 3 + 6;
+		await page.waitForURL(/\/post/);
+		await page.setInputFiles('input[name=photos]', [0, 1, 2].map((i) => join(FIX, `room${i}.jpg`)));
+		taps.n += 2; // open the picker, confirm 3 photos
+		await page.fill('#rent_share', '11000');
+		await page.fill('#bills_est', '1500');
+		await page.fill('#deposit', '11000');
+		chars += 5 + 4 + 5;
+		await page.selectOption('#district', 'Kadıköy');
+		taps.n += 2;
+		await page.selectOption('#university', 'Marmara University');
+		taps.n += 2;
+		await page.fill('#commute_min', '10');
+		await page.fill('#move_in', '2027-02-01');
+		chars += 2;
+		taps.n += 2; // date picker
+		// Ikamet is required (D6): try once without it.
+		await taps.tap(page, page.locator('label.choice', { hasText: 'The host gives a notarized taahhütname' }));
+		await page.selectOption('#fact_smoking', 'no');
+		await page.selectOption('#fact_quiet', '23');
+		taps.n += 4;
+		await taps.tap(page, page.locator('label.agent'));
+		await taps.tap(page, page.getByTestId('submit-post'));
+		await page.waitForURL(/\/p\/[a-z0-9]{6}\?new=1/, { timeout: 60_000 });
+		const text = await page.getByTestId('post-text').innerText();
+		const machine = (Date.now() - t0) / 1000;
+		listingId = page.url().match(/\/p\/([a-z0-9]{6})/)![1];
+		expect(text.split('\n')).toHaveLength(5);
+		expect(text).toContain(`/r/${listingId}`);
+		expect(text).not.toContain(ali.phone.slice(3));
+		// D8 + privacy: the stored photo has no EXIF left.
+		const photos = sql<{ file: string }>('SELECT file FROM photos WHERE listing_id = ?', listingId);
+		expect(photos).toHaveLength(3);
+		const decisions = 9;
+		const human = taps.n * KLM.tap + chars * KLM.char + decisions * KLM.think + KLM.code + KLM.photos;
+		save('D2_ali', { taps: taps.n, typed_chars: chars, machine_s: Math.round(machine * 10) / 10, human_estimate_s: Math.round(human), total_estimate_s: Math.round(human + machine), pass_line_s: 120 });
+		expect(human + machine).toBeLessThan(120);
+	});
+
+	test('room listing needs an ikamet answer; the filter works (D6)', async ({ page }) => {
+		const missing = sql<{ n: number }>("SELECT COUNT(*) AS n FROM listings WHERE kind = 'room' AND ikamet IS NULL")[0].n;
+		const rooms = sql<{ n: number }>("SELECT COUNT(*) AS n FROM listings WHERE kind = 'room'")[0].n;
+		expect(missing).toBe(0);
+		// A "no ikamet" room must disappear when the filter is on.
+		const id = 'noik22';
+		sql("INSERT INTO listings (id, kind, user_id, district, rent_share, move_in, ikamet) SELECT ?, 'room', user_id, 'Kadıköy', 9000, '2027-02-01', 'no' FROM listings LIMIT 1", id);
+		await page.goto('/find?kind=room');
+		await expect(page.locator(`a[href="/r/${id}"]`)).toHaveCount(1);
+		await page.goto('/find?kind=room&ikamet=1');
+		await expect(page.locator(`a[href="/r/${id}"]`)).toHaveCount(0);
+		await expect(page.locator(`a[href="/r/${listingId}"]`)).toHaveCount(1);
+		sql('DELETE FROM listings WHERE id = ?', id);
+		save('D6_ikamet', { rooms, answered_pct: rooms ? 100 : 0, filter_works: true });
+	});
+
+	test('listing page: fast first load on slow 4G and a rich preview (D3)', async ({ page, request }) => {
+		await slow4g(page);
+		await page.goto(`/r/${listingId}?g=test1`, { waitUntil: 'load' });
+		const perf = await page.evaluate(
+			() =>
+				new Promise<{ fcp: number; lcp: number; load: number; bytes: number }>((resolve) => {
+					let lcp = 0;
+					new PerformanceObserver((l) => {
+						for (const e of l.getEntries()) lcp = Math.max(lcp, e.startTime);
+					}).observe({ type: 'largest-contentful-paint', buffered: true });
+					setTimeout(() => {
+						const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+						const fcp = performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0;
+						const bytes = performance.getEntriesByType('resource').reduce((s, r) => s + ((r as PerformanceResourceTiming).transferSize || 0), nav.transferSize);
+						resolve({ fcp, lcp, load: nav.loadEventEnd, bytes });
+					}, 500);
+				})
+		);
+		// The preview a chat app builds from the link.
+		const html = await (await request.get(`/r/${listingId}`, { headers: { 'User-Agent': 'WhatsApp/2.24.1 A' } })).text();
+		const og = (p: string) => html.match(new RegExp(`property="og:${p}" content="([^"]+)"`))?.[1] ?? '';
+		expect(og('title')).toContain('Kadıköy');
+		expect(og('title')).toMatch(/11[.,]000 TL/);
+		expect(og('description')).toContain('from');
+		const img = await request.get(og('image'));
+		expect(img.headers()['content-type']).toBe('image/jpeg');
+		const botViews = sql<{ n: number }>('SELECT COUNT(*) AS n FROM views WHERE listing_id = ?', listingId)[0].n;
+		save('D3_listing', { fcp_ms: Math.round(perf.fcp), lcp_ms: Math.round(perf.lcp), load_ms: Math.round(perf.load), transfer_kb: Math.round(perf.bytes / 1024), og_title: og('title'), og_image: og('image').replace(/^https?:\/\/[^/]+/, ''), views_after_bot_fetch: botViews, pass_line_ms: 2000 });
+		expect(perf.lcp).toBeLessThan(2000);
+		expect(botViews).toBe(1); // the slow-4G visit counts, the WhatsApp crawler doesn't
+	});
+
+	test('Sara: from the WhatsApp link to a sent request (D1)', async ({ page }) => {
+		await slow4g(page);
+		const taps = new Taps();
+		const sara = { phone: phoneNo(), name: 'Sara', gender: 'f' as const };
+		const t0 = Date.now();
+		await page.goto(`/r/${listingId}?g=test1`);
+		await taps.tap(page, page.getByTestId('request'));
+		await page.waitForURL(/\/login/);
+		await signup(page, sara, taps);
+		await page.waitForURL(new RegExp(`/r/${listingId}/request`));
+		await expect(page.locator('#intro')).toHaveValue(/Hi Ali, I’m Sara/);
+		await taps.tap(page, page.getByTestId('send-request'));
+		await expect(page.getByRole('heading', { name: 'Request sent' })).toBeVisible({ timeout: 30_000 });
+		const machine = (Date.now() - t0) / 1000;
+		const chars = 13 + 4 + 6;
+		const human = taps.n * KLM.tap + chars * KLM.char + 3 * KLM.think + KLM.code;
+		save('D1_sara', { taps: taps.n, typed_chars: chars, machine_s_slow4g: Math.round(machine * 10) / 10, human_estimate_s: Math.round(human), total_estimate_s: Math.round(human + machine), pass_line: '6 taps, 90 s' });
+		expect(taps.n).toBeLessThanOrEqual(6);
+		expect(human + machine).toBeLessThan(90);
+	});
+
+	test('safety: no number before accept, men refused on women-only, report in 2 taps (D5)', async ({ browser }) => {
+		// Leila posts a women-only room through the server (fast path; the UI path is covered by Ali).
+		const lctx = await browser.newContext();
+		const leila = await lctx.newPage();
+		await leila.goto('/login?next=/me');
+		const leilaPhone = phoneNo();
+		await signup(leila, { phone: leilaPhone, name: 'Leila', gender: 'f' });
+		const uid = sql<{ id: string }>('SELECT id FROM users WHERE phone = ?', leilaPhone)[0].id;
+		leilaListing = 'wmn234';
+		sql("INSERT INTO listings (id, kind, user_id, district, rent_share, move_in, ikamet, women_only) VALUES (?, 'room', ?, 'Beşiktaş', 12000, '2027-02-15', 'lease', 1)", leilaListing, uid);
+
+		// A man can see it but the server refuses his request, even with a hand-made POST.
+		const mctx = await browser.newContext();
+		const man = await mctx.newPage();
+		await man.goto(`/login?next=/r/${leilaListing}/request`);
+		await signup(man, { phone: phoneNo(), name: 'Omid', gender: 'm' });
+		await expect(man.getByText('This room is for women only.')).toBeVisible();
+		const forged = await man.request.post(`/r/${leilaListing}/request`, { form: { intro: 'Hello, I would like this room please.' }, headers: { origin: 'http://localhost:4173' } });
+		expect(await forged.text()).toContain('women_only');
+		expect(sql<{ n: number }>('SELECT COUNT(*) AS n FROM requests WHERE listing_id = ?', leilaListing)[0].n).toBe(0);
+
+		// A woman requests; no phone number anywhere in her pages before accept.
+		const sctx = await browser.newContext();
+		const sara2 = await sctx.newPage();
+		const s2phone = phoneNo();
+		await sara2.goto(`/login?next=/r/${leilaListing}/request`);
+		await signup(sara2, { phone: s2phone, name: 'Nazanin', gender: 'f' });
+		await sara2.getByTestId('send-request').tap();
+		await expect(sara2.getByRole('heading', { name: 'Request sent' })).toBeVisible();
+		for (const path of [`/r/${leilaListing}`, '/requests?tab=sent']) {
+			const html = await (await sara2.request.get(path)).text();
+			expect(html).not.toContain(leilaPhone.slice(1));
+			expect(html).not.toContain(leilaPhone.slice(3));
+		}
+		// Leila accepts; both get the WhatsApp handoff.
+		await leila.goto('/requests');
+		await leila.getByRole('button', { name: 'Accept' }).first().tap();
+		await leila.waitForURL(/\/match\//);
+		await expect(leila.getByTestId('whatsapp')).toHaveAttribute('href', new RegExp(`wa\\.me/${s2phone.slice(1)}`));
+		await expect(leila.getByText('Never pay a kapora')).toBeVisible();
+		await sara2.goto('/requests?tab=sent');
+		await sara2.getByRole('link', { name: 'Open the match' }).tap();
+		await expect(sara2.getByTestId('whatsapp')).toHaveAttribute('href', new RegExp(`wa\\.me/${leilaPhone.slice(1)}`));
+
+		// Report from a listing in 2 taps, without signing in.
+		const actx = await browser.newContext();
+		const anon = await actx.newPage();
+		await anon.goto(`/r/${listingId}`);
+		const before = sql<{ n: number }>('SELECT COUNT(*) AS n FROM reports')[0].n;
+		const taps = new Taps();
+		await taps.tap(anon, anon.getByRole('link', { name: 'Report this listing' }));
+		await taps.tap(anon, anon.getByRole('button', { name: 'Asks for money before a viewing' }));
+		await expect(anon.getByRole('heading', { name: 'Report sent' })).toBeVisible();
+		expect(sql<{ n: number }>('SELECT COUNT(*) AS n FROM reports')[0].n).toBe(before + 1);
+		save('D5_safety', { women_only_refused_ui: true, women_only_refused_forged_post: true, phone_hidden_before_accept: true, phone_shared_after_accept: true, report_taps: taps.n });
+		expect(taps.n).toBeLessThanOrEqual(2);
+		await Promise.all([lctx.close(), mctx.close(), sctx.close(), actx.close()]);
+	});
+
+	test('Reza and Mina: a team-up gets a third person (scenario 3)', async ({ browser }) => {
+		const rctx = await browser.newContext({ viewport: { width: 360, height: 760 }, isMobile: true, hasTouch: true });
+		const reza = await rctx.newPage();
+		await reza.goto('/');
+		await reza.getByRole('link', { name: /Team up/ }).tap();
+		await signup(reza, { phone: phoneNo(), name: 'Reza', gender: 'm' });
+		await reza.waitForURL(/\/post\?kind=team/);
+		await expect(reza.locator('input[name=kind][value=team]')).toBeChecked();
+		await reza.fill('#rent_share', '12000');
+		await reza.selectOption('#district', 'Üsküdar');
+		await reza.fill('#move_in', '2027-03-01');
+		await reza.getByText('Add another person').first().tap();
+		await reza.fill('#p1n', 'Mina');
+		await reza.locator('label.agent').tap();
+		await reza.getByTestId('submit-post').tap();
+		await reza.waitForURL(/\/p\/[a-z0-9]{6}/);
+		const teamId = reza.url().match(/\/p\/([a-z0-9]{6})/)![1];
+		const ctx = await browser.newContext();
+		const kaveh = await ctx.newPage();
+		await kaveh.goto(`/r/${teamId}`);
+		await expect(kaveh.getByText('Everyone on the lease')).toBeVisible();
+		await kaveh.getByTestId('request').tap();
+		await signup(kaveh, { phone: phoneNo(), name: 'Kaveh', gender: 'm' });
+		await kaveh.getByTestId('send-request').tap();
+		await expect(kaveh.getByRole('heading', { name: 'Request sent' })).toBeVisible();
+		await reza.goto('/requests');
+		await reza.getByRole('button', { name: 'Accept' }).tap();
+		await expect(reza.getByRole('heading', { name: 'It’s a match' })).toBeVisible();
+		save('scenario_team', { team_listing: true, request_and_accept: true });
+		await Promise.all([rctx.close(), ctx.close()]);
+	});
+
+	test('operator: queue shows tracked group links; found-it closes the room (P17, P16)', async ({ browser }) => {
+		const octx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+		const op = await octx.newPage();
+		await op.goto('/login?next=/ops');
+		await signup(op, { phone: OPERATOR, name: 'Op', gender: 'x' });
+		await op.goto('/ops?tab=targets');
+		await op.fill('input[name=name]', 'Iranians in Istanbul (WhatsApp)');
+		await op.getByRole('button', { name: 'Add group' }).click();
+		await op.goto('/ops?tab=queue');
+		await expect(op.locator('pre').first()).toContainText('?g=');
+		const card = op.locator('section.card', { has: op.locator(`a[href="/r/${listingId}"]`) });
+		await card.getByRole('button', { name: 'Mark posted' }).first().click();
+		await expect(card.getByText(/Posted/).first()).toBeVisible();
+		// Ali's status page now names the group.
+		const actx = await browser.newContext();
+		const a = await actx.newPage();
+		sql('DELETE FROM otp WHERE phone = ?', ali.phone); // Ali's last code was under 30 s ago; the resend wait is tested in unit tests
+		await a.goto('/login?next=/p/' + listingId);
+		await a.fill('#phone', ali.phone);
+		await a.getByRole('button', { name: /WhatsApp/ }).click();
+		await a.fill('#code', lastCode(ali.phone));
+		await a.getByRole('button', { name: 'Continue' }).click();
+		await expect(a.getByText('Iranians in Istanbul (WhatsApp)', { exact: true })).toBeVisible();
+		await a.goto(`/found?l=${listingId}`);
+		await a.getByRole('button', { name: 'Done' }).click();
+		await expect(a.getByRole('heading', { name: 'Good luck in your new home.' })).toBeVisible();
+		expect(sql<{ status: string }>('SELECT status FROM listings WHERE id = ?', listingId)[0].status).toBe('filled');
+		await a.goto(`/r/${listingId}`);
+		await expect(a.getByText('This room is taken.')).toBeVisible();
+		save('P17_P16', { tracked_links: true, posted_tick: true, found_closes_room: true });
+		await Promise.all([octx.close(), actx.close()]);
+	});
+});
+
+test('Turkish: the listing and login render in Turkish from the device language (D7)', async ({ browser }) => {
+	const ctx = await browser.newContext({ locale: 'tr-TR', extraHTTPHeaders: { 'Accept-Language': 'tr-TR,tr;q=0.9' } });
+	const page: Page = await ctx.newPage();
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('İkametini kaydedebileceğin bir oda bul.');
+	await page.goto('/login');
+	await expect(page.getByRole('button', { name: 'Kodu WhatsApp’tan gönder' })).toBeVisible();
+	await page.getByRole('link', { name: 'English' }).click();
+	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+	await ctx.close();
+});

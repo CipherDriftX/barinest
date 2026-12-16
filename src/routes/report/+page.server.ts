@@ -19,7 +19,7 @@ export const load: PageServerLoad = async ({ url, locals }) => ({ ok: target(url
 
 export const actions: Actions = {
 	// Tap 1 opened this page; tap 2 is a reason button, which sends the report (D5: 2 taps).
-	default: async ({ url, locals, request }) => {
+	send: async ({ url, locals, request }) => {
 		const tg = target(url, locals.user);
 		const f = await request.formData();
 		if (!tg) return fail(404, { error: 'target' });

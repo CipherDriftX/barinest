@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import Badges from '#lib/components/Badges.svelte';
-	import CopyButton from '#lib/components/CopyButton.svelte';
 	import ListingCard from '#lib/components/ListingCard.svelte';
 	import { t, money, date, ago } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
@@ -42,6 +41,8 @@
 	{/if}
 	<meta name="twitter:card" content="summary_large_image" />
 	<link rel="canonical" href={url} />
+	<!-- The page ships no framework JS (csr = false); this is the only script: copy the link. -->
+	{@html `<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.lastChild.textContent=b.dataset.done})})</script>`}
 </svelte:head>
 
 <article class="listing">
@@ -168,7 +169,7 @@
 		<section class="section more">
 			<div class="row share">
 				<a class="btn secondary" href="https://wa.me/?text={encodeURIComponent(shareText)}" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />{t('common.share_whatsapp')}</a>
-				<CopyButton text={url} label={t('common.copy_link')} />
+				<button type="button" class="btn secondary" data-copy={url} data-done={t('common.copied')}><Icon name="copy" size={18} /><span>{t('common.copy_link')}</span></button>
 			</div>
 			<a class="link" href="/alerts?from={l.id}"><Icon name="bell" size={18} />{t('listing.alerts')}</a>
 			<a class="link" href="/post"><Icon name="door" size={18} />{t('listing.have_room')}</a>

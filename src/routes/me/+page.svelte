@@ -68,7 +68,7 @@
 						<option value="">{t('fact.unset')}</option>
 						{#each data.prompts as q (q)}<option value={q}>{t(`prompt.${q}` as Key)}</option>{/each}
 					</select>
-					<input name="answer_{i}" type="text" maxlength="140" value={pr(i).answer} aria-label={t('post.person_answer')} />
+					<input name="answer_{i}" type="text" maxlength="140" defaultValue={pr(i).answer} aria-label={t('post.person_answer')} />
 				</div>
 			{/each}
 		</fieldset>
@@ -78,17 +78,17 @@
 		<div class="two">
 			<div class="field">
 				<label for="budget_max">{t('me.budget')}</label>
-				<input id="budget_max" name="budget_max" type="number" inputmode="numeric" min="0" step="500" value={p?.budget_max ?? ''} />
+				<input id="budget_max" name="budget_max" type="number" inputmode="numeric" min="0" step="500" defaultValue={p?.budget_max ?? ''} />
 			</div>
 			<div class="field">
 				<label for="move_in">{t('me.move_in')}</label>
-				<input id="move_in" name="move_in" type="date" value={p?.move_in ?? ''} />
+				<input id="move_in" name="move_in" type="date" defaultValue={p?.move_in ?? ''} />
 			</div>
 		</div>
 		<fieldset class="field">
 			<legend>{t('me.ikamet_need')}</legend>
 			<div class="seg">
-				{#each ['yes', 'no', 'unsure'] as n (n)}<label class="choice"><input type="radio" name="ikamet_need" value={n} checked={p?.ikamet_need === n} />{t(`me.ikamet_${n}` as Key)}</label>{/each}
+				{#each ['yes', 'no', 'unsure'] as n (n)}<label class="choice"><input type="radio" name="ikamet_need" defaultValue={n} checked={p?.ikamet_need === n} />{t(`me.ikamet_${n}` as Key)}</label>{/each}
 			</div>
 		</fieldset>
 		<label class="choice"><input type="checkbox" name="women_only_pref" value="1" checked={p?.women_only_pref === 1} />{t('me.women_pref')}</label>
