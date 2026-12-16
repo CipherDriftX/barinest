@@ -40,6 +40,7 @@ WhatsApp groups (thousands of unread messages, agent spam) are where people read
 
 - Name: Hamkhooneh (Persian for "housemate"), stage 1 only.
 - Voice: plain, short sentences. Kind and calm, like a friend who has done this before. Never hype.
+- Look (Aryan, 2026-12-16, standing): proven patterns from apps students already use, not invented UI. Reference products: Airbnb (room page), Divar (the list as home), WhatsApp (inbox rows). "Steal like an artist, copy perfectly … something people use and it's perfectly working."
 
 ## Evidence on Hand
 
