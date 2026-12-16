@@ -716,5 +716,10 @@ export const tr: Record<Key, string> = {
 	// redesign v2
 
 	// redesign v2
-	'login.err_phone_tr': 'Şimdilik bir Türk (+90) numarasıyla giriş yap.'
+	'login.err_phone_tr': 'Şimdilik bir Türk (+90) numarasıyla giriş yap.',
+
+	// redesign v2
+	'login.phone_tg': 'Telefon numarası',
+	'login.send_tg': 'Kodu Telegram’dan gönder',
+	'login.code_sent_tg': '{phone} numarasına Telegram’dan 6 haneli bir kod gönderdik.'
 };

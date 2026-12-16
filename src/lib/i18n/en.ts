@@ -735,7 +735,12 @@ export const en = {
 	// redesign v2
 
 	// redesign v2
-	'login.err_phone_tr': 'For now, sign in with a Turkish (+90) number.'
+	'login.err_phone_tr': 'For now, sign in with a Turkish (+90) number.',
+
+	// redesign v2
+	'login.phone_tg': 'Phone number',
+	'login.send_tg': 'Send code on Telegram',
+	'login.code_sent_tg': 'We sent a 6-digit code to {phone} on Telegram.'
 } as const;
 
 export type Key = keyof typeof en;

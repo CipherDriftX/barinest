@@ -2,6 +2,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
 import { startLogin, verifyLogin, SESSION_DAYS } from '#lib/server/auth.ts';
 import { providerReady } from '#lib/server/notify.ts';
+import { gatewayReady } from '#lib/server/gateway.ts';
 
 // Only same-origin paths: '/\\evil.com' and '//evil.com' resolve to another origin and are refused.
 function safeNext(n: string | null): string {
@@ -16,7 +17,9 @@ function safeNext(n: string | null): string {
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	if (locals.user) redirect(303, safeNext(url.searchParams.get('next')));
-	return { next: safeNext(url.searchParams.get('next')), devCodes: !providerReady('whatsapp') };
+	// The page names the app the code really comes on (auth.ts startLogin makes the same choice).
+	const via = !providerReady('whatsapp') && gatewayReady() ? 'telegram' : 'whatsapp';
+	return { next: safeNext(url.searchParams.get('next')), devCodes: !providerReady('whatsapp') && !gatewayReady(), via };
 };
 
 export const actions: Actions = {
