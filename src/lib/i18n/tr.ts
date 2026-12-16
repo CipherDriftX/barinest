@@ -7,7 +7,7 @@ export const tr: Record<Key, string> = {
 	'skip': 'İçeriğe geç',
 	'lang.other': 'English',
 	'lang.other_code': 'en',
-	'nav.find': 'Ara',
+	'nav.find': 'Odalar',
 	'nav.post': 'İlan ver',
 	'nav.requests': 'İstekler',
 	'nav.me': 'Ben',
@@ -502,5 +502,46 @@ export const tr: Record<Key, string> = {
 	'ops.time_first': 'İlk isteğe kadar geçen saat (medyan)',
 	'ops.by_university': 'Üniversiteye göre ilanlar',
 	'ops.by_group': 'Gruba göre görüntülenme',
-	'ops.forbidden': 'Bu sayfa Hamkhooneh ekibi için.'
+	'ops.forbidden': 'Bu sayfa Hamkhooneh ekibi için.',
+
+	// redesign v2
+	'common.close': 'Kapat',
+	'rooms.h1': 'İstanbul’da odalar',
+	'rooms.lede': 'Her ilan, o adreste ikamet alıp alamayacağını söyler. Telefon numaraları, ikiniz de evet diyene kadar gizli kalır.',
+	'rooms.area': 'Bölge',
+	'rooms.area_any': 'Tüm İstanbul',
+	'rooms.max': 'En fazla kira',
+	'rooms.max_n': 'En fazla {n} TL',
+	'rooms.max_label': 'Aylık en fazla kira (TL)',
+	'rooms.filters': 'Filtreler',
+	'rooms.ikamet': 'Sadece ikamet alınabilen odalar',
+	'rooms.ikamet_sub': 'Sözleşmede adın ya da taahhütname',
+	'rooms.women': 'Sadece kadınlar',
+	'rooms.women_sub': 'Sadece kadınların istek gönderebildiği odalar',
+	'rooms.show': 'Odaları göster',
+	'rooms.clear': 'Filtreleri temizle',
+	'rooms.count': '{n} oda',
+	'rooms.count_one': '1 oda',
+	'rooms.month': '/ ay',
+	'rooms.none_h': 'Henüz oda yok',
+	'rooms.none_body': 'İlk odalar bu hafta öğrenci gruplarından gelecek. Paylaşacak bir odan mı var? İlan vermek bir dakika sürer.',
+	'rooms.post': 'Oda ilanı ver',
+	'rooms.guide': 'İkamet için ofisler ne istiyor',
+	'rooms.nofit_h': 'Hepsine uyan oda yok',
+	'rooms.nofit_body': 'Bunlar yakın',
+	'chip.lease': 'İkamet: sözleşmede adın',
+	'chip.taahhut': 'İkamet: taahhütname',
+	'chip.no': 'İkamet yok',
+
+	// redesign v2
+	'room.host': 'İlanı veren',
+	'room.safety': 'Odayı görüp kişiyle tanışmadan önce asla kapora ödeme.',
+	'room.safety_link': 'Güvende kalmak için',
+	'room.women_block': 'Bu odaya sadece kadınlar istek gönderebilir',
+	'room.other_rooms': 'Diğer odalara bak',
+	'room.manage': 'Odanı yönet',
+	'room.no_similar': 'Şu an benzer oda yok.',
+
+	// redesign v2
+	'room.free_from': '{date} itibarıyla boş'
 };

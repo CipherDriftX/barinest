@@ -6,7 +6,7 @@ export const en = {
 	'skip': 'Skip to content',
 	'lang.other': 'Türkçe',
 	'lang.other_code': 'tr',
-	'nav.find': 'Find',
+	'nav.find': 'Rooms',
 	'nav.post': 'Post',
 	'nav.requests': 'Requests',
 	'nav.me': 'Me',
@@ -521,7 +521,48 @@ export const en = {
 	'ops.time_first': 'Median hours to first request',
 	'ops.by_university': 'Listings by university',
 	'ops.by_group': 'Views by group',
-	'ops.forbidden': 'This page is for the Hamkhooneh team.'
+	'ops.forbidden': 'This page is for the Hamkhooneh team.',
+
+	// redesign v2
+	'common.close': 'Close',
+	'rooms.h1': 'Rooms in Istanbul',
+	'rooms.lede': 'Every room says if you can register your ikamet there. Phone numbers stay hidden until you both say yes.',
+	'rooms.area': 'Area',
+	'rooms.area_any': 'All of Istanbul',
+	'rooms.max': 'Max rent',
+	'rooms.max_n': 'Up to {n} TL',
+	'rooms.max_label': 'Max rent a month (TL)',
+	'rooms.filters': 'Filters',
+	'rooms.ikamet': 'Only rooms with ikamet',
+	'rooms.ikamet_sub': 'Your name on the lease, or a taahhütname',
+	'rooms.women': 'Women only',
+	'rooms.women_sub': 'Rooms only women can request',
+	'rooms.show': 'Show rooms',
+	'rooms.clear': 'Clear filters',
+	'rooms.count': '{n} rooms',
+	'rooms.count_one': '1 room',
+	'rooms.month': '/ month',
+	'rooms.none_h': 'No rooms yet',
+	'rooms.none_body': 'The first rooms come from the student groups this week. Have a room to share? Posting takes a minute.',
+	'rooms.post': 'Post a room',
+	'rooms.guide': 'What offices ask for ikamet',
+	'rooms.nofit_h': 'No room fits all of that',
+	'rooms.nofit_body': 'These come close',
+	'chip.lease': 'Ikamet: name on lease',
+	'chip.taahhut': 'Ikamet: taahhütname',
+	'chip.no': 'No ikamet',
+
+	// redesign v2
+	'room.host': 'Posted by',
+	'room.safety': 'Never pay a deposit before you see the room and meet the person.',
+	'room.safety_link': 'How to stay safe',
+	'room.women_block': 'Only women can request this room',
+	'room.other_rooms': 'See other rooms',
+	'room.manage': 'Manage your room',
+	'room.no_similar': 'No similar rooms right now.',
+
+	// redesign v2
+	'room.free_from': 'Free from {date}'
 } as const;
 
 export type Key = keyof typeof en;

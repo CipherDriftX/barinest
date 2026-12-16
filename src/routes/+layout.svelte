@@ -7,14 +7,19 @@
 
 	let { children, data }: LayoutProps = $props();
 	const tabs = [
-		{ href: '/find', key: 'nav.find', icon: 'search' },
+		{ href: '/', key: 'nav.find', icon: 'search' },
 		{ href: '/post', key: 'nav.post', icon: 'plus' },
 		{ href: '/requests', key: 'nav.requests', icon: 'inbox' },
 		{ href: '/me', key: 'nav.me', icon: 'user' }
 	] as const;
-	const current = (href: string) => page.url.pathname === href || page.url.pathname.startsWith(href + '/');
-	const switchHref = $derived(`${page.url.pathname}${page.url.search ? page.url.search + '&' : '?'}lang=${t('lang.other_code')}`);
-	const showNav = $derived(Boolean(data.me) && !page.url.pathname.startsWith('/ops'));
+	const path = $derived(page.url.pathname);
+	const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+	const switchHref = $derived(`${path}${page.url.search ? page.url.search + '&' : '?'}lang=${t('lang.other_code')}`);
+	// Pages opened from chat links stay bare: the room, its request sheet and login.
+	const chatLink = $derived(/^\/r\/[^/]+/.test(path) || path === '/login');
+	const showNav = $derived(!chatLink && !path.startsWith('/ops'));
+	// The room page draws its own bar over the photo.
+	const showTop = $derived(!/^\/r\/[^/]+\/?$/.test(path));
 </script>
 
 <svelte:head>
@@ -24,15 +29,17 @@
 
 <a class="skip" href="#main">{t('skip')}</a>
 <div class="shell" class:has-nav={showNav}>
-	<header class="top">
-		<div class="wrap" class:wide={page.url.pathname.startsWith('/ops')}>
-			<a class="brand" href="/" aria-label="Hamkhooneh">
-				<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--act)" /><path d="M8 15.5 16 9l8 6.5V24a1 1 0 0 1-1 1h-4.5v-5.5h-5V25H9a1 1 0 0 1-1-1z" fill="var(--card)" /></svg>
-				<span>Hamkhooneh</span>
-			</a>
-			<a class="lang" href={switchHref} hreflang={t('lang.other_code')} lang={t('lang.other_code')} data-sveltekit-reload>{t('lang.other')}</a>
-		</div>
-	</header>
+	{#if showTop}
+		<header class="top">
+			<div class="wrap" class:wide={path.startsWith('/ops')}>
+				<a class="brand" href="/" aria-label="Hamkhooneh">
+					<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)" /><path d="M8 15.5 16 9l8 6.5V24a1 1 0 0 1-1 1h-4.5v-5.5h-5V25H9a1 1 0 0 1-1-1z" fill="var(--bg)" /></svg>
+					<span>Hamkhooneh</span>
+				</a>
+				<a class="lang" href={switchHref} hreflang={t('lang.other_code')} lang={t('lang.other_code')} data-sveltekit-reload>{t('lang.other')}</a>
+			</div>
+		</header>
+	{/if}
 
 	<main id="main">
 		{@render children()}
@@ -43,7 +50,7 @@
 			{#each tabs as tab (tab.href)}
 				<a href={tab.href} aria-current={current(tab.href) ? 'page' : undefined}>
 					<span class="ic">
-						<Icon name={tab.icon} size={22} />
+						<Icon name={tab.icon} size={24} />
 						{#if tab.href === '/requests' && data.pending > 0}<span class="badge num" aria-label={String(data.pending)}>{data.pending}</span>{/if}
 					</span>
 					<span>{t(tab.key)}</span>
@@ -64,33 +71,39 @@
 		padding-bottom: 32px;
 	}
 	.has-nav main {
-		padding-bottom: calc(var(--nav-h) + 24px);
+		padding-bottom: calc(var(--nav-h) + 32px + env(safe-area-inset-bottom));
 	}
 	.top {
-		padding: 10px 0;
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		background: var(--bg);
 	}
 	.top .wrap {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		min-height: 44px;
+		height: 56px;
 	}
 	.brand {
 		display: inline-flex;
 		align-items: center;
-		gap: 9px;
+		gap: 10px;
 		text-decoration: none;
-		font: 800 1.15rem/1 var(--display);
-		letter-spacing: -0.02em;
+		font-weight: 700;
+		font-size: 1.125rem;
+		letter-spacing: -0.01em;
 		min-height: 44px;
 	}
 	.lang {
 		min-height: 44px;
 		display: inline-flex;
 		align-items: center;
-		padding: 0 4px;
+		padding: 0 2px;
 		font-weight: 600;
+		font-size: 0.9375rem;
 		color: var(--ink-2);
+		text-decoration: none;
 	}
 	.tabs {
 		position: fixed;
@@ -102,7 +115,7 @@
 		padding-bottom: env(safe-area-inset-bottom);
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		background: var(--card);
+		background: var(--bg);
 		border-top: 1px solid var(--line);
 	}
 	.tabs a {
@@ -110,14 +123,14 @@
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: 3px;
+		gap: 2px;
 		font-size: 0.75rem;
 		font-weight: 600;
-		color: var(--ink-3);
+		color: var(--ink-2);
 		text-decoration: none;
 	}
 	.tabs a[aria-current='page'] {
-		color: var(--act);
+		color: var(--accent);
 	}
 	.ic {
 		position: relative;
@@ -125,16 +138,16 @@
 	}
 	.badge {
 		position: absolute;
-		top: -6px;
-		right: -12px;
+		top: -4px;
+		right: -10px;
 		min-width: 18px;
 		height: 18px;
 		padding: 0 5px;
 		border-radius: 9px;
-		background: var(--act);
-		color: var(--act-ink);
-		font-size: 0.7rem;
-		font-weight: 800;
+		background: var(--accent);
+		color: var(--on-accent);
+		font-size: 0.6875rem;
+		font-weight: 700;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
