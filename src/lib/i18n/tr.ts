@@ -640,5 +640,19 @@ export const tr: Record<Key, string> = {
 	'kf.free': 'Boş',
 	'kf.min': 'En az kalış',
 	'kf.ik_more': 'Ofisler ne istiyor',
-	'room.women_full': 'Sadece kadınlar: sadece kadınlar istek gönderebilir'
+	'room.women_full': 'Sadece kadınlar: sadece kadınlar istek gönderebilir',
+
+	// redesign v2
+	'next.1': '{host} isteğini aldı',
+	'next.1_sub': 'Numaran hâlâ gizli.',
+	'next.2': '{host} kabul eder ya da reddeder',
+	'next.2_sub': 'Cevap verdiğinde sana WhatsApp’tan yazarız.',
+	'next.3': 'Cevap evetse, birbirinizin WhatsApp’ını alırsınız',
+	'next.3_sub': 'Sonra bir ziyaret ayarlarsınız. Odayı görmeden asla ödeme yapma.',
+	'sent.sent': 'Cevap bekleniyor',
+	'sent.seen': 'Görüldü, cevap bekleniyor',
+	'sent.accepted': 'Kabul edildi: WhatsApp’ı almak için aç',
+	'sent.declined': 'Reddedildi. Başka odalar açık.',
+	'sent.withdrawn': 'Geri çekildi',
+	'sent.filled': 'Oda doldu'
 };

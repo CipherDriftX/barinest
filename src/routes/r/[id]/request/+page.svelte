@@ -18,7 +18,12 @@
 		<section class="done" aria-live="polite">
 			<span class="tick"><Icon name="check" size={32} /></span>
 			<h1>{t('request.sent_h')}</h1>
-			<p class="muted">{t('request.sent_body', { host: l.host })}</p>
+			<ol class="steps">
+				<li class="done"><span class="dot"><Icon name="check" size={14} /></span><span><strong>{t('next.1', { host: l.host })}</strong><small>{t('next.1_sub')}</small></span></li>
+				<li><span class="dot">2</span><span><strong>{t('next.2', { host: l.host })}</strong><small>{t('next.2_sub')}</small></span></li>
+				<li><span class="dot">3</span><span><strong>{t('next.3')}</strong><small>{t('next.3_sub')}</small></span></li>
+			</ol>
+			<p class="muted small num">{t('request.left', { n: data.left, max: data.max })}</p>
 			<a class="btn primary block" href="/">{t('room.other_rooms')}</a>
 			<a class="btn block" href="/requests?tab=sent">{t('listing.see_request')}</a>
 		</section>
@@ -80,6 +85,38 @@
 	}
 	.done .muted {
 		margin-bottom: 12px;
+	}
+	.steps {
+		list-style: none;
+		margin: 8px 0;
+		padding: 0;
+		display: grid;
+		gap: 16px;
+	}
+	.steps li {
+		display: grid;
+		grid-template-columns: 28px 1fr;
+		gap: 12px;
+	}
+	.steps small {
+		display: block;
+		color: var(--ink-2);
+		font-size: 0.9375rem;
+		margin-top: 2px;
+	}
+	.dot {
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		background: var(--bg-2);
+		font-weight: 700;
+		font-size: 0.875rem;
+	}
+	.done .dot {
+		background: var(--ok);
+		color: #fff;
 	}
 	.tick {
 		width: 64px;

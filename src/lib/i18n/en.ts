@@ -659,7 +659,21 @@ export const en = {
 	'kf.free': 'Free from',
 	'kf.min': 'Min. stay',
 	'kf.ik_more': 'What offices ask for',
-	'room.women_full': 'Women only: only women can request it'
+	'room.women_full': 'Women only: only women can request it',
+
+	// redesign v2
+	'next.1': '{host} has your request',
+	'next.1_sub': 'Your number is still hidden.',
+	'next.2': '{host} accepts or declines',
+	'next.2_sub': 'We message you on WhatsApp when they answer.',
+	'next.3': 'If it’s a yes, you both get each other’s WhatsApp',
+	'next.3_sub': 'Then you arrange a visit. Never pay before you see the room.',
+	'sent.sent': 'Waiting for an answer',
+	'sent.seen': 'Seen, waiting for an answer',
+	'sent.accepted': 'Accepted: open to get their WhatsApp',
+	'sent.declined': 'Declined. Other rooms are open.',
+	'sent.withdrawn': 'Withdrawn',
+	'sent.filled': 'The room was filled'
 } as const;
 
 export type Key = keyof typeof en;
