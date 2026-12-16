@@ -25,6 +25,8 @@
 	const filled = $derived(l.status === 'filled');
 	const cap = (s: string) => s.slice(0, 1).toLocaleUpperCase(lang()) + s.slice(1);
 	const menBlocked = $derived(Boolean(l.women_only) && data.me && data.me.gender !== 'f');
+	// The host already has a row of their own; list only the other people living there.
+	const others = $derived(l.people.filter((p, i) => !(i === 0 && p.name.trim().toLowerCase() === l.host.first_name.trim().toLowerCase())));
 </script>
 
 <svelte:head>
@@ -98,7 +100,7 @@
 			</li>
 			<li>
 				<Icon name={l.women_only ? 'gender-female' : 'users'} size={24} />
-				<span>{l.women_only ? t('listing.women_only') : t('listing.mixed')}</span>
+				<span>{l.women_only ? t('listing.women_only') : t('room.anyone')}</span>
 			</li>
 			<li>
 				<Icon name="receipt" size={24} />
@@ -120,11 +122,11 @@
 		</section>
 		{#if l.note}<p class="note">{l.note}</p>{/if}
 
-		{#if l.people.length}
+		{#if others.length}
 			<section class="section">
 				<h2>{t('listing.who')}</h2>
 				<ul class="rows people">
-					{#each l.people as p, i (i)}
+					{#each others as p, i (i)}
 						<li><span class="avatar sm" aria-hidden="true">{p.name.slice(0, 1).toUpperCase()}</span><span><strong>{p.name}</strong>{#if p.university}<span class="muted">, {p.university}</span>{/if}</span></li>
 					{/each}
 				</ul>
