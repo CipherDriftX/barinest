@@ -1,0 +1,49 @@
+// Photos: auto-rotated, resized to WebP, location data stripped (sharp drops all metadata
+// unless asked to keep it; we never call withMetadata). One JPEG per listing for link previews,
+// because some chat apps don't render WebP previews.
+import sharp from 'sharp';
+import { mkdirSync, unlinkSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { dataDir, db } from './db.ts';
+import { shortId } from './ids.ts';
+
+export const MAX_BYTES = 12 * 1024 * 1024;
+const OK_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/avif'];
+
+export function uploadsDir(): string {
+	const d = join(dataDir(), 'uploads');
+	mkdirSync(d, { recursive: true });
+	return d;
+}
+
+export function validPhoto(f: unknown): f is File {
+	return f instanceof File && f.size > 0 && f.size <= MAX_BYTES && (OK_TYPES.includes(f.type) || f.type === '');
+}
+
+export async function processPhoto(buf: Buffer): Promise<{ base: string; w: number; h: number }> {
+	const base = shortId(12);
+	const dir = uploadsDir();
+	const img = sharp(buf, { failOn: 'error' }).rotate();
+	const big = await img.clone().resize({ width: 1280, height: 1280, fit: 'inside', withoutEnlargement: true }).webp({ quality: 72 }).toFile(join(dir, `${base}.webp`));
+	await img.clone().resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true }).webp({ quality: 68 }).toFile(join(dir, `${base}-s.webp`));
+	return { base, w: big.width, h: big.height };
+}
+
+export async function makePreview(base: string): Promise<void> {
+	const dir = uploadsDir();
+	await sharp(join(dir, `${base}.webp`)).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 78, mozjpeg: true }).toFile(join(dir, `${base}-og.jpg`));
+}
+
+export async function addListingPhotos(listingId: string, files: File[]): Promise<void> {
+	let idx = 0;
+	for (const f of files) {
+		const { base, w, h } = await processPhoto(Buffer.from(await f.arrayBuffer()));
+		if (idx === 0) await makePreview(base);
+		db().prepare('INSERT INTO photos (id, listing_id, idx, file, w, h) VALUES (?, ?, ?, ?, ?, ?)').run(shortId(10), listingId, idx++, base, w, h);
+	}
+}
+
+export function deleteFile(name: string): void {
+	const p = join(uploadsDir(), name);
+	if (existsSync(p)) unlinkSync(p);
+}
