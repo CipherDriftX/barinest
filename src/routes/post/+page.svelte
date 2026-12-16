@@ -10,7 +10,7 @@
 	const num = (s: string) => Number(s.replace(/\D/g, '')) || 0;
 </script>
 
-<svelte:head><title>{t('post.h1_room')} · Hamkhooneh</title></svelte:head>
+<svelte:head><title>{t('post.h1_room')} · BARINEST</title></svelte:head>
 
 <div class="wrap wide page">
 	<div class="cols">

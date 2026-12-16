@@ -25,7 +25,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('me.h1')} · Hamkhooneh</title></svelte:head>
+<svelte:head><title>{t('me.h1')} · BARINEST</title></svelte:head>
 
 <div class="wrap page">
 	<h1>{t('me.h1')}</h1>

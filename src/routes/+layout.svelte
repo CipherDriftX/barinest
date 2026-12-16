@@ -32,9 +32,9 @@
 <div class="shell" class:has-nav={showNav}>
 	<header class="top" class:on-room={roomPage}>
 		<div class="wrap wide">
-			<a class="brand" href="/" aria-label="Hamkhooneh">
+			<a class="brand" href="/" aria-label="BARINEST">
 				<img src="/logo/mark.svg" alt="" width="32" height="32" />
-				<span>Hamkhooneh</span>
+				<span class="word">BARINEST</span>
 			</a>
 			<nav class="desk" aria-label={t('nav.main')}>
 				<a href="/" aria-current={current('/') ? 'page' : undefined}>{t('nav.find')}</a>
@@ -56,7 +56,7 @@
 
 	<footer class="foot">
 		<div class="wrap wide">
-			<p><strong>Hamkhooneh</strong>{' · '}{t('foot.line')}</p>
+			<p><strong>BARINEST</strong>{' · '}{t('foot.line')}</p>
 			<p class="links"><a href="/ikamet">{t('me.guide_ikamet')}</a><a href="/safety">{t('me.guide_safety')}</a><a href="/post">{t('rooms.post')}</a></p>
 		</div>
 		<div class="wrap wide credits">
@@ -103,6 +103,10 @@
 		align-items: center;
 		gap: 24px;
 		height: 56px;
+	}
+	.word {
+		letter-spacing: 0.08em;
+		font-size: 1rem;
 	}
 	.brand {
 		display: inline-flex;

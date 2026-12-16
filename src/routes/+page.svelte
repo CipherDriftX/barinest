@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import ListingCard from '#lib/components/ListingCard.svelte';
+	import { page } from '$app/state';
 	import { t, money } from '#lib/t.ts';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
@@ -13,6 +14,11 @@
 	<title>{t('meta.title')}</title>
 	<meta property="og:title" content={t('meta.title')} />
 	<meta property="og:description" content={t('meta.description')} />
+	<meta property="og:site_name" content="BARINEST" />
+	<meta property="og:image" content="{page.url.origin}/og-default.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <div class="wrap wide page">
@@ -59,6 +65,15 @@
 				<button class="btn primary block">{t('rooms.show')}</button>
 				{#if data.active}<a class="link" href="/">{t('rooms.clear')}</a>{/if}
 			</form>
+			<section class="how" aria-labelledby="how-h">
+				<h2 id="how-h">{t('how.h')}</h2>
+				<ol>
+					<li><span class="n">1</span>{t('how.1')}</li>
+					<li><span class="n">2</span>{t('how.2')}</li>
+					<li><span class="n">3</span>{t('how.3')}</li>
+				</ol>
+				<a class="link" href="/ikamet">{t('rooms.guide')}</a>
+			</section>
 		</aside>
 	{/if}
 	<div class="results">
@@ -292,6 +307,41 @@
 		}
 		.rail-form h2 {
 			font-size: 1rem;
+		}
+		.how {
+			margin-top: 16px;
+			padding: 20px;
+			border-radius: var(--r-photo);
+			background: var(--bg-2);
+		}
+		.how h2 {
+			font-size: 1rem;
+			margin-bottom: 12px;
+		}
+		.how ol {
+			list-style: none;
+			margin: 0 0 6px;
+			padding: 0;
+			display: grid;
+			gap: 10px;
+		}
+		.how li {
+			display: grid;
+			grid-template-columns: 24px 1fr;
+			gap: 10px;
+			font-size: 0.9375rem;
+			line-height: 1.4;
+		}
+		.how .n {
+			width: 24px;
+			height: 24px;
+			border-radius: 50%;
+			background: var(--accent);
+			color: var(--on-accent);
+			display: grid;
+			place-items: center;
+			font-size: 0.75rem;
+			font-weight: 700;
 		}
 		.rail-form .rows {
 			border-top: 1px solid var(--line);

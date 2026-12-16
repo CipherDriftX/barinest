@@ -9,7 +9,7 @@ The pomegranate theme, light only. The layout patterns stay the ones students al
 ## Brand
 
 - Mark: `static/logo/mark.svg` (red fruit with a white highlight), `tile.svg` (white fruit on a red tile, also `favicon.svg`), `tile-512.png` and `apple-touch-icon.png`. Drawn from Aryan's image; the red is sampled from it.
-- The mark sits at 32 px next to "Hamkhooneh" in 700 type. No tagline.
+- The mark sits at 32 px next to the wordmark "BARINEST" (700, letter-spacing 0.08em). The tagline "Find your place. Make it home." sits in the footer and on the share image (`static/og-default.jpg`, 1200 x 630, skyline photo on the right).
 
 ## Palette
 

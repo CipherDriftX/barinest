@@ -2,8 +2,8 @@
 import type { Key } from './en.ts';
 
 export const tr: Record<Key, string> = {
-	'meta.title': 'Hamkhooneh: İstanbul’da öğrenciler için oda',
-	'meta.description': 'İstanbul’da öğrenciler için oda ve ev arkadaşı. Her ilan, o adreste ikamet alıp alamayacağını söyler. İkiniz de kabul edene kadar numaralar gizli kalır.',
+	'meta.title': 'BARINEST: İstanbul’da öğrenciler ve yeni gelenler için odalar',
+	'meta.description': 'Yerini bul. Yuvan yap. İstanbul’da her ilanın ikamet alınıp alınamayacağını söylediği, numaraların iki taraf da evet diyene kadar gizli kaldığı odalar.',
 	'skip': 'İçeriğe geç',
 	'lang.other': 'English',
 	'lang.other_code': 'en',
@@ -238,8 +238,8 @@ export const tr: Record<Key, string> = {
 	'match.h1': 'Eşleştiniz',
 	'match.you_and': 'Sen ve {name}',
 	'match.whatsapp': '{name} ile WhatsApp’ta yazış',
-	'match.wa_text_host': 'Merhaba {name}, ben Hamkhooneh’den {me}. {district} bölgesindeki odam için isteğini kabul ettim. Ne zaman görmeye gelebilirsin?',
-	'match.wa_text_seeker': 'Merhaba {name}, ben Hamkhooneh’den {me}. {district} bölgesindeki oda için isteğimi kabul ettiğin için teşekkürler. Ne zaman görmeye gelebilirim?',
+	'match.wa_text_host': 'Merhaba {name}, ben BARINEST’ten {me}. {district} bölgesindeki odam için isteğini kabul ettim. Odayı ne zaman görmeye gelebilirsin?',
+	'match.wa_text_seeker': 'Merhaba {name}, ben BARINEST’ten {me}. {district} bölgesindeki oda için isteğimi kabul ettiğin için teşekkürler. Odayı ne zaman görmeye gelebilirim?',
 	'match.address': 'Adres',
 	'match.safety_h': 'Para ödemeden önce',
 	'match.safety_1': 'Odayı yüz yüze görmeden ve insanlarla tanışmadan asla kapora ödeme.',
@@ -366,7 +366,7 @@ export const tr: Record<Key, string> = {
 	'find.miss.move_by': 'daha geç boşalıyor',
 	'find.miss.ikamet': 'ikamet yok',
 	'find.miss.women_only': 'karma',
-	'find.seeker_post': 'İstanbul’da{near} aylık en fazla {budget} TL’ye oda arıyorum{from}. İkamet bilgili odalar: aşağıdaki Hamkhooneh bağlantısı.',
+	'find.seeker_post': 'İstanbul’da{near} aylık en fazla {budget} TL’ye oda arıyorum{from}. İkamet bilgili odalar: aşağıdaki BARINEST bağlantısı.',
 	'find.seeker_near': ' {place} yakınında',
 	'find.seeker_from': ', {date} itibarıyla',
 
@@ -469,7 +469,7 @@ export const tr: Record<Key, string> = {
 	'found.submit': 'Tamam',
 	'found.thanks_h': 'Yeni evinde bol şans.',
 	'found.thanks_body': 'Hâlâ arayan birini tanıyor musun? Bağlantıyı gönder.',
-	'found.share_text': 'Odamı Hamkhooneh’de buldum. İstanbul’da öğrenciler için odalar, ikamet bilgisiyle:',
+	'found.share_text': 'Odamı BARINEST’te buldum. İstanbul’da ikamet bilgili odalar:',
 
 	'ops.h1': 'Operatör paneli',
 	'ops.queue': 'Paylaşım sırası',
@@ -502,12 +502,12 @@ export const tr: Record<Key, string> = {
 	'ops.time_first': 'İlk isteğe kadar geçen saat (medyan)',
 	'ops.by_university': 'Üniversiteye göre ilanlar',
 	'ops.by_group': 'Gruba göre görüntülenme',
-	'ops.forbidden': 'Bu sayfa Hamkhooneh ekibi için.',
+	'ops.forbidden': 'Bu sayfa BARINEST ekibi için.',
 
 	// redesign v2
 	'common.close': 'Kapat',
 	'rooms.h1': 'İstanbul’da odalar',
-	'rooms.lede': 'Her ilan, o adreste ikamet alıp alamayacağını söyler. Telefon numaraları, ikiniz de evet diyene kadar gizli kalır.',
+	'rooms.lede': 'İstanbul’a yeni gelen öğrenciler ve herkes için. Her oda, orada ikamet alıp alamayacağını söyler; numaralar ikiniz de evet diyene kadar gizli kalır.',
 	'rooms.area': 'Bölge',
 	'rooms.area_any': 'Tüm İstanbul',
 	'rooms.max': 'En fazla kira',
@@ -606,7 +606,7 @@ export const tr: Record<Key, string> = {
 	'room.anyone': 'Kadın ve erkek herkes istek gönderebilir',
 
 	// redesign v2
-	'foot.line': 'İstanbul’da öğrenciler için odalar. Ücretsiz ve emlakçısız.',
+	'foot.line': 'Yerini bul. Yuvan yap.',
 
 	// redesign v2
 	'room.book': 'Fiyat ve istek',
@@ -672,5 +672,11 @@ export const tr: Record<Key, string> = {
 	'login.side_h': 'Güvenliği nasıl sağlıyoruz',
 	'login.side_1': 'İkiniz de evet diyene kadar numaran gizli kalır.',
 	'login.side_2': 'Kadınlara özel odalara sadece kadınlar istek gönderebilir.',
-	'login.side_3': 'Herkesi iki dokunuşla bildir. Her bildirimi okuyoruz.'
+	'login.side_3': 'Herkesi iki dokunuşla bildir. Her bildirimi okuyoruz.',
+
+	// redesign v2
+	'how.h': 'BARINEST nasıl çalışır',
+	'how.1': 'İkamete evet diyen bir oda seç.',
+	'how.2': 'Kısa bir istek gönder. Numaran gizli kalır.',
+	'how.3': 'İkiniz de evet derseniz, birbirinizin WhatsApp’ını alırsınız.'
 };

@@ -14,7 +14,7 @@
 	const chip = (s: string) => (s === 'accepted' ? 'ok' : s === 'declined' || s === 'filled' || s === 'withdrawn' ? 'no' : 'new');
 </script>
 
-<svelte:head><title>{t('requests.h1')} · Hamkhooneh</title></svelte:head>
+<svelte:head><title>{t('requests.h1')} · BARINEST</title></svelte:head>
 
 <div class="wrap page">
 	<h1>{t('requests.h1')}</h1>

@@ -11,7 +11,7 @@
 	const blocked = $derived(form?.error ?? data.blocked);
 </script>
 
-<svelte:head><title>{t('request.h1', { name: l.host })} · Hamkhooneh</title></svelte:head>
+<svelte:head><title>{t('request.h1', { name: l.host })} · BARINEST</title></svelte:head>
 
 <div class="wrap page">
 	{#if form?.sent}

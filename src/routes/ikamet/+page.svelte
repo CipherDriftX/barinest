@@ -5,7 +5,7 @@
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head><title>{t('guide.h1')} · Hamkhooneh</title></svelte:head>
+<svelte:head><title>{t('guide.h1')} · BARINEST</title></svelte:head>
 
 <div class="wrap stack page">
 	<h1>{t('guide.h1')}</h1>
