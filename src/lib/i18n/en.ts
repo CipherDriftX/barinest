@@ -673,7 +673,12 @@ export const en = {
 	'sent.accepted': 'Accepted: open to get their WhatsApp',
 	'sent.declined': 'Declined. Other rooms are open.',
 	'sent.withdrawn': 'Withdrawn',
-	'sent.filled': 'The room was filled'
+	'sent.filled': 'The room was filled',
+
+	// redesign v2
+	'post.preview': 'How seekers will see it',
+	'post.preview_area': 'Room in your area',
+	'post.preview_ik': 'Ikamet: choose below'
 } as const;
 
 export type Key = keyof typeof en;
