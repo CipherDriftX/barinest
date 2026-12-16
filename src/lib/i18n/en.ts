@@ -647,7 +647,19 @@ export const en = {
 	'card.free': 'Free from {date}',
 	'card.req_one': '1 request',
 	'card.req_n': '{n} requests',
-	'rooms.summary': '{n} rooms · {ik} with ikamet · {w} women only'
+	'rooms.summary': '{n} rooms · {ik} with ikamet · {w} women only',
+
+	// redesign v2
+	'kf.rent': 'Rent / month',
+	'kf.bills': 'Bills',
+	'kf.included': 'Included',
+	'kf.extra': 'Extra',
+	'kf.deposit': 'Deposit',
+	'kf.none': 'None',
+	'kf.free': 'Free from',
+	'kf.min': 'Min. stay',
+	'kf.ik_more': 'What offices ask for',
+	'room.women_full': 'Women only: only women can request it'
 } as const;
 
 export type Key = keyof typeof en;

@@ -628,5 +628,17 @@ export const tr: Record<Key, string> = {
 	'card.free': '{date} itibarıyla boş',
 	'card.req_one': '1 istek',
 	'card.req_n': '{n} istek',
-	'rooms.summary': '{n} oda · {ik} ikametli · {w} sadece kadınlar'
+	'rooms.summary': '{n} oda · {ik} ikametli · {w} sadece kadınlar',
+
+	// redesign v2
+	'kf.rent': 'Kira / ay',
+	'kf.bills': 'Faturalar',
+	'kf.included': 'Dahil',
+	'kf.extra': 'Ayrı',
+	'kf.deposit': 'Depozito',
+	'kf.none': 'Yok',
+	'kf.free': 'Boş',
+	'kf.min': 'En az kalış',
+	'kf.ik_more': 'Ofisler ne istiyor',
+	'room.women_full': 'Sadece kadınlar: sadece kadınlar istek gönderebilir'
 };

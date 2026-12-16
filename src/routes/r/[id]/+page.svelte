@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import ListingCard from '#lib/components/ListingCard.svelte';
-	import { t, money, date, ago, lang } from '#lib/t.ts';
+	import { t, money, date, ago } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
 
@@ -12,10 +12,6 @@
 	const url = $derived(`${data.origin}/r/${l.id}`);
 	const title = $derived(t('listing.room_in', { district: l.district }));
 	const ik = $derived(l.ikamet ?? 'no');
-	const bills = $derived(
-		l.bills_mode === 'included' ? t('listing.bills_included') : l.bills_est ? t('listing.bills_about', { n: money(l.bills_est) }) : t('listing.bills_unknown')
-	);
-	const deposit = $derived(l.deposit === null ? null : l.deposit === 0 ? t('listing.no_deposit') : t('listing.deposit', { n: money(l.deposit) }));
 	const ogDesc = $derived(
 		[`${money(l.rent_share)} TL ${t('common.per_month')}`, l.women_only ? t('listing.women_only') : null, `${t('ikamet.label')}: ${t(`ikamet.${ik}`)}`, t('listing.from', { date: date(l.move_in) })]
 			.filter(Boolean)
@@ -23,7 +19,6 @@
 	);
 	const shareText = $derived(`${title} · ${money(l.rent_share)} TL\n${url}`);
 	const filled = $derived(l.status === 'filled');
-	const cap = (s: string) => s.slice(0, 1).toLocaleUpperCase(lang()) + s.slice(1);
 	const menBlocked = $derived(Boolean(l.women_only) && data.me && data.me.gender !== 'f');
 	// The host already has a row of their own; list only the other people living there.
 	const others = $derived(l.people.filter((p, i) => !(i === 0 && p.name.trim().toLowerCase() === l.host.first_name.trim().toLowerCase())));
@@ -91,22 +86,28 @@
 			{/if}
 		</header>
 
-		<ul class="facts section">
-			<li class="ik {ik}">
-				<Icon name="file-certificate" size={24} />
-				<span><strong>{t(`ikamet.${ik}`)}</strong><small>{t(`ikamet.${ik}_help` as Key)}</small></span>
-			</li>
+		<!-- The numbers a seeker compares, side by side. Only what the host gave. -->
+		<dl class="keyfacts">
+			<div><dt>{t('kf.rent')}</dt><dd class="num">{money(l.rent_share)} TL</dd></div>
+			<div><dt>{t('kf.bills')}</dt><dd>{l.bills_mode === 'included' ? t('kf.included') : l.bills_est ? `~${money(l.bills_est)} TL` : t('kf.extra')}</dd></div>
+			{#if l.deposit !== null}<div><dt>{t('kf.deposit')}</dt><dd class="num">{l.deposit === 0 ? t('kf.none') : `${money(l.deposit)} TL`}</dd></div>{/if}
+			<div><dt>{t('kf.free')}</dt><dd>{date(l.move_in, { day: 'numeric', month: 'short' })}</dd></div>
+			{#if l.min_stay_months}<div><dt>{t('kf.min')}</dt><dd>{l.min_stay_months === 1 ? t('common.month') : t('common.months', { n: l.min_stay_months })}</dd></div>{/if}
+		</dl>
+
+		<section class="ikpanel {ik}" aria-label={t('ikamet.label')}>
+			<Icon name="file-certificate" size={24} />
+			<div>
+				<p class="ik-k">{t('ikamet.label')}</p>
+				<p class="ik-a">{t(`ikamet.${ik}`)}</p>
+				<p class="ik-h">{t(`ikamet.${ik}_help` as Key)} <a href="/ikamet">{t('kf.ik_more')}</a></p>
+			</div>
+		</section>
+
+		<ul class="facts plain-facts">
 			<li>
-				<Icon name="calendar" size={24} />
-				<span>{t('room.free_from', { date: date(l.move_in, { day: 'numeric', month: 'long' }) })}{#if l.min_stay_months}<small>{cap(t('listing.min_stay', { n: l.min_stay_months === 1 ? t('common.month') : t('common.months', { n: l.min_stay_months }) }))}</small>{/if}</span>
-			</li>
-			<li>
-				<Icon name={l.women_only ? 'gender-female' : 'users'} size={24} />
-				<span>{l.women_only ? t('listing.women_only') : t('room.anyone')}</span>
-			</li>
-			<li>
-				<Icon name="receipt" size={24} />
-				<span>{cap(bills)}{#if deposit}<small>{cap(deposit)}</small>{/if}</span>
+				<Icon name={l.women_only ? 'gender-female' : 'users'} size={22} />
+				<span>{l.women_only ? t('room.women_full') : t('room.anyone')}</span>
 			</li>
 		</ul>
 		{#if l.closed_area}<p class="notice"><Icon name="alert-triangle" size={18} /><span>{t('listing.closed_area')}</span></p>{/if}
@@ -259,14 +260,75 @@
 	.facts.section {
 		padding: 20px 0;
 	}
-	.ik strong {
-		font-weight: 600;
+	.keyfacts {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1px;
+		margin: 0;
+		border: 1px solid var(--line);
+		border-radius: var(--r-photo);
+		overflow: hidden;
+		background: var(--line);
 	}
-	.ik.lease > :global(svg) {
+	.keyfacts > div {
+		background: var(--bg);
+		padding: 12px 14px;
+	}
+	.keyfacts > div:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+	.keyfacts dt {
+		font-size: 0.8125rem;
+		color: var(--ink-2);
+	}
+	.keyfacts dd {
+		margin: 2px 0 0;
+		font-weight: 700;
+		font-size: 1.0625rem;
+	}
+	.ikpanel {
+		display: flex;
+		gap: 12px;
+		margin-top: 16px;
+		padding: 16px;
+		border-radius: var(--r-photo);
+		background: var(--no-bg);
+	}
+	.ikpanel > :global(svg) {
+		flex: none;
+		margin-top: 2px;
+	}
+	.ikpanel.lease {
+		background: var(--ok-bg);
+	}
+	.ikpanel.lease > :global(svg),
+	.ikpanel.lease .ik-k {
 		color: var(--ok);
 	}
-	.ik.taahhut > :global(svg) {
+	.ikpanel.taahhut {
+		background: var(--mid-bg);
+	}
+	.ikpanel.taahhut > :global(svg),
+	.ikpanel.taahhut .ik-k {
 		color: var(--mid);
+	}
+	.ik-k {
+		font-size: 0.8125rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+	}
+	.ik-a {
+		font-weight: 700;
+		font-size: 1.0625rem;
+		margin-top: 2px;
+	}
+	.ik-h {
+		font-size: 0.9375rem;
+		color: var(--ink-2);
+		margin-top: 4px;
+	}
+	.plain-facts {
+		padding: 18px 0 20px;
 	}
 	.host {
 		display: flex;
@@ -427,6 +489,12 @@
 		}
 		.head h1 {
 			font-size: 1.75rem;
+		}
+		.keyfacts {
+			grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+		}
+		.keyfacts > div:last-child:nth-child(odd) {
+			grid-column: auto;
 		}
 		.book {
 			position: sticky;

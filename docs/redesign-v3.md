@@ -72,4 +72,5 @@ No violet, no cream ground, no gradients standing in for design.
 
 - 2026-12-16 16:40: plan written.
 - Step 1 done (PR "pomegranate theme"): `static/logo/mark.svg`, `tile.svg`, `tile-512.png`, `favicon.svg`, `apple-touch-icon.png`; tokens in `src/app.css`; dark mode removed. 
-- Step 2 done (PR "dense cards"): room card shows price, bills and deposit, neighbourhood and university, free-from, the ikamet chip, women-only flag on the photo, photo count, host with check, open requests; the home has a real summary line and a sticky filter rail on desktop. Next: step 3, the room page key-facts strip.
+- Step 2 done (PR "dense cards"): room card shows price, bills and deposit, neighbourhood and university, free-from, the ikamet chip, women-only flag on the photo, photo count, host with check, open requests; the home has a real summary line and a sticky filter rail on desktop. 
+- Step 3 done (PR "room key facts"): a key-facts grid (rent, bills, deposit, free from, minimum stay; only what was given), the ikamet answer as a tinted panel with a link to the guide. Next: step 4, a live preview card on Post; step 5, the request-sent next steps and status lines; step 6, the review and DESIGN.md.
