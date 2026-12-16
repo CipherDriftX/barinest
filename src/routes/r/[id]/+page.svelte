@@ -22,7 +22,7 @@
 	);
 	const shareText = $derived(`${title} · ${money(l.rent_share)} TL\n${url}`);
 	const filled = $derived(l.status === 'filled');
-	const factKeys = ['smoking', 'quiet', 'clean', 'guests', 'food'] as const;
+	const factKeys = $derived((['smoking', 'quiet', 'clean', 'guests', 'food'] as const).filter((k) => l.facts[k]));
 </script>
 
 <svelte:head>
@@ -79,7 +79,7 @@
 			<p class="money-line">{bills} · {deposit}</p>
 			<ul class="key">
 				{#if l.university}
-					<li><Icon name="train" size={18} /><span>{l.commute_min ? t('listing.commute', { min: l.commute_min, uni: l.university }) : t('listing.near_uni', { uni: l.university })}{#if l.commute_min}<small> ({t('listing.commute_note')})</small>{/if}</span></li>
+					<li><Icon name="train" size={18} /><span>{l.commute_min ? t('listing.commute', { min: l.commute_min, uni: l.university }) : t('listing.near_uni', { uni: l.university })}{#if l.commute_min}{' '}<small>({t('listing.commute_note')})</small>{/if}</span></li>
 				{/if}
 				<li><Icon name="calendar" size={18} /><span>{t('listing.from', { date: date(l.move_in, { day: 'numeric', month: 'long' }) })}{#if l.min_stay_months}, {t('listing.min_stay', { n: l.min_stay_months === 1 ? t('common.month') : t('common.months', { n: l.min_stay_months }) })}{/if}</span></li>
 				<li><Icon name="users" size={18} /><span>{l.women_only ? t('listing.women_only') : t('listing.mixed')}{#if l.verified_women_only}. {t('listing.verified_women_only')}{/if}</span></li>
@@ -95,7 +95,7 @@
 				<p class="ans">{t('ikamet.team')}</p>
 				<p class="help">{t('listing.how_team_1')}</p>
 			{/if}
-			{#if l.closed_area}<div class="notice"><Icon name="alert-triangle" />{t('listing.closed_area')}</div>{/if}
+			{#if l.closed_area}<p class="closed"><Icon name="alert-triangle" size={18} />{t('listing.closed_area')}</p>{/if}
 		</section>
 
 		{#if data.fit.length}
@@ -121,15 +121,17 @@
 			</section>
 		{/if}
 
-		<section class="section">
-			<h2>{t('listing.house')}</h2>
-			<dl class="facts">
-				{#each factKeys as k (k)}
-					<dt>{t(`fact.${k}` as Key)}</dt>
-					<dd>{l.facts[k] ? t(`fact.${k}.${l.facts[k]}` as Key) : t('fact.unset')}</dd>
-				{/each}
-			</dl>
-		</section>
+		{#if factKeys.length}
+			<section class="section">
+				<h2>{t('listing.house')}</h2>
+				<dl class="facts">
+					{#each factKeys as k (k)}
+						<dt>{t(`fact.${k}` as Key)}</dt>
+						<dd>{t(`fact.${k}.${l.facts[k]}` as Key)}</dd>
+					{/each}
+				</dl>
+			</section>
+		{/if}
 
 		{#if l.note}
 			<section class="section">
@@ -217,6 +219,7 @@
 	}
 	figure img {
 		width: 100%;
+		height: auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 		border-radius: var(--r-l);
@@ -250,6 +253,8 @@
 		gap: 6px;
 	}
 	.rent .num {
+		font-variant-numeric: lining-nums proportional-nums;
+		font-feature-settings: normal;
 		font-size: clamp(2.6rem, 13vw, 3.4rem);
 		font-weight: 850;
 		letter-spacing: -0.03em;
@@ -303,9 +308,7 @@
 		display: flex;
 		align-items: center;
 		gap: 8px;
-		font-size: 0.85rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		font-size: 1rem;
 		color: var(--ink-2);
 	}
 	.ans {
@@ -314,6 +317,16 @@
 	.help {
 		color: var(--ink-2);
 		font-size: 0.95rem;
+	}
+	.closed {
+		display: flex;
+		gap: 8px;
+		font-weight: 600;
+		color: var(--warn-ink);
+	}
+	.closed :global(svg) {
+		flex: none;
+		margin-top: 2px;
 	}
 	.fit {
 		margin: 0 0 14px;

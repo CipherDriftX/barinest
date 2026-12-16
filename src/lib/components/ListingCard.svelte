@@ -30,7 +30,7 @@
 	<div class="body">
 		<p class="rent"><span class="num">{money(l.rent_share)} TL</span> <span class="muted small">{l.kind === 'room' ? t('listing.your_share') : t('listing.budget_each')}</span></p>
 		<p class="where">
-			{l.kind === 'room' ? t('listing.room_in', { district: l.district }) : t('listing.team_in', { n: l.team_size ?? 2, district: l.district })}{#if l.university}<span class="muted"> · {l.commute_min ? t('listing.commute', { min: l.commute_min, uni: l.university }) : t('listing.near_uni', { uni: l.university })}</span>{/if}
+			{l.kind === 'room' ? t('listing.room_in', { district: l.district }) : t('listing.team_in', { n: l.team_size ?? 2, district: l.district })}{#if l.university}<span class="muted">{' · '}{l.commute_min ? t('listing.commute', { min: l.commute_min, uni: l.university }) : t('listing.near_uni', { uni: l.university })}</span>{/if}
 		</p>
 		<div class="row tags">
 			{#if l.kind === 'room' && l.ikamet}
@@ -59,6 +59,7 @@
 	img,
 	.ph {
 		width: 100%;
+		height: auto;
 		aspect-ratio: 16 / 10;
 		object-fit: cover;
 		background: var(--paper-2);
@@ -75,6 +76,8 @@
 		gap: 8px;
 	}
 	.rent .num {
+		font-variant-numeric: lining-nums proportional-nums;
+		font-feature-settings: normal;
 		font-size: 1.5rem;
 		font-weight: 800;
 	}
