@@ -619,5 +619,14 @@ export const tr: Record<Key, string> = {
 	'post.how_2_sub': 'Her istek kısa bir mesajla gelir. Numaran gizli kalır.',
 	'post.how_3': 'Beğendiğini kabul edersin',
 	'post.how_3_sub': 'Ancak o zaman birbirinizin WhatsApp’ını alırsınız.',
-	'post.how_free': 'Ücretsiz. Emlakçı yok, ücret yok.'
+	'post.how_free': 'Ücretsiz. Emlakçı yok, ücret yok.',
+
+	// redesign v2
+	'card.bills_in': 'Faturalar dahil',
+	'card.bills_plus': '+ yaklaşık {n} TL fatura',
+	'card.deposit': 'depozito {n} TL',
+	'card.free': '{date} itibarıyla boş',
+	'card.req_one': '1 istek',
+	'card.req_n': '{n} istek',
+	'rooms.summary': '{n} oda · {ik} ikametli · {w} sadece kadınlar'
 };

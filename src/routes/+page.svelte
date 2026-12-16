@@ -35,8 +35,22 @@
 		</div>
 	{/if}
 
+	<div class="layout">
+	{#if data.total > 0}
+		<aside class="rail" aria-label={t('rooms.filters')}>
+			<form method="GET" action="/" class="rail-form">
+				<h2>{t('rooms.filters')}</h2>
+				{@render fields('r')}
+				<button class="btn primary block">{t('rooms.show')}</button>
+				{#if data.active}<a class="link" href="/">{t('rooms.clear')}</a>{/if}
+			</form>
+		</aside>
+	{/if}
+	<div class="results">
 	{#if data.fits.length}
-		<p class="count muted small" aria-live="polite">{data.fits.length === 1 ? t('rooms.count_one') : t('rooms.count', { n: data.fits.length })}</p>
+		<p class="count" aria-live="polite">
+			{#if data.active === 0}{t('rooms.summary', { n: data.total, ik: data.summary.ikamet, w: data.summary.women })}{:else}{data.fits.length === 1 ? t('rooms.count_one') : t('rooms.count', { n: data.fits.length })}{/if}
+		</p>
 		<ul class="list">
 			{#each data.fits as l, i (l.id)}<li><ListingCard {l} eager={i === 0} /></li>{/each}
 		</ul>
@@ -60,7 +74,37 @@
 			</ul>
 		{/if}
 	{/if}
+	</div>
+	</div>
 </div>
+
+{#snippet fields(p: string)}
+	<div class="field">
+		<label for="{p}-area">{t('rooms.area')}</label>
+		<select id="{p}-area" name="near" value={f.district ? 'd:' + f.district : ''}>
+			<option value="">{t('rooms.area_any')}</option>
+			{#each data.districts as d (d)}<option value={'d:' + d}>{d}</option>{/each}
+		</select>
+	</div>
+	<div class="field">
+		<label for="{p}-budget">{t('rooms.max_label')}</label>
+		<input id="{p}-budget" name="budget" type="number" inputmode="numeric" min="0" step="500" value={f.budget ?? ''} />
+	</div>
+	<ul class="rows">
+		<li>
+			<label class="switch">
+				<span>{t('rooms.ikamet')}<small>{t('rooms.ikamet_sub')}</small></span>
+				<input type="checkbox" name="ikamet" value="1" checked={Boolean(f.ikamet_ready)} />
+			</label>
+		</li>
+		<li>
+			<label class="switch">
+				<span>{t('rooms.women')}<small>{t('rooms.women_sub')}</small></span>
+				<input type="checkbox" name="women" value="1" checked={Boolean(f.women_only)} />
+			</label>
+		</li>
+	</ul>
+{/snippet}
 
 <dialog class="sheet" id="filters" bind:this={sheet} aria-labelledby="filters-h">
 	<form method="GET" action="/" class="sheet-body">
@@ -68,31 +112,7 @@
 			<h2 id="filters-h">{t('rooms.filters')}</h2>
 			<button type="button" class="x" onclick={() => sheet?.close()} aria-label={t('common.close')}><Icon name="x" size={22} /></button>
 		</div>
-		<div class="field">
-			<label for="f-area">{t('rooms.area')}</label>
-			<select id="f-area" name="near" value={f.district ? 'd:' + f.district : ''}>
-				<option value="">{t('rooms.area_any')}</option>
-				{#each data.districts as d (d)}<option value={'d:' + d}>{d}</option>{/each}
-			</select>
-		</div>
-		<div class="field">
-			<label for="f-budget">{t('rooms.max_label')}</label>
-			<input id="f-budget" name="budget" type="number" inputmode="numeric" min="0" step="500" value={f.budget ?? ''} />
-		</div>
-		<ul class="rows">
-			<li>
-				<label class="switch">
-					<span>{t('rooms.ikamet')}<small>{t('rooms.ikamet_sub')}</small></span>
-					<input type="checkbox" name="ikamet" value="1" checked={Boolean(f.ikamet_ready)} />
-				</label>
-			</li>
-			<li>
-				<label class="switch">
-					<span>{t('rooms.women')}<small>{t('rooms.women_sub')}</small></span>
-					<input type="checkbox" name="women" value="1" checked={Boolean(f.women_only)} />
-				</label>
-			</li>
-		</ul>
+		{@render fields('f')}
 		<div class="sheet-actions">
 			<a class="link" href="/">{t('rooms.clear')}</a>
 			<button class="btn primary">{t('rooms.show')}</button>
@@ -146,6 +166,11 @@
 	}
 	.count {
 		margin-top: 16px;
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+	.rail {
+		display: none;
 	}
 	.list {
 		list-style: none;
@@ -172,13 +197,50 @@
 			padding: 0;
 		}
 		.count {
-			margin-top: 24px;
+			margin-top: 0;
+		}
+		.chips {
+			display: none;
+		}
+		.layout {
+			display: grid;
+			grid-template-columns: 288px minmax(0, 1fr);
+			gap: 40px;
+			align-items: start;
+			margin-top: 32px;
+		}
+		.rail {
+			display: block;
+			position: sticky;
+			top: 104px;
+		}
+		.rail-form {
+			display: grid;
+			gap: 16px;
+			padding: 20px;
+			border: 1px solid var(--line);
+			border-radius: var(--r-photo);
+			background: var(--bg);
+		}
+		.rail-form h2 {
+			font-size: 1rem;
+		}
+		.rail-form .rows {
+			border-top: 1px solid var(--line);
+		}
+		.rail-form .switch {
+			font-size: 0.9375rem;
+			align-items: flex-start;
+			padding: 10px 0;
+		}
+		.rail-form .switch input {
+			margin-top: 2px;
 		}
 		.empty {
 			max-width: 440px;
 		}
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 1180px) {
 		.list {
 			grid-template-columns: repeat(3, 1fr);
 		}
