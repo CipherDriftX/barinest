@@ -184,6 +184,16 @@ const MIGRATIONS: string[] = [
 	`
 	ALTER TABLE saved_searches ADD COLUMN to_addr TEXT;
 	ALTER TABLE requests ADD COLUMN nudged_at TEXT;
+	`,
+	// 3: images live in the database, because serverless hosts have no lasting disk.
+	// Room photos are served at /media; student documents (docs/...) only to operators.
+	`
+	CREATE TABLE media (
+		name TEXT PRIMARY KEY,
+		type TEXT NOT NULL,
+		data BLOB NOT NULL,
+		created_at TEXT NOT NULL DEFAULT (datetime('now'))
+	);
 	`
 ];
 

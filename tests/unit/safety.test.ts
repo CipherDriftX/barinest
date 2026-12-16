@@ -2,7 +2,7 @@
 // the same path a hand-made POST would take.
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { openDb, useDb, one, run } from '../../src/lib/server/db.ts';
+import { openDb, useDb, one, all, run } from '../../src/lib/server/db.ts';
 import { startLogin, verifyLogin, deleteAccount, type User } from '../../src/lib/server/auth.ts';
 import { lastDevMessage } from '../../src/lib/server/notify.ts';
 import { parseListing, createListing, getListing, toPublic } from '../../src/lib/server/listings.ts';
@@ -159,8 +159,13 @@ test('deleting an account removes its rows even without foreign-key cascades', a
 	const id = await room(host);
 	const sara = await signup('f');
 	await sendRequest(sara, id, INTRO, ORIGIN);
+	await run("INSERT INTO photos (id, listing_id, idx, file, w, h) VALUES ('p1', ?, 0, 'abcdefabcdef', 10, 10)", id);
+	for (const name of ['abcdefabcdef.webp', 'abcdefabcdef-s.webp', 'abcdefabcdef-og.jpg', 'docs/zzzzzzzzzzzz.webp', 'keepkeepkeep.webp'])
+		await run("INSERT INTO media (name, type, data) VALUES (?, 'image/webp', x'00')", name);
+	await run("INSERT INTO student_docs (id, user_id, file) VALUES ('d1', ?, 'zzzzzzzzzzzz')", host.id);
 	await run('PRAGMA foreign_keys = OFF');
 	await deleteAccount(host.id);
+	assert.deepEqual(((await all('SELECT name FROM media')) as { name: string }[]).map((r) => r.name), ['keepkeepkeep.webp'], 'photos and documents');
 	for (const [t, col] of [['users', 'id'], ['listings', 'user_id'], ['sessions', 'user_id']] as const)
 		assert.equal(((await one(`SELECT COUNT(*) AS n FROM ${t} WHERE ${col} = ?`, host.id)) as { n: number }).n, 0, t);
 	assert.equal(((await one('SELECT COUNT(*) AS n FROM requests WHERE listing_id = ?', id)) as { n: number }).n, 0, 'requests');
