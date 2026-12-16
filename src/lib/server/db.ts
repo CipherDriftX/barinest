@@ -1,7 +1,8 @@
 // SQLite through libSQL: a local file in development and tests, Turso in production
 // (TURSO_DATABASE_URL + TURSO_AUTH_TOKEN). Every query is async because Turso is over the network.
 // Plain TypeScript (erasable syntax only) so `node --test` can import it directly.
-import { createClient, type Client, type InValue, type ResultSet } from '@libsql/client';
+import type { Client, InValue, ResultSet } from '@libsql/client';
+import { createClient as remoteClient } from '@libsql/client/web';
 import { mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -200,7 +201,7 @@ const MIGRATIONS: string[] = [
 export type Arg = InValue;
 export type Row = Record<string, unknown>;
 
-let instance: Client | null = null;
+let instance: Promise<Client> | null = null;
 const ready = new WeakMap<Client, Promise<void>>();
 
 export function dataDir(): string {
@@ -215,10 +216,18 @@ export function dbUrl(): string {
 }
 
 const fileClients = new WeakSet<Client>();
+const isMemory = new WeakSet<Client>();
 
-export function openDb(url: string = dbUrl()): Client {
-	if (url === ':memory:') return createClient({ url, concurrency: 1 });
-	if (!url.startsWith('file:')) return createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN });
+export async function openDb(url: string = dbUrl()): Promise<Client> {
+	// Turso over HTTP: no native module, so nothing to bundle or load on a serverless host.
+	if (url !== ':memory:' && !url.startsWith('file:')) return remoteClient({ url, authToken: process.env.TURSO_AUTH_TOKEN });
+	// The native SQLite binding loads only for a local file or in-memory tests.
+	const { createClient } = await import('@libsql/client');
+	if (url === ':memory:') {
+		const m = createClient({ url, concurrency: 1 });
+		isMemory.add(m);
+		return m;
+	}
 	mkdirSync(join(url.slice(5), '..'), { recursive: true });
 	// One connection for a local file, so the pragmas below hold for every query.
 	const c = createClient({ url, concurrency: 1 });
@@ -232,8 +241,9 @@ async function prepare(c: Client): Promise<void> {
 		await c.execute('PRAGMA journal_mode = WAL');
 		await c.execute('PRAGMA busy_timeout = 3000');
 	}
-	// Turso enforces foreign keys by default; a local connection needs it switched on.
-	await c.execute('PRAGMA foreign_keys = ON');
+	// A local connection needs foreign keys switched on. Over HTTP each statement may run on its
+	// own connection, so code never relies on cascades (see deleteAccount).
+	if (fileClients.has(c) || isMemory.has(c)) await c.execute('PRAGMA foreign_keys = ON');
 	await migrate(c);
 }
 
@@ -276,8 +286,11 @@ export async function migrate(c: Client): Promise<void> {
 }
 
 export async function db(): Promise<Client> {
-	if (!instance) instance = openDb();
-	const c = instance;
+	if (!instance) {
+		instance = openDb();
+		instance.catch(() => (instance = null));
+	}
+	const c = await instance;
 	if (!ready.has(c)) {
 		const p = prepare(c);
 		ready.set(c, p);
@@ -289,7 +302,7 @@ export async function db(): Promise<Client> {
 
 // For tests: point the module at a fresh database.
 export function useDb(c: Client): void {
-	instance = c;
+	instance = Promise.resolve(c);
 }
 
 function rows(rs: ResultSet): Row[] {
