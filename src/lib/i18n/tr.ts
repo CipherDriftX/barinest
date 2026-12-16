@@ -407,6 +407,8 @@ export const tr: Record<Key, string> = {
 	'safety.rule_3': 'Evde yaşamayan emlakçılar ve ev sahipleri burada ilan veremez.',
 	'safety.rule_4': 'Sadece kadınlara açık odaları biz kontrol ediyoruz: erkekler bu odalara istek gönderemez.',
 	'safety.badges_h': 'Her rozet ne anlama geliyor',
+	'safety.badge_student': 'Ekibimizden biri öğrenci belgesini veya öğrenci kimliğini kontrol etti, sonra görseli sildi. Rozet neyin ve ne zaman kontrol edildiğini gösterir.',
+	'safety.badge_video': 'Ekibimizden biri ev sahibiyle görüntülü aramada odayı gezdi. Rozet tarihi gösterir.',
 	'safety.report_h': 'Bir şeyi bildir',
 	'safety.report_body': 'Her ilanda ve her eşleşmede bildir düğmesi var. İki dokunuşla gönderilir.',
 	'safety.emergency_h': 'Türkiye’de acil numaralar',
@@ -493,5 +495,10 @@ export const tr: Record<Key, string> = {
 	'ops.dismiss': 'Kapat',
 	'ops.no_reports': 'Açık bildirim yok.',
 	'ops.no_docs': 'Bekleyen belge yok.',
+	'ops.fa_off': 'Farsça paylaşım metni Aryan karar verene kadar kapalı (PLAN açık soru 1).',
+	'ops.no_queue_listings': 'Henüz aktif ilan yok.',
+	'ops.time_first': 'İlk isteğe kadar geçen saat (medyan)',
+	'ops.by_university': 'Üniversiteye göre ilanlar',
+	'ops.by_group': 'Gruba göre görüntülenme',
 	'ops.forbidden': 'Bu sayfa Hamkhooneh ekibi için.'
 };
