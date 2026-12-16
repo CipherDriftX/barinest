@@ -3,10 +3,10 @@ import { error, redirect } from '@sveltejs/kit';
 import { getListing } from '#lib/server/listings.ts';
 import { groupPost } from '#lib/server/text.ts';
 import { viewStats } from '#lib/server/views.ts';
-import { db } from '#lib/server/db.ts';
+import { all, run } from '#lib/server/db.ts';
 
-function own(id: string, user: App.Locals['user']) {
-	const l = getListing(id);
+async function own(id: string, user: App.Locals['user']) {
+	const l = await getListing(id);
 	if (!l || l.status === 'removed') error(404, 'listing');
 	if (!user) redirect(303, `/login?next=/p/${id}`);
 	if (l.user_id !== user.id) error(404, 'listing');
@@ -14,14 +14,10 @@ function own(id: string, user: App.Locals['user']) {
 }
 
 export const load: PageServerLoad = async ({ params, locals, url }) => {
-	const l = own(params.id, locals.user);
-	const shares = db()
-		.prepare('SELECT t.name, t.kind, t.code, s.posted_at FROM shares s JOIN share_targets t ON t.id = s.target_id WHERE s.listing_id = ? ORDER BY s.posted_at')
-		.all(l.id) as { name: string; kind: string; code: string; posted_at: string }[];
-	const requests = db()
-		.prepare('SELECT r.status, r.created_at, u.first_name FROM requests r JOIN users u ON u.id = r.from_user WHERE r.listing_id = ? ORDER BY r.created_at')
-		.all(l.id) as { status: string; created_at: string; first_name: string }[];
-	const views = viewStats(l.id);
+	const l = await own(params.id, locals.user);
+	const shares = await all('SELECT t.name, t.kind, t.code, s.posted_at FROM shares s JOIN share_targets t ON t.id = s.target_id WHERE s.listing_id = ? ORDER BY s.posted_at', l.id) as { name: string; kind: string; code: string; posted_at: string }[];
+	const requests = await all('SELECT r.status, r.created_at, u.first_name FROM requests r JOIN users u ON u.id = r.from_user WHERE r.listing_id = ? ORDER BY r.created_at', l.id) as { status: string; created_at: string; first_name: string }[];
+	const views = await viewStats(l.id);
 	const names = new Map(shares.map((s) => [s.code, s.name]));
 	const timeline = [
 		{ at: l.created_at, key: 'status.ev_posted' as const, name: '' },
@@ -42,8 +38,8 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 
 export const actions: Actions = {
 	reopen: async ({ params, locals }) => {
-		const l = own(params.id, locals.user);
-		db().prepare("UPDATE listings SET status = 'active', filled_at = NULL, updated_at = datetime('now') WHERE id = ?").run(l.id);
+		const l = await own(params.id, locals.user);
+		await run("UPDATE listings SET status = 'active', filled_at = NULL, updated_at = datetime('now') WHERE id = ?", l.id);
 		return { reopened: true };
 	}
 };

@@ -1,4 +1,4 @@
-import { db } from './db.ts';
+import { one, all, run } from './db.ts';
 import { shortId } from './ids.ts';
 import { isDistrict, isClosed, UNIVERSITIES, universityDistrict } from './areas.ts';
 import type { User } from './auth.ts';
@@ -139,47 +139,61 @@ export function parseListing(f: ListingInput): { value?: Omit<Listing, 'id' | 'u
 	};
 }
 
-export function createListing(user: User, value: NonNullable<ReturnType<typeof parseListing>['value']>): string {
+export async function createListing(user: User, value: NonNullable<ReturnType<typeof parseListing>['value']>): Promise<string> {
 	const id = shortId(6);
-	db().prepare(
-		`INSERT INTO listings (id, kind, user_id, district, neighborhood, exact_address, university, commute_min,
+	await run(`INSERT INTO listings (id, kind, user_id, district, neighborhood, exact_address, university, commute_min,
 		 rent_share, deposit, bills_mode, bills_est, move_in, min_stay_months, ikamet, women_only, verified_women_only,
-		 team_size, facts, people, note) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
-	).run(
-		id, value.kind, user.id, value.district, value.neighborhood, value.exact_address, value.university,
+		 team_size, facts, people, note) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, id, value.kind, user.id, value.district, value.neighborhood, value.exact_address, value.university,
 		value.commute_min, value.rent_share, value.deposit, value.bills_mode, value.bills_est, value.move_in,
 		value.min_stay_months, value.ikamet, value.women_only, value.verified_women_only, value.team_size,
-		value.facts, value.people, value.note
-	);
+		value.facts, value.people, value.note);
 	return id;
 }
 
-export function getListing(id: string): Listing | undefined {
-	return db().prepare('SELECT * FROM listings WHERE id = ?').get(id) as Listing | undefined;
+export async function getListing(id: string): Promise<Listing | undefined> {
+	return await one('SELECT * FROM listings WHERE id = ?', id) as Listing | undefined;
 }
 
-export function toPublic(l: Listing): PublicListing {
-	const host = db()
-		.prepare('SELECT first_name, phone_verified_at, student_verified_at, student_check FROM users WHERE id = ?')
-		.get(l.user_id) as { first_name: string; phone_verified_at: string; student_verified_at: string | null; student_check: string | null };
-	const photos = db()
-		.prepare('SELECT file, w, h, label FROM photos WHERE listing_id = ? ORDER BY idx')
-		.all(l.id) as PublicListing['photos'];
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const { exact_address, user_id, ...rest } = l;
-	return {
-		...rest,
-		facts: JSON.parse(l.facts),
-		people: JSON.parse(l.people),
-		photos,
-		host: {
-			first_name: host.first_name,
-			phone_verified: Boolean(host.phone_verified_at),
-			student_verified_at: host.student_verified_at,
-			student_check: host.student_check
-		},
-		closed_area: isClosed(l.district)
-	};
+// Hosts and photos for many listings in two queries: each query is a network round trip on Turso.
+export async function toPublicAll(ls: Listing[]): Promise<PublicListing[]> {
+	if (!ls.length) return [];
+	const marks = (n: number) => Array(n).fill('?').join(',');
+	const userIds = [...new Set(ls.map((l) => l.user_id))];
+	const hosts = new Map(
+		((await all(`SELECT id, first_name, phone_verified_at, student_verified_at, student_check FROM users WHERE id IN (${marks(userIds.length)})`, ...userIds)) as {
+			id: string;
+			first_name: string;
+			phone_verified_at: string;
+			student_verified_at: string | null;
+			student_check: string | null;
+		}[]).map((h) => [h.id, h])
+	);
+	const photos = (await all(
+		`SELECT listing_id, file, w, h, label FROM photos WHERE listing_id IN (${marks(ls.length)}) ORDER BY listing_id, idx`,
+		...ls.map((l) => l.id)
+	)) as (PublicListing['photos'][number] & { listing_id: string })[];
+	return ls.map((l) => {
+		const host = hosts.get(l.user_id)!;
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars
+		const { exact_address, user_id, ...rest } = l;
+		return {
+			...rest,
+			facts: JSON.parse(l.facts),
+			people: JSON.parse(l.people),
+			photos: photos.filter((p) => p.listing_id === l.id).map(({ file, w, h, label }) => ({ file, w, h, label })),
+			host: {
+				first_name: host.first_name,
+				phone_verified: Boolean(host.phone_verified_at),
+				student_verified_at: host.student_verified_at,
+				student_check: host.student_check
+			},
+			closed_area: isClosed(l.district)
+		};
+	});
+}
+
+export async function toPublic(l: Listing): Promise<PublicListing> {
+	return (await toPublicAll([l]))[0];
 }
 
 export type Filters = {
@@ -208,14 +222,11 @@ export function misses(l: Listing, f: Filters): Miss[] {
 
 // "Newest and best fit first": exact fits by freshness, then (only when asked) near misses
 // with what doesn't match. No score, no percentage (PLAN don't-want list).
-export function search(f: Filters, viewer?: User | null): { fits: Listing[]; near: { listing: Listing; misses: Miss[] }[] } {
-	let rows = db()
-		.prepare("SELECT * FROM listings WHERE status = 'active' ORDER BY created_at DESC, rowid DESC LIMIT 300")
-		.all() as Listing[];
+export async function search(f: Filters, viewer?: User | null): Promise<{ fits: Listing[]; near: { listing: Listing; misses: Miss[] }[] }> {
+	let rows = await all("SELECT * FROM listings WHERE status = 'active' ORDER BY created_at DESC, rowid DESC LIMIT 300") as Listing[];
 	if (viewer) {
 		const blocked = new Set(
-			(db().prepare('SELECT blocked AS id FROM blocks WHERE blocker = ? UNION SELECT blocker FROM blocks WHERE blocked = ?')
-				.all(viewer.id, viewer.id) as { id: string }[]).map((r) => r.id)
+			(await all('SELECT blocked AS id FROM blocks WHERE blocker = ? UNION SELECT blocker FROM blocks WHERE blocked = ?', viewer.id, viewer.id) as { id: string }[]).map((r) => r.id)
 		);
 		rows = rows.filter((l) => !blocked.has(l.user_id));
 		// Women-only listings are shown to everyone (honest), but men can't request (server rule).
@@ -230,18 +241,12 @@ export function search(f: Filters, viewer?: User | null): { fits: Listing[]; nea
 	return { fits, near: near.slice(0, 5) };
 }
 
-export function similar(l: Listing, n = 3): Listing[] {
-	return (db()
-		.prepare(
-			`SELECT * FROM listings WHERE status = 'active' AND id != ? AND kind = ?
-			 ORDER BY (district = ?) DESC, ABS(rent_share - ?) ASC, created_at DESC LIMIT ?`
-		)
-		.all(l.id, l.kind, l.district, l.rent_share, n) as Listing[]);
+export async function similar(l: Listing, n = 3): Promise<Listing[]> {
+	return (await all(`SELECT * FROM listings WHERE status = 'active' AND id != ? AND kind = ?
+			 ORDER BY (district = ?) DESC, ABS(rent_share - ?) ASC, created_at DESC LIMIT ?`, l.id, l.kind, l.district, l.rent_share, n) as Listing[]);
 }
 
-export function liveCounts(): { rooms_week: number } {
-	const r = db()
-		.prepare("SELECT COUNT(*) AS n FROM listings WHERE status IN ('active','filled') AND created_at > datetime('now','-7 days')")
-		.get() as { n: number };
+export async function liveCounts(): Promise<{ rooms_week: number }> {
+	const r = await one("SELECT COUNT(*) AS n FROM listings WHERE status IN ('active','filled') AND created_at > datetime('now','-7 days')") as { n: number };
 	return { rooms_week: r.n };
 }

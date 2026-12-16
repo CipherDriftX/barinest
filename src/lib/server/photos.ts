@@ -4,7 +4,7 @@
 import sharp from 'sharp';
 import { mkdirSync, unlinkSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { dataDir, db } from './db.ts';
+import { dataDir, run } from './db.ts';
 import { shortId } from './ids.ts';
 
 export const MAX_BYTES = 12 * 1024 * 1024;
@@ -44,10 +44,9 @@ export async function preparePhotos(files: File[]): Promise<Prepared[]> {
 	return out;
 }
 
-export function attachPhotos(listingId: string, prepared: Prepared[], startIdx = 0): void {
-	prepared.forEach((p, i) => {
-		db().prepare('INSERT INTO photos (id, listing_id, idx, file, w, h) VALUES (?, ?, ?, ?, ?, ?)').run(shortId(10), listingId, startIdx + i, p.base, p.w, p.h);
-	});
+export async function attachPhotos(listingId: string, prepared: Prepared[], startIdx = 0): Promise<void> {
+	for (const [i, p] of prepared.entries())
+		await run('INSERT INTO photos (id, listing_id, idx, file, w, h) VALUES (?, ?, ?, ?, ?, ?)', shortId(10), listingId, startIdx + i, p.base, p.w, p.h);
 }
 
 export function deleteFile(name: string): void {

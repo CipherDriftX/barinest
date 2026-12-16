@@ -1,6 +1,6 @@
 // Saved searches (P12) and the only messages we send unasked: a real new fit, or a host
 // who hasn't answered a request in 48 h. Never "we miss you" (PLAN 2.5).
-import { db } from './db.ts';
+import { one, all, run } from './db.ts';
 import { longId } from './ids.ts';
 import { misses, type Filters, type Listing } from './listings.ts';
 import { send, type Channel } from './notify.ts';
@@ -41,51 +41,45 @@ export function filtersFromListing(l: Listing): Filters {
 	return { kind: l.kind, district: l.district, budget: Math.ceil((l.rent_share * 1.15) / 500) * 500, women_only: Boolean(l.women_only) || undefined, ikamet_ready: l.kind === 'room' ? true : undefined };
 }
 
-export function saveSearch(userId: string, f: Filters, channel: Channel, to: string | null): string {
+export async function saveSearch(userId: string, f: Filters, channel: Channel, to: string | null): Promise<string> {
 	const id = longId();
-	db().prepare('INSERT INTO saved_searches (id, user_id, query, channel, to_addr) VALUES (?, ?, ?, ?, ?)').run(id, userId, JSON.stringify(f), channel, to);
+	await run('INSERT INTO saved_searches (id, user_id, query, channel, to_addr) VALUES (?, ?, ?, ?, ?)', id, userId, JSON.stringify(f), channel, to);
 	return id;
 }
 
-export function listSaved(userId: string): (Saved & { filters: Filters })[] {
-	return (db().prepare('SELECT * FROM saved_searches WHERE user_id = ? ORDER BY created_at DESC').all(userId) as Saved[]).map((s) => ({ ...s, filters: JSON.parse(s.query) }));
+export async function listSaved(userId: string): Promise<(Saved & { filters: Filters })[]> {
+	return (await all('SELECT * FROM saved_searches WHERE user_id = ? ORDER BY created_at DESC', userId) as Saved[]).map((s) => ({ ...s, filters: JSON.parse(s.query) }));
 }
 
-export function deleteSaved(userId: string, id: string): void {
-	db().prepare('DELETE FROM saved_searches WHERE id = ? AND user_id = ?').run(id, userId);
+export async function deleteSaved(userId: string, id: string): Promise<void> {
+	await run('DELETE FROM saved_searches WHERE id = ? AND user_id = ?', id, userId);
 }
 
 export async function alertNewListing(l: Listing, origin: string): Promise<number> {
-	const all = db()
-		.prepare('SELECT s.*, u.phone, u.lang FROM saved_searches s JOIN users u ON u.id = s.user_id WHERE u.banned_at IS NULL AND s.user_id != ?')
-		.all(l.user_id) as (Saved & { phone: string; lang: string })[];
+	const saved = await all('SELECT s.*, u.phone, u.lang FROM saved_searches s JOIN users u ON u.id = s.user_id WHERE u.banned_at IS NULL AND s.user_id != ?', l.user_id) as (Saved & { phone: string; lang: string })[];
 	let sent = 0;
-	for (const s of all) {
+	for (const s of saved) {
 		if (misses(l, JSON.parse(s.query)).length) continue;
-		if (l.women_only && !(db().prepare("SELECT 1 FROM users WHERE id = ? AND gender = 'f'").get(s.user_id))) continue;
+		if (l.women_only && !(await one("SELECT 1 FROM users WHERE id = ? AND gender = 'f'", s.user_id))) continue;
 		const to = s.channel === 'whatsapp' ? s.phone : s.to_addr;
 		if (!to) continue;
 		const lang = isLang(s.lang) ? s.lang : 'en';
 		const head = lang === 'tr' ? 'Aramana uyan yeni bir ilan:' : 'A new listing fits your search:';
 		if (await send(s.channel, to, 'new_fit', `${head}\n${groupPost(l, lang, origin, 'alert')}`)) sent++;
-		db().prepare("UPDATE saved_searches SET last_sent_at = datetime('now') WHERE id = ?").run(s.id);
+		await run("UPDATE saved_searches SET last_sent_at = datetime('now') WHERE id = ?", s.id);
 	}
 	return sent;
 }
 
 // Runs hourly: one gentle nudge per request, after 48 h without an answer.
 export async function nudgeHosts(origin: string): Promise<number> {
-	const rows = db()
-		.prepare(
-			`SELECT r.id, u.phone, u.lang, su.first_name FROM requests r JOIN listings l ON l.id = r.listing_id
+	const rows = await all(`SELECT r.id, u.phone, u.lang, su.first_name FROM requests r JOIN listings l ON l.id = r.listing_id
 			 JOIN users u ON u.id = l.user_id JOIN users su ON su.id = r.from_user
-			 WHERE r.status IN ('sent','seen') AND r.nudged_at IS NULL AND r.created_at < datetime('now','-48 hours')`
-		)
-		.all() as { id: string; phone: string; lang: string; first_name: string }[];
+			 WHERE r.status IN ('sent','seen') AND r.nudged_at IS NULL AND r.created_at < datetime('now','-48 hours')`) as { id: string; phone: string; lang: string; first_name: string }[];
 	for (const r of rows) {
 		const text = r.lang === 'tr' ? `${r.first_name} 2 gündür cevabını bekliyor. Tek dokunuşla cevap ver: ${origin}/requests` : `${r.first_name} has waited 2 days for your answer. Answer in one tap: ${origin}/requests`;
 		await send('whatsapp', r.phone, 'nudge', text);
-		db().prepare("UPDATE requests SET nudged_at = datetime('now') WHERE id = ?").run(r.id);
+		await run("UPDATE requests SET nudged_at = datetime('now') WHERE id = ?", r.id);
 	}
 	return rows.length;
 }

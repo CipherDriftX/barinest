@@ -2,7 +2,7 @@
 // configured (PLAN section 9). Without one, outside production, the message stays in the outbox
 // with status 'dev' so a developer or test can read it. In production without a provider,
 // nothing pretends to send: callers get `false` and must tell the user.
-import { db } from './db.ts';
+import { one, run } from './db.ts';
 
 export type Channel = 'whatsapp' | 'telegram' | 'email';
 
@@ -24,19 +24,17 @@ export function channelsAvailable(): Channel[] {
 export async function send(channel: Channel, to: string, kind: string, body: string): Promise<boolean> {
 	const ready = providerReady(channel);
 	if (!ready && !devDelivery()) return false;
-	const info = db()
-		.prepare('INSERT INTO outbox (channel, to_addr, kind, body, status) VALUES (?, ?, ?, ?, ?)')
-		.run(channel, to, kind, body, ready ? 'queued' : 'dev');
+	const info = await run('INSERT INTO outbox (channel, to_addr, kind, body, status) VALUES (?, ?, ?, ?, ?)', channel, to, kind, body, ready ? 'queued' : 'dev');
 	if (!ready) {
 		if (process.env.NODE_ENV !== 'test') console.log(`[dev outbox] ${channel} → ${to} (${kind}): ${body}`);
 		return true;
 	}
 	try {
 		if (channel === 'whatsapp') await sendWhatsApp(to, kind, body);
-		db().prepare("UPDATE outbox SET status='sent', sent_at=datetime('now') WHERE id=?").run(info.lastInsertRowid);
+		await run("UPDATE outbox SET status='sent', sent_at=datetime('now') WHERE id=?", info.lastId);
 		return true;
 	} catch (e) {
-		db().prepare("UPDATE outbox SET status='failed', error=? WHERE id=?").run(String(e), info.lastInsertRowid);
+		await run("UPDATE outbox SET status='failed', error=? WHERE id=?", String(e), info.lastId);
 		return false;
 	}
 }
@@ -70,11 +68,7 @@ async function sendWhatsApp(to: string, kind: string, body: string): Promise<voi
 }
 
 // For tests and the dev console: the latest dev message to an address.
-export function lastDevMessage(to: string, kind?: string): string | undefined {
-	const row = db()
-		.prepare(
-			`SELECT body FROM outbox WHERE to_addr = ? ${kind ? 'AND kind = ?' : ''} ORDER BY id DESC LIMIT 1`
-		)
-		.get(...(kind ? [to, kind] : [to])) as { body: string } | undefined;
+export async function lastDevMessage(to: string, kind?: string): Promise<string | undefined> {
+	const row = await one(`SELECT body FROM outbox WHERE to_addr = ? ${kind ? 'AND kind = ?' : ''} ORDER BY id DESC LIMIT 1`, ...(kind ? [to, kind] : [to])) as { body: string } | undefined;
 	return row?.body;
 }
