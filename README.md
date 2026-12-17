@@ -8,7 +8,7 @@ Needs Node 22.17 or newer. The database is SQLite through libSQL: a local file i
 
 ```sh
 npm install
-npm run dev                 # http://localhost:5173, codes land in the dev outbox
+npm run dev                 # http://localhost:5173, phone form for local use, codes land in the dev outbox
 npm test                    # unit tests: safety rules, i18n parity, group post text
 npm run test:e2e            # builds, then runs the Definition of Done scenarios on a fresh DB
 ```
@@ -19,10 +19,11 @@ The build switches to `@sveltejs/adapter-vercel` when `VERCEL=1` is set, which V
 
 1. Connect a Turso database in Dublin: `npx vercel integration add tursocloud/database --billing-plan starter --meta region=dub1 -e production`. The Marketplace has no Frankfurt. This sets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. Give Production and Preview separate databases, so a preview can't write into real data.
 2. Set `GOOGLE_MAPS_API_KEY` (Geocoding API, Places API (New) and Routes API enabled; restrict it to those three APIs). Each room's walking times are computed once when it is posted or edited and stored in `listing_places`. Without a key no times are shown.
-3. Set `CRON_SECRET` (any long random string) and `OPERATOR_PHONES`. Once the Meta account exists, also set `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` and `WHATSAPP_OTP_TEMPLATE`.
-4. Deploy. The schema is created on the first request. `vercel.json` runs the 48 h host nudge once a day.
+3. Set up sign-in: in Google Cloud, create an OAuth client of type "Web application" with the redirect URI `https://<host>/auth/google/callback`. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Details are in `docs/google-signin.md`.
+4. Set `CRON_SECRET` (any long random string) and `OPERATOR_EMAILS` (the Google accounts that may open `/ops`, comma-separated). Once the Meta account exists, also set `WHATSAPP_TOKEN` and `WHATSAPP_PHONE_ID`.
+5. Deploy. The schema is created on the first request. `vercel.json` runs the 48 h host nudge once a day.
 
-Never set `DEV_OUTBOX=1` on a public deployment: it shows login codes in the operator console. Without a WhatsApp account, production refuses to send login codes instead of pretending, so nobody can log in until it exists.
+Sign-in is "Continue with Google" only. Without the two Google keys the login page says that sign-in opens soon. The phone form is for development and tests. Never set `DEV_OUTBOX=1` on a public deployment: it brings the phone form back and shows its codes in the operator console.
 
 Request bodies are capped at 4.5 MB on Vercel. Phones shrink photos before upload (`src/lib/shrink.ts`), and the e2e tests run with the same cap.
 
@@ -31,7 +32,7 @@ Request bodies are capped at 4.5 MB on Vercel. Phones shrink photos before uploa
 ```sh
 npm run build
 DATA_DIR=/var/lib/hamkhooneh ORIGIN=https://your.host BODY_SIZE_LIMIT=4500000 \
-OPERATOR_PHONES=+90... WHATSAPP_TOKEN=... WHATSAPP_PHONE_ID=... WHATSAPP_OTP_TEMPLATE=... \
+GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... OPERATOR_EMAILS=you@gmail.com \
 node build
 ```
 
@@ -39,7 +40,7 @@ Without `TURSO_DATABASE_URL`, the database is a file in `DATA_DIR`, which then n
 
 ## Layout
 
-- `src/lib/server/`: database and migrations, phone login, listings, requests and the safety rules, alerts, photos, operator queries
+- `src/lib/server/`: database and migrations, Google sign-in and sessions, listings, requests and the safety rules, alerts, photos, operator queries
 - `src/lib/i18n/`: every string in English and Turkish
 - `src/routes/`: one folder per page (P0 is `r/[id]`, P17 is `ops`)
 - `tests/unit/`, `tests/e2e/`: unit tests and the scenario tests
