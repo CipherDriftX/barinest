@@ -191,7 +191,7 @@ export const tr: Record<Key, string> = {
 	'request.intro': 'İlk mesajın',
 	'request.intro_hint': 'Senin için yazdık. İstediğini değiştir.',
 	'request.left': 'Bugün {max} istekten {n} hakkın kaldı',
-	'request.promise': 'Telefon numaraları ancak ikiniz de kabul edince paylaşılır.',
+	'request.promise': 'İletişim bilgileri ancak ikiniz de kabul edince paylaşılır.',
 	'request.send': 'İsteği gönder',
 	'request.prefill': 'Merhaba {host}, ben {name}.{uni} {date} itibarıyla taşınmak istiyorum.{facts}',
 	'request.prefill_uni': ' {uni} öğrencisiyim.',
@@ -206,7 +206,6 @@ export const tr: Record<Key, string> = {
 	'request.err_intro': 'Kısa bir merhaba yaz (en az 10 karakter), telefon numarası olmadan.',
 	'request.err_not_found': 'Böyle bir ilan yok.',
 	'request.sent_h': 'İstek gönderildi',
-	'request.sent_body': '{host} şimdi görecek. Cevap verince sana WhatsApp’tan yazarız.',
 	'request.sent_next': 'Beklerken',
 
 	'requests.h1': 'İstekler',
@@ -618,7 +617,7 @@ export const tr: Record<Key, string> = {
 	'post.how_2': 'Öğrenciler istek gönderir',
 	'post.how_2_sub': 'Her istek kısa bir mesajla gelir. Numaran gizli kalır.',
 	'post.how_3': 'Beğendiğini kabul edersin',
-	'post.how_3_sub': 'Ancak o zaman birbirinizin WhatsApp’ını alırsınız.',
+	'post.how_3_sub': 'Ancak o zaman birbirinizin iletişim bilgilerini alırsınız.',
 	'post.how_free': 'Ücretsiz. Emlakçı yok, ücret yok.',
 
 	// redesign v2
@@ -644,14 +643,14 @@ export const tr: Record<Key, string> = {
 
 	// redesign v2
 	'next.1': '{host} isteğini aldı',
-	'next.1_sub': 'Numaran hâlâ gizli.',
+	'next.1_sub': 'İletişim bilgilerin hâlâ gizli.',
 	'next.2': '{host} kabul eder ya da reddeder',
-	'next.2_sub': 'Cevap verdiğinde sana WhatsApp’tan yazarız.',
-	'next.3': 'Cevap evetse, birbirinizin WhatsApp’ını alırsınız',
+	'next.2_sub': 'Cevabı İstekler sayfanda görürsün.',
+	'next.3': 'Cevap evetse, birbirinizin iletişim bilgilerini alırsınız',
 	'next.3_sub': 'Sonra bir ziyaret ayarlarsınız. Odayı görmeden asla ödeme yapma.',
 	'sent.sent': 'Cevap bekleniyor',
 	'sent.seen': 'Görüldü, cevap bekleniyor',
-	'sent.accepted': 'Kabul edildi: WhatsApp’ı almak için aç',
+	'sent.accepted': 'Kabul edildi: iletişim bilgileri için aç',
 	'sent.declined': 'Reddedildi. Başka odalar açık.',
 	'sent.withdrawn': 'Geri çekildi',
 	'sent.filled': 'Oda doldu',
@@ -677,8 +676,8 @@ export const tr: Record<Key, string> = {
 	// redesign v2
 	'how.h': 'BARINEST nasıl çalışır',
 	'how.1': 'İkamete evet diyen bir oda seç.',
-	'how.2': 'Kısa bir istek gönder. Numaran gizli kalır.',
-	'how.3': 'İkiniz de evet derseniz, birbirinizin WhatsApp’ını alırsınız.',
+	'how.2': 'Kısa bir istek gönder. İletişim bilgilerin gizli kalır.',
+	'how.3': 'İkiniz de evet derseniz, birbirinizin iletişim bilgilerini alırsınız.',
 
 	// redesign v2
 	'start.have_h': 'Odan mı var?',

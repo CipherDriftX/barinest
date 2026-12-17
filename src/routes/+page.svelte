@@ -46,7 +46,7 @@
 				<p class="sc-where">Altunizade, Üsküdar</p>
 				<span class="chip ok"><Icon name="check" size={14} />{t('chip.lease')}</span>
 			</div>
-			<p class="sc-match"><Icon name="whatsapp" size={18} />{t('scene.match')}</p>
+			<p class="sc-match"><Icon name="message-circle" size={18} />{t('scene.match')}</p>
 		</div>
 	</section>
 

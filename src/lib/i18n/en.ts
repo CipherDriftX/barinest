@@ -199,7 +199,7 @@ export const en = {
 	'request.intro': 'Your first message',
 	'request.intro_hint': 'Written for you. Change anything you like.',
 	'request.left': '{n} of {max} requests left today',
-	'request.promise': 'Phone numbers are shared only after you both accept.',
+	'request.promise': 'Contact details are shared only after you both accept.',
 	'request.send': 'Send request',
 	'request.prefill': 'Hi {host}, I’m {name}.{uni} I’d like to move in {date}.{facts}',
 	'request.prefill_uni': ' I study at {uni}.',
@@ -214,7 +214,6 @@ export const en = {
 	'request.err_intro': 'Write at least a short hello (10 characters or more), with no phone numbers.',
 	'request.err_not_found': 'This listing doesn’t exist.',
 	'request.sent_h': 'Request sent',
-	'request.sent_body': '{host} will see it now. We message you on WhatsApp when they answer.',
 	'request.sent_next': 'While you wait',
 
 	// P9 requests
@@ -637,7 +636,7 @@ export const en = {
 	'post.how_2': 'Students send requests',
 	'post.how_2_sub': 'Each one comes with a short message. Your number stays hidden.',
 	'post.how_3': 'You accept who you like',
-	'post.how_3_sub': 'Only then do you both get each other’s WhatsApp.',
+	'post.how_3_sub': 'Only then do you both get each other’s contact details.',
 	'post.how_free': 'Free. No agents, no fees.',
 
 	// redesign v2
@@ -663,14 +662,14 @@ export const en = {
 
 	// redesign v2
 	'next.1': '{host} has your request',
-	'next.1_sub': 'Your number is still hidden.',
+	'next.1_sub': 'Your contact details are still hidden.',
 	'next.2': '{host} accepts or declines',
-	'next.2_sub': 'We message you on WhatsApp when they answer.',
-	'next.3': 'If it’s a yes, you both get each other’s WhatsApp',
+	'next.2_sub': 'You’ll see the answer on your Requests page.',
+	'next.3': 'If it’s a yes, you both get each other’s contact details',
 	'next.3_sub': 'Then you arrange a visit. Never pay before you see the room.',
 	'sent.sent': 'Waiting for an answer',
 	'sent.seen': 'Seen, waiting for an answer',
-	'sent.accepted': 'Accepted: open to get their WhatsApp',
+	'sent.accepted': 'Accepted: open to get their contact details',
 	'sent.declined': 'Declined. Other rooms are open.',
 	'sent.withdrawn': 'Withdrawn',
 	'sent.filled': 'The room was filled',
@@ -696,8 +695,8 @@ export const en = {
 	// redesign v2
 	'how.h': 'How BARINEST works',
 	'how.1': 'Pick a room that says yes to ikamet.',
-	'how.2': 'Send a short request. Your number stays hidden.',
-	'how.3': 'If you both say yes, you get each other’s WhatsApp.',
+	'how.2': 'Send a short request. Your contact details stay hidden.',
+	'how.3': 'If you both say yes, you get each other’s contact details.',
 
 	// redesign v2
 	'start.have_h': 'Have a room?',
