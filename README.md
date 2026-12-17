@@ -1,4 +1,4 @@
-# Hamkhooneh
+# BARINEST
 
 Rooms and flatmates for students in Istanbul. Every room says whether you can register your ikamet there, and phone numbers stay hidden until both people accept. See `PLAN.md` for the goal and the Definition of Done, `docs/loop-log.md` for where it stands, and `docs/pages.md` for every page.
 
@@ -31,7 +31,7 @@ Request bodies are capped at 4.5 MB on Vercel. Phones shrink photos before uploa
 
 ```sh
 npm run build
-DATA_DIR=/var/lib/hamkhooneh ORIGIN=https://your.host BODY_SIZE_LIMIT=4500000 \
+DATA_DIR=/var/lib/barinest ORIGIN=https://your.host BODY_SIZE_LIMIT=4500000 \
 GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... OPERATOR_EMAILS=you@gmail.com \
 node build
 ```

@@ -1,4 +1,4 @@
-# Hamkhooneh: instructions for Claude Code
+# BARINEST: instructions for Claude Code
 
 Read these before any work in this repo:
 

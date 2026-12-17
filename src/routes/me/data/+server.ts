@@ -22,6 +22,6 @@ export const GET: RequestHandler = async ({ locals }) => {
 		found: await q('SELECT id, listing_id, elsewhere, lease_end, created_at FROM found_events WHERE user_id = ?', me.id)
 	};
 	return new Response(JSON.stringify(data, null, 2), {
-		headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="hamkhooneh-my-data.json"' }
+		headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="barinest-my-data.json"' }
 	});
 };
