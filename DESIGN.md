@@ -58,17 +58,17 @@ Light only (`color-scheme: light`, no dark mode).
 
 ## Home sections (2026-12-17)
 
-Aryan asked for more layout ("so flat and boring"). The home is now a stack of full-width bands, each with its content in the 1200 px wrap, alternating warm grey (`--bg-2`), white and one ink band:
+Aryan asked for more layout, then for less empty space, and for the product's own words. The home is a stack of full-width bands, content in the 1200 px wrap:
 
-1. Hero on warm grey: the title at `clamp(2.125rem, ..., 4rem)` with -0.035em tracking, a 16 to 20 px lede, and the drawn scene on desktop.
-2. The list: the Rooms / Team-ups tabs, filters and cards (unchanged).
-3. How it works on grey: three steps with large red numerals (the order matters, so numbers are earned), under a hairline on desktop.
-4. The ikamet answer on white: heading and lede on the left, the three real answers (chip and help text) as tiles on the right.
-5. Team-ups on ink (`--ink`), rooms tab only: a red round icon, the heading, the lease and deposit notes, a white button.
-6. Safety rules on white: the four rules from /safety with red-tint round icons, 2 columns on desktop.
-7. A column footer on desktop: mark and tagline, then Find, Post and Guides.
+1. Hero on warm grey: "Find a room or roommates in Istanbul", `clamp(2.125rem, ..., 3.5rem)`, -0.035em, and the drawn scene on desktop.
+2. The list: tabs Rooms / Roommates (anchored at `#list`, so switching keeps the list in view), filters and cards.
+3. One grey band, two columns on desktop: How BARINEST works (three red numerals) and the four safety rules.
+4. Roommates on ink (`--ink`), rooms tab only, with a white "Find roommates" button.
+5. A column footer on desktop: mark and tagline, then Find, Post and Guides. The last band meets it with no white strip.
 
-Band headings: `clamp(1.625rem, ..., 2.5rem)`, -0.03em. Bands are 56 px tall padding on a phone, 96 px on desktop. Every word in the bands is an existing product string; no invented numbers, names or quotes.
+Bands: 40 px padding on a phone, 64 px on desktop. Ikamet is one fact on every card and a filter, not the headline: most seekers never had a room without it.
+
+Words: "Roommates" and "roommate ad" (what flatshare sites and students say; SpareRoom uses Rooms / Flatmates, Whomie "Find Housemates & Rental Rooms"); Turkish "ev arkadaşı" and "ev arkadaşı ilanı". Never "team-up" in the interface.
 
 ## Rules
 
