@@ -549,6 +549,20 @@ test('Team-up: a student starts a team with no photos, another asks to join, the
 	await arman.waitForURL(/\/match\//);
 	await expect(arman.getByText('deniz@gmail.com')).toBeVisible();
 	await expect(arman.getByText('Rent together with everyone on the lease.')).toBeVisible();
+	// Editing a team-up keeps it a team-up, with no photo or ikamet question.
+	await arman.goto(`/p/${id}/edit`);
+	await expect(arman.locator('#team_size')).toHaveValue('3');
+	await arman.getByTestId('submit-post').tap();
+	await arman.waitForURL(new RegExp(`/p/${id}$`));
+	expect(sql('SELECT kind, team_size, rent_share, ikamet, note FROM listings WHERE id = ?', id)[0]).toEqual({ kind: 'team', team_size: 3, rent_share: 14000, ikamet: null, note: 'Two of us study at Marmara. Quiet, non-smokers.' });
+	// Search engines get the live listings and stay out of private pages.
+	const map = await (await dctx.request.get('/sitemap.xml')).text();
+	expect(map).toContain(`/r/${id}</loc>`);
+	const hidden = sql<{ id: string }>('SELECT id FROM listings WHERE claim_hash IS NOT NULL OR status != ?', 'active').map((r) => r.id);
+	for (const h of hidden) expect(map).not.toContain(`/r/${h}<`);
+	const robots = await (await dctx.request.get('/robots.txt')).text();
+	expect(robots).toContain('Disallow: /me');
+	expect(robots).toContain('Sitemap: http://localhost:4173/sitemap.xml');
 	await Promise.all([actx.close(), dctx.close()]);
 });
 
