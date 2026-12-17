@@ -21,6 +21,8 @@
 	<section class="card stack">
 		<h2>{t('safety.badges_h')}</h2>
 		<dl class="badges">
+			<dt><span class="stamp"><Icon name="user" size={16} />{t('badge.google')}</span></dt>
+			<dd>{t('badge.google_how')}</dd>
 			<dt><span class="stamp"><Icon name="phone-check" size={16} />{t('badge.phone')}</span></dt>
 			<dd>{t('badge.phone_how')}</dd>
 			<dt><span class="stamp"><Icon name="school" size={16} />{t('badge.student')}</span></dt>

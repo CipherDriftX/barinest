@@ -4,8 +4,8 @@
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
 
-	// It's a match (docs/redesign.md 7.8): the number arrives here and only here, with one button
-	// to WhatsApp, the address, and the few things to check before paying.
+	// It's a match (docs/redesign.md 7.8): the number or email arrives here and only here, with
+	// one button to WhatsApp or mail, the address, and the few things to check before paying.
 	let { data, form }: PageProps = $props();
 	const ik = $derived(data.kind === 'team' ? 'match.ikamet_team' : (`match.ikamet_${data.ikamet ?? 'no'}` as Key));
 	const moved = $derived(data.movedIn || form?.moved);
@@ -23,7 +23,13 @@
 		<p class="muted">{t('match.both_yes', { name: data.other.first_name })}{#if data.other.university}{' · '}{data.other.university}{/if}</p>
 	</header>
 
-	<a class="btn primary block wa" href={data.wa} target="_blank" rel="noopener" data-testid="whatsapp"><Icon name="whatsapp" size={22} />{t('match.whatsapp', { name: data.other.first_name })}</a>
+	{#if data.wa}
+		<a class="btn primary block wa" href={data.wa} target="_blank" rel="noopener" data-testid="whatsapp"><Icon name="whatsapp" size={22} />{t('match.whatsapp', { name: data.other.first_name })}</a>
+	{:else if data.mail}
+		<a class="btn primary block wa" href={data.mail.href} data-testid="email"><Icon name="mail" size={22} />{t('match.email', { name: data.other.first_name })}</a>
+		<!-- Shown too, for people whose browser opens no mail app. -->
+		<p class="address">{data.mail.address}</p>
+	{/if}
 
 	<ul class="facts section">
 		{#if data.address}
@@ -92,6 +98,11 @@
 	}
 	.wa {
 		margin-bottom: 8px;
+	}
+	.address {
+		text-align: center;
+		color: var(--ink-2);
+		overflow-wrap: anywhere;
 	}
 	.facts strong {
 		font-weight: 600;

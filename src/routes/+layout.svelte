@@ -15,8 +15,8 @@
 	const path = $derived(page.url.pathname);
 	const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
 	const switchHref = $derived(`${path}${page.url.search ? page.url.search + '&' : '?'}lang=${t('lang.other_code')}`);
-	// Pages opened from chat links stay bare: the room, its request sheet and login.
-	const chatLink = $derived(/^\/r\/[^/]+/.test(path) || path === '/login');
+	// Pages opened from chat links stay bare: the room, its request sheet, login and welcome.
+	const chatLink = $derived(/^\/r\/[^/]+/.test(path) || path === '/login' || path === '/welcome');
 	const showNav = $derived(!chatLink && !path.startsWith('/ops'));
 	// On a phone the room page draws its own back and share buttons over the photo, so the
 	// header hides there; on a desktop every page keeps the header.

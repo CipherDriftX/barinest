@@ -689,7 +689,7 @@ export const en = {
 	'foot.photos': 'City photos:',
 	'foot.photos_mod': 'Resized.',
 	'login.side_h': 'How we keep it safe',
-	'login.side_1': 'Your number stays hidden until you both say yes.',
+	'login.side_1': 'Your contact details stay hidden until you both say yes.',
 	'login.side_2': 'Only women can request women-only rooms.',
 	'login.side_3': 'Report anyone in two taps. We read every report.',
 
@@ -740,7 +740,23 @@ export const en = {
 	// redesign v2
 	'login.phone_tg': 'Phone number',
 	'login.send_tg': 'Send code on Telegram',
-	'login.code_sent_tg': 'We sent a 6-digit code to {phone} on Telegram.'
+	'login.code_sent_tg': 'We sent a 6-digit code to {phone} on Telegram.',
+
+	// Sign in with Google
+	'badge.google': 'Google account',
+	'badge.google_how': 'They signed in with Google, and Google confirmed their email address. We haven’t checked a phone number.',
+	'login.google_h1': 'Sign in with one tap',
+	'login.google': 'Continue with Google',
+	'login.google_promise': 'Your email is only shared when you both say yes.',
+	'login.soon_h1': 'Sign-in opens soon',
+	'login.soon': 'You can already look at every room. Posting and sending requests start when sign-in opens.',
+	'login.soon_rooms': 'See the rooms',
+	'login.err_cancelled': 'You cancelled the Google sign-in. Try again when you’re ready.',
+	'login.err_google': 'Google sign-in didn’t work this time. Please try again.',
+	'login.err_welcome': 'That took more than 15 minutes. Continue with Google again.',
+	'welcome.h1': 'Welcome, {name}',
+	'welcome.lead': 'One question, then you’re in. Others see only your first name.',
+	'match.email': 'Email {name}'
 } as const;
 
 export type Key = keyof typeof en;

@@ -21,7 +21,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			intro: r.intro,
 			created_at: r.created_at,
 			listing: r.listing,
-			from: { first_name: r.from.first_name, university: r.from.profile_university ?? r.from.university, student_verified_at: r.from.student_verified_at, student_check: r.from.student_check }
+			from: { first_name: r.from.first_name, phone_verified: r.from.phone_verified, google: r.from.google, university: r.from.profile_university ?? r.from.university, student_verified_at: r.from.student_verified_at, student_check: r.from.student_check }
 		})),
 		sent: out.map((r) => ({ id: r.id, status: r.status, created_at: r.created_at, listing: r.listing })),
 		shares,

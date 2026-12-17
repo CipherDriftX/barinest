@@ -1,15 +1,19 @@
 import type { RequestHandler } from './$types';
 import { error } from '@sveltejs/kit';
 import { one, all } from '#lib/server/db.ts';
+import { hasPhone } from '#lib/server/auth.ts';
 
 // "Download my data" (P15, KVKK). Only this person's own records; other people appear by first name only.
 export const GET: RequestHandler = async ({ locals }) => {
 	const me = locals.user;
 	if (!me) error(401);
 	const q = (sql: string, ...args: string[]) => all(sql, ...args);
+	const account = (await one('SELECT id, phone, email, google_sub AS google_id, first_name, gender, lang, university, prompts, phone_verified_at, student_verified_at, student_check, created_at FROM users WHERE id = ?', me.id))!;
+	// No phone yet: the column holds a placeholder, which is not this person's data.
+	if (!hasPhone(me.phone)) account.phone = account.phone_verified_at = null;
 	const data = {
 		exported_at: new Date().toISOString(),
-		account: await one('SELECT id, phone, first_name, gender, lang, university, prompts, phone_verified_at, student_verified_at, student_check, created_at FROM users WHERE id = ?', me.id),
+		account,
 		profile: await one('SELECT * FROM profiles WHERE user_id = ?', me.id) ?? null,
 		listings: await q('SELECT * FROM listings WHERE user_id = ?', me.id),
 		requests_sent: await q('SELECT r.id, r.listing_id, r.intro, r.status, r.created_at FROM requests r WHERE r.from_user = ?', me.id),

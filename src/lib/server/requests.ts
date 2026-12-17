@@ -4,7 +4,7 @@ import { one, all, run } from './db.ts';
 import { longId } from './ids.ts';
 import { getListing, type Listing } from './listings.ts';
 import { send } from './notify.ts';
-import type { User } from './auth.ts';
+import { hasPhone, type User } from './auth.ts';
 
 export const DAILY_LIMIT = 5;
 
@@ -68,28 +68,30 @@ export async function sendRequest(user: User, listingId: string, intro: string, 
 	);
 	if (!ins.changes) return { ok: false, error: (await usedToday(user.id)) >= DAILY_LIMIT ? 'limit' : 'duplicate' };
 	const host = await one('SELECT phone, first_name, lang FROM users WHERE id = ?', l!.user_id) as { phone: string; first_name: string; lang: string };
-	await send(
-		'whatsapp',
-		host.phone,
-		'new_request',
-		host.lang === 'tr'
-			? `${user.first_name} ilanına istek gönderdi. Kabul veya ret: ${origin}/requests`
-			: `${user.first_name} sent a request for your listing. Accept or decline: ${origin}/requests`
-	);
+	if (hasPhone(host.phone))
+		await send(
+			'whatsapp',
+			host.phone,
+			'new_request',
+			host.lang === 'tr'
+				? `${user.first_name} ilanına istek gönderdi. Kabul veya ret: ${origin}/requests`
+				: `${user.first_name} sent a request for your listing. Accept or decline: ${origin}/requests`
+		);
 	return { ok: true, id };
 }
 
-export type Incoming = RequestRow & { listing: Pick<Listing, 'id' | 'kind' | 'district' | 'rent_share'>; from: Pick<User, 'first_name' | 'gender' | 'university' | 'student_verified_at' | 'student_check' | 'phone_verified_at'> & { profile_facts: string | null; profile_move_in: string | null; profile_university: string | null } };
+export type Incoming = RequestRow & { listing: Pick<Listing, 'id' | 'kind' | 'district' | 'rent_share'>; from: Pick<User, 'first_name' | 'gender' | 'university' | 'student_verified_at' | 'student_check'> & { phone_verified: boolean; google: boolean; profile_facts: string | null; profile_move_in: string | null; profile_university: string | null } };
 
 export async function incoming(user: User): Promise<Incoming[]> {
 	const rows = await all(`SELECT r.*, l.kind, l.district, l.rent_share, u.first_name, u.gender, u.university, u.student_verified_at,
-			 u.student_check, u.phone_verified_at, p.facts AS profile_facts, p.move_in AS profile_move_in, p.university AS profile_university
+			 u.student_check, u.phone AS from_phone, u.google_sub AS from_google, p.facts AS profile_facts, p.move_in AS profile_move_in, p.university AS profile_university
 			 FROM requests r JOIN listings l ON l.id = r.listing_id JOIN users u ON u.id = r.from_user
 			 LEFT JOIN profiles p ON p.user_id = r.from_user
 			 WHERE l.user_id = ? AND r.status != 'withdrawn' AND u.banned_at IS NULL
 			 AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker = ? AND b.blocked = r.from_user) OR (b.blocker = r.from_user AND b.blocked = ?))
 			 ORDER BY (r.status IN ('sent','seen')) DESC, r.created_at DESC`, user.id, user.id, user.id) as Record<string, unknown>[];
-	return rows.map((r) => ({
+	// The phone and Google id stop here: only whether they exist goes on.
+	return rows.map(({ from_phone, from_google, ...r }) => ({
 		...(r as unknown as RequestRow),
 		listing: { id: r.listing_id as string, kind: r.kind as Listing['kind'], district: r.district as string, rent_share: r.rent_share as number },
 		from: {
@@ -98,7 +100,8 @@ export async function incoming(user: User): Promise<Incoming[]> {
 			university: (r.university as string) ?? null,
 			student_verified_at: (r.student_verified_at as string) ?? null,
 			student_check: (r.student_check as string) ?? null,
-			phone_verified_at: r.phone_verified_at as string,
+			phone_verified: hasPhone(from_phone as string),
+			google: Boolean(from_google),
 			profile_facts: (r.profile_facts as string) ?? null,
 			profile_move_in: (r.profile_move_in as string) ?? null,
 			profile_university: (r.profile_university as string) ?? null
@@ -137,23 +140,24 @@ export async function decide(user: User, requestId: string, accept: boolean, rea
 	if (!upd.changes) return false;
 	const seeker = await one('SELECT phone, lang FROM users WHERE id = ?', r.from_user) as { phone: string; lang: string };
 	const tr = seeker.lang === 'tr';
-	await send(
-		'whatsapp',
-		seeker.phone,
-		accept ? 'accepted' : 'declined',
-		accept
-			? tr
-				? `Eşleştiniz! ${user.first_name} isteğini kabul etti: ${origin}/match/${r.id}`
-				: `It's a match. ${user.first_name} accepted your request: ${origin}/match/${r.id}`
-			: tr
-				? `${user.first_name} bu sefer kabul etmedi. Benzer odalar: ${origin}/`
-				: `${user.first_name} said no this time. Similar rooms: ${origin}/`
-	);
+	if (hasPhone(seeker.phone))
+		await send(
+			'whatsapp',
+			seeker.phone,
+			accept ? 'accepted' : 'declined',
+			accept
+				? tr
+					? `Eşleştiniz! ${user.first_name} isteğini kabul etti: ${origin}/match/${r.id}`
+					: `It's a match. ${user.first_name} accepted your request: ${origin}/match/${r.id}`
+				: tr
+					? `${user.first_name} bu sefer kabul etmedi. Benzer odalar: ${origin}/`
+					: `${user.first_name} said no this time. Similar rooms: ${origin}/`
+		);
 	return true;
 }
 
-// The only place a phone number leaves the server: both sides of an accepted request.
-export type Match = { request: RequestRow; listing: Listing; me: User; other: { first_name: string; phone: string; photo: string | null; university: string | null }; iAmHost: boolean };
+// The only place a phone number or email leaves the server: both sides of an accepted request.
+export type Match = { request: RequestRow; listing: Listing; me: User; other: { first_name: string; phone: string; email: string | null; photo: string | null; university: string | null }; iAmHost: boolean };
 
 export async function matchFor(user: User, requestId: string): Promise<Match | null> {
 	const r = await one('SELECT * FROM requests WHERE id = ?', requestId) as RequestRow | undefined;
@@ -164,7 +168,7 @@ export async function matchFor(user: User, requestId: string): Promise<Match | n
 	if (!iAmHost && r.from_user !== user.id) return null;
 	if (await blockedBetween(l.user_id, r.from_user)) return null;
 	const otherId = iAmHost ? r.from_user : l.user_id;
-	const other = await one('SELECT first_name, phone, photo, university FROM users WHERE id = ?', otherId) as Match['other'];
+	const other = await one('SELECT first_name, phone, email, photo, university FROM users WHERE id = ?', otherId) as Match['other'];
 	return { request: r, listing: l, me: user, other, iAmHost };
 }
 

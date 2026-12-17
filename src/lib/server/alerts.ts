@@ -4,6 +4,7 @@ import { one, all, run } from './db.ts';
 import { longId } from './ids.ts';
 import { misses, type Filters, type Listing } from './listings.ts';
 import { send, type Channel } from './notify.ts';
+import { hasPhone } from './auth.ts';
 import { groupPost } from './text.ts';
 import { isLang } from '../i18n/index.ts';
 
@@ -61,7 +62,7 @@ export async function alertNewListing(l: Listing, origin: string): Promise<numbe
 	for (const s of saved) {
 		if (misses(l, JSON.parse(s.query)).length) continue;
 		if (l.women_only && !(await one("SELECT 1 FROM users WHERE id = ? AND gender = 'f'", s.user_id))) continue;
-		const to = s.channel === 'whatsapp' ? s.phone : s.to_addr;
+		const to = s.channel !== 'whatsapp' ? s.to_addr : hasPhone(s.phone) ? s.phone : null;
 		if (!to) continue;
 		const lang = isLang(s.lang) ? s.lang : 'en';
 		const head = lang === 'tr' ? 'Aramana uyan yeni bir ilan:' : 'A new listing fits your search:';
@@ -77,11 +78,14 @@ export async function nudgeHosts(origin: string): Promise<number> {
 	const rows = await all(`SELECT r.id, u.phone, u.lang, su.first_name FROM requests r JOIN listings l ON l.id = r.listing_id
 			 JOIN users u ON u.id = l.user_id JOIN users su ON su.id = r.from_user
 			 WHERE r.status IN ('sent','seen') AND r.nudged_at IS NULL AND r.created_at < datetime('now','-48 hours')`) as { id: string; phone: string; lang: string; first_name: string }[];
+	let nudged = 0;
 	for (const r of rows) {
+		if (!hasPhone(r.phone)) continue;
 		const text = r.lang === 'tr' ? `${r.first_name} 2 gündür cevabını bekliyor. Tek dokunuşla cevap ver: ${origin}/requests` : `${r.first_name} has waited 2 days for your answer. Answer in one tap: ${origin}/requests`;
 		// Claim the nudge before sending, so two runs at once can't send it twice.
 		if (!(await run("UPDATE requests SET nudged_at = datetime('now') WHERE id = ? AND nudged_at IS NULL", r.id)).changes) continue;
 		await send('whatsapp', r.phone, 'nudge', text);
+		nudged++;
 	}
-	return rows.length;
+	return nudged;
 }
