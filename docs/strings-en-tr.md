@@ -1,6 +1,6 @@
 # All strings, English and Turkish side by side
 
-For the D7 check by a native Turkish speaker. 726 strings, generated from `src/lib/i18n/` on 2026-12-17 by `node scripts/strings-doc.ts`. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
+For the D7 check by a native Turkish speaker. 729 strings, generated from `src/lib/i18n/` on 2026-12-17 by `node scripts/strings-doc.ts`. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
 
 | Key | English | Türkçe |
 |---|---|---|
@@ -730,3 +730,6 @@ For the D7 check by a native Turkish speaker. 726 strings, generated from `src/l
 | `privacy.rights_kvkk` | Under Turkey’s data protection law (KVKK, article 11) you can ask what we keep about you, have it corrected or deleted, and object to how it is used. | Kişisel Verilerin Korunması Kanunu (KVKK, 11. madde) kapsamında hakkında ne tuttuğumuzu sorabilir, düzeltilmesini veya silinmesini isteyebilir ve kullanımına itiraz edebilirsin. |
 | `privacy.contact` | Write to us: | Bize yaz: |
 | `privacy.controller` | Responsible for your data (data controller): {name}. | Verilerinden sorumlu (veri sorumlusu): {name}. |
+| `post.lede_team` | Five things, then we write the post for your groups. | Beş bilgi yeter, gruplar için ilan metnini biz yazarız. |
+| `teams.start_h` | Looking for people to rent with? | Birlikte kiralayacak kişiler mi arıyorsun? |
+| `teams.start_body` | Start a team-up: say how many you will be, your budget each and the area. Others ask to join, and you pick who. | Bir ekip kur: kaç kişi olacağınızı, kişi başı bütçenizi ve semti yaz. Başkaları katılmak ister, sen seçersin. |

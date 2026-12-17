@@ -220,7 +220,7 @@
 					{#if errors.min_stay_months}<span class="err">{err('min_stay_months')}</span>{/if}
 				</div>
 				<fieldset class="field">
-					<legend>{t('post.people')}</legend>
+					<legend>{team ? t('post.people_team') : t('post.people')}</legend>
 					{#each people as p, i (i)}
 						<div class="person">
 							<input name="person_{i}_name" type="text" defaultValue={p.name} aria-label="{t('post.person_name')} {i + 1}" placeholder={t('post.person_name')} />

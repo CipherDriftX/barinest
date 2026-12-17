@@ -52,8 +52,8 @@
 	</section>
 
 	<nav class="kinds" aria-label={t('find.h1')}>
-		<a href="/" class:on={!team} aria-current={!team ? 'page' : undefined} data-sveltekit-noscroll>{t('rooms.tab_rooms')}</a>
-		<a href="/?kind=team" class:on={team} aria-current={team ? 'page' : undefined} data-sveltekit-noscroll data-testid="tab-teams">{t('rooms.tab_teams')}</a>
+		<a href="/" class:on={!team} aria-current={!team ? 'page' : undefined} data-sveltekit-noscroll>{t('rooms.tab_rooms')}{#if team && data.otherTotal}<span class="kn num">{data.otherTotal}</span>{/if}</a>
+		<a href="/?kind=team" class:on={team} aria-current={team ? 'page' : undefined} data-sveltekit-noscroll data-testid="tab-teams">{t('rooms.tab_teams')}{#if !team && data.otherTotal}<span class="kn num">{data.otherTotal}</span>{/if}</a>
 	</nav>
 
 	{#if data.total > 0}
@@ -135,6 +135,16 @@
 				{#each data.near as l (l.id)}<li><ListingCard {l} misses={l.misses} /></li>{/each}
 			</ul>
 		{/if}
+	{/if}
+	{#if team && data.total > 0}
+		<section class="alert-cta poster" aria-labelledby="team-start-h">
+			<span class="sc-ic"><Icon name="users" size={22} /></span>
+			<div>
+				<h2 id="team-start-h">{t('teams.start_h')}</h2>
+				<p>{t('teams.start_body')}</p>
+			</div>
+			<a class="btn" href="/post?kind=team" data-testid="start-team">{t('teams.start')}</a>
+		</section>
 	{/if}
 	{#if !team && data.total > 0}
 		<section class="alert-cta poster" aria-labelledby="poster-h">
@@ -228,6 +238,15 @@
 		text-decoration: none;
 		border-bottom: 2px solid transparent;
 		margin-bottom: -1px;
+	}
+	.kinds .kn {
+		margin-left: 6px;
+		padding: 0 7px;
+		border-radius: 999px;
+		background: var(--no-bg);
+		color: var(--ink);
+		font-size: 0.8125rem;
+		line-height: 20px;
 	}
 	.kinds a.on {
 		color: var(--ink);

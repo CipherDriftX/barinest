@@ -23,8 +23,14 @@
 				<ClaimLink url={form.claim.url} />
 				<p><a class="link" href="/post?for=owner" data-sveltekit-reload>{t('claim.another')}</a> · <a class="link" href="/ops?tab=claims">{t('ops.claims')}</a></p>
 			{:else}
+				{#if !data.forOwner}
+					<nav class="seg kind" aria-label={t('post.kind')}>
+						<a href="/post" class="choice" class:on={!team} aria-current={!team ? 'page' : undefined} data-sveltekit-reload>{t('post.kind_room')}</a>
+						<a href="/post?kind=team" class="choice" class:on={team} aria-current={team ? 'page' : undefined} data-sveltekit-reload data-testid="kind-team">{t('post.kind_team')}</a>
+					</nav>
+				{/if}
 				<h1>{team ? t('post.h1_team') : t('post.h1_room')}</h1>
-				{#if data.forOwner}<p class="notice" role="status">{t('post.for_owner')}</p>{:else}<p class="lede">{t('post.lede')}{#if data.groups}{' '}<strong data-testid="share-promise">{t(data.groups === 1 ? 'share.groups_one' : 'share.groups', { n: data.groups })}</strong>{/if}</p>{/if}
+				{#if data.forOwner}<p class="notice" role="status">{t('post.for_owner')}</p>{:else}<p class="lede">{team ? t('post.lede_team') : t('post.lede')}{#if data.groups}{' '}<strong data-testid="share-promise">{t(data.groups === 1 ? 'share.groups_one' : 'share.groups', { n: data.groups })}</strong>{/if}</p>{/if}
 				<PostForm districts={data.districts} universities={data.universities} values={form && 'values' in form ? form.values : {}} errors={form && 'errors' in form ? form.errors : {}} closedWarn={form && 'closedWarn' in form ? form.closedWarn : false} kind={team ? 'team' : 'room'} bind:draft />
 			{/if}
 		</div>
@@ -54,6 +60,29 @@
 <style>
 	h1 {
 		margin-top: 8px;
+	}
+	.kind {
+		display: flex;
+		gap: 8px;
+		margin-bottom: 16px;
+	}
+	.kind a {
+		flex: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		padding: 0 12px;
+		border: 1px solid var(--field);
+		border-radius: var(--r);
+		color: var(--ink);
+		font-weight: 600;
+		text-decoration: none;
+		text-align: center;
+	}
+	.kind a.on {
+		border-color: var(--ink);
+		box-shadow: inset 0 0 0 1px var(--ink);
 	}
 	.lede {
 		margin: 6px 0 24px;

@@ -826,7 +826,10 @@ export const en = {
 	'privacy.rights_me': 'Your account',
 	'privacy.rights_kvkk': 'Under Turkey’s data protection law (KVKK, article 11) you can ask what we keep about you, have it corrected or deleted, and object to how it is used.',
 	'privacy.contact': 'Write to us:',
-	'privacy.controller': 'Responsible for your data (data controller): {name}.'
+	'privacy.controller': 'Responsible for your data (data controller): {name}.',
+	'post.lede_team': 'Five things, then we write the post for your groups.',
+	'teams.start_h': 'Looking for people to rent with?',
+	'teams.start_body': 'Start a team-up: say how many you will be, your budget each and the area. Others ask to join, and you pick who.'
 } as const;
 
 export type Key = keyof typeof en;
