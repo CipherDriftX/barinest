@@ -1,19 +1,21 @@
-# Google sign-in: build notes (branch feat/google-signin)
+# Sign in with Google
 
-Asked by Aryan 2026-12-16: Google only for now, no phone, no cost. Phone comes later.
+Decided by Aryan on 2026-12-16: Google only for now, no phone, no cost. The phone comes back once there are users.
 
-Done: `src/lib/server/google.ts` (PKCE, authUrl, exchange), migration 7 (users.email, users.google_sub, google_pending).
+## How it works
 
-To build:
-1. `src/lib/server/next.ts`: move `safeNext` out of the login route and reuse it.
-2. `/auth/google` (GET): PKCE, cookies g_state, g_verifier, g_next (httpOnly, sameSite lax, 10 min), redirect to Google. Same redirect_uri string here and in exchange().
-3. `/auth/google/callback`: handle ?error=access_denied and a throwing exchange() by redirecting to /login with a message. Known google_sub: check banned_at, createSession, cookie 's', redirect. New: google_pending row (15 min), cookie g_pending, redirect /welcome. Delete g_* cookies.
-4. `/welcome`: name from Google, one gender choice, Continue. Creates the user with phone = 'google:<sub>' (placeholder, never shown), email, google_sub, phone_verified_at = now.
-5. Login page: Google button; phone form only when devDelivery() (e2e uses it). DEV_OUTBOX is not set on production (checked 2026-12-17).
-6. auth.ts: hasPhone(phone); isOperator also reads OPERATOR_EMAILS against user.email.
-7. No false badge: listings.ts toPublicAll selects phone and sets phone_verified only when hasPhone; gate badge.phone on requests (line 54) and me (line 42); add an honest "Google account" badge, EN and TR.
-8. Guard every send('whatsapp', phone) with hasPhone: requests.ts lines 70 and 138, alerts.ts lines 59 and 77.
-9. Match: select email in matchFor; mailto when the other side has no phone, never wa.me/google:. Add email to the me/data export.
-10. Strings EN+TR, unit test for exchange() with a stubbed fetch, .env.example + README (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, OPERATOR_EMAILS), svelte-check, npm test, test:e2e, ship.
+1. `/login` shows one button. `GET /auth/google` sets the cookies `g_state`, `g_verifier` and `g_next` for 10 minutes and redirects to Google (authorization code flow with PKCE).
+2. `GET /auth/google/callback` checks the state and trades the code for the profile. A known Google account gets a session, unless it is banned. A new one gets a `google_pending` row for 15 minutes and goes to `/welcome`. Every failure ends on `/login` with a message.
+3. `/welcome` asks one question (Woman, Man or Other, for women-only rooms), creates the account and signs it in.
 
-Aryan's setup after shipping: Google Cloud OAuth client, type Web application, redirect URI https://barinest.vercel.app/auth/google/callback, add both keys to Vercel project barinest, check the consent screen publishing status (Testing may limit sign-in to listed test users; unverified).
+`src/lib/server/google.ts` holds all of it, and `tests/unit/google.test.ts` runs the routes against a fake Google.
+
+## No phone yet
+
+`users.phone` is required and unique, so a Google account stores the placeholder `google:<sub>` there. Nothing may show, export or message it. Check `hasPhone(phone)` first: without a phone there is no "Phone verified" badge and no WhatsApp message, and the match page offers the person's email instead. `phone_verified_at` is also filled, because the column is required, and it means nothing without a phone.
+
+## Setup
+
+1. Google Cloud, Google Auth Platform: create an OAuth client of type "Web application" with the redirect URI `https://barinest.vercel.app/auth/google/callback`. It must match exactly.
+2. Vercel, project `barinest`, Production: add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `OPERATOR_EMAILS`, then redeploy. New values reach only new deployments.
+3. Consent screen, Audience: press "Publish app". Google says an app "In production" is open to anyone with a Google Account. In "Testing" it is limited to 100 listed test users. The same page says users don't need to be on that list when an app asks only for name, email and profile, as this one does, but that is not tested here. Source: support.google.com/cloud/answer/15549945, read 2026-12-17.

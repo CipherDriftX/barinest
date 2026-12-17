@@ -41,6 +41,7 @@ Navigation for signed-in users: a bottom bar with 4 tabs: **Find**, **Post**, **
 ### P2. Signup
 
 - **Job**: verify a real person in under 30 seconds.
+- **Now (Aryan, 2026-12-16)**: "Continue with Google" only, then one question (Woman, Man or Other). The phone flow below comes back once there are users. See `docs/google-signin.md`.
 - **Flow**: phone number, then a code by WhatsApp (SMS fallback), then first name and gender. Gender is required for women-only rules, and the screen explains why in one line.
 - **Must show**: why we ask, and the promise "your number is never shown until you both accept".
 - **States**: wrong code; code not arriving (resend after 30 s, switch channel); number already used.
