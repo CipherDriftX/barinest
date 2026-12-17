@@ -57,7 +57,7 @@
 	<footer class="foot">
 		<div class="wrap wide">
 			<p><strong>BARINEST</strong>{' · '}{t('foot.line')}</p>
-			<p class="links"><a href="/ikamet">{t('me.guide_ikamet')}</a><a href="/safety">{t('me.guide_safety')}</a><a href="/post">{t('rooms.post')}</a></p>
+			<p class="links"><a href="/ikamet">{t('me.guide_ikamet')}</a><a href="/safety">{t('me.guide_safety')}</a><a href="/post">{t('rooms.post')}</a><a href="/privacy">{t('privacy.link')}</a></p>
 		</div>
 	</footer>
 

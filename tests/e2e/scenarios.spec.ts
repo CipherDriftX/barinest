@@ -551,3 +551,22 @@ test('Team-up: a student starts a team with no photos, another asks to join, the
 	await expect(arman.getByText('Rent together with everyone on the lease.')).toBeVisible();
 	await Promise.all([actx.close(), dctx.close()]);
 });
+
+test('Privacy: one page in both languages, linked from login and the footer, no made-up contact', async ({ browser }) => {
+	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+	const page = await ctx.newPage();
+	await page.goto('/login');
+	await page.getByRole('link', { name: 'Privacy' }).first().click();
+	await page.waitForURL('**/privacy');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy');
+	await expect(page.getByText('We never sell your data')).toBeVisible();
+	await expect(page.getByText('KVKK, article 11')).toBeVisible();
+	// CONTACT_EMAIL and DATA_CONTROLLER are not set in the test server: no address is invented.
+	await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+	await expect(page.getByText('data controller')).toHaveCount(0);
+	await page.goto('/privacy?lang=tr');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gizlilik');
+	await page.goto('/');
+	await expect(page.locator('footer a[href="/privacy"]')).toBeVisible();
+	await ctx.close();
+});

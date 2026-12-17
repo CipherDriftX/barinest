@@ -190,6 +190,9 @@ export async function deleteAccount(userId: string): Promise<void> {
 		['DELETE FROM profiles WHERE user_id = ?', userId],
 		['DELETE FROM saved_searches WHERE user_id = ?', userId],
 		['DELETE FROM student_docs WHERE user_id = ?', userId],
+		// Copies of messages we sent this person (they hold their phone or email), and their own blocks.
+		['DELETE FROM outbox WHERE to_addr IN (SELECT phone FROM users WHERE id = ? UNION ALL SELECT email FROM users WHERE id = ? AND email IS NOT NULL)', userId, userId],
+		['DELETE FROM blocks WHERE blocker = ?', userId],
 		['DELETE FROM users WHERE id = ?', userId]
 	]);
 }

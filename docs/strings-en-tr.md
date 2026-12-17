@@ -1,6 +1,6 @@
 # All strings, English and Turkish side by side
 
-For the D7 check by a native Turkish speaker. 701 strings, generated from `src/lib/i18n/` on 2026-12-17 by `node scripts/strings-doc.ts`. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
+For the D7 check by a native Turkish speaker. 726 strings, generated from `src/lib/i18n/` on 2026-12-17 by `node scripts/strings-doc.ts`. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
 
 | Key | English | Türkçe |
 |---|---|---|
@@ -705,3 +705,28 @@ For the D7 check by a native Turkish speaker. 701 strings, generated from `src/l
 | `alerts.lead_team` | One email for each new team-up that fits. Never “we miss you”. | Uyan her yeni ekip için bir e-posta. Asla “seni özledik” yok. |
 | `share.groups_one` | We also share it in 1 student group for you. | Ayrıca 1 öğrenci grubunda senin için paylaşıyoruz. |
 | `status.ready_n` | We share it in {n} student groups too. Their names show here once it is posted. | Biz de {n} öğrenci grubunda paylaşıyoruz. Paylaşınca grupların adları burada görünür. |
+| `privacy.h1` | Privacy | Gizlilik |
+| `privacy.link` | Privacy | Gizlilik |
+| `privacy.lede` | What BARINEST keeps about you, why, who else handles it, and how to take it back. | BARINEST senin hakkında neyi, neden saklar, başka kim işler ve bunu nasıl geri alırsın. |
+| `privacy.keep_h` | What we keep | Neyi saklıyoruz |
+| `privacy.keep_account` | Your account: first name, gender, language, and your university and photo if you add them. With Google sign-in, your Google email and account number. Google gives us your name and email, nothing else. With WhatsApp sign-in, your phone number. | Hesabın: adın, cinsiyetin, dilin; eklersen üniversiten ve fotoğrafın. Google ile girişte Google e-postan ve hesap numaran. Google bize yalnızca adını ve e-postanı verir. WhatsApp ile girişte telefon numaran. |
+| `privacy.keep_posts` | What you post: photos, rent, area, move-in date, the first names you list, and the exact address if you give it. The address is shown only to the person you accept. | Paylaştıkların: fotoğraflar, kira, semt, taşınma tarihi, yazdığın isimler ve verirsen tam adres. Adres yalnızca kabul ettiğin kişiye gösterilir. |
+| `privacy.keep_requests` | Requests and their short messages, your answers, the alerts you turn on, and reports and blocks. | İstekler ve kısa mesajları, cevapların, açtığın bildirimler, şikâyetler ve engellemeler. |
+| `privacy.keep_docs` | A student certificate or ID, only until a person on our team checks it. Then the image is deleted. | Öğrenci belgesi veya kimliği, yalnızca ekibimizden biri kontrol edene kadar. Sonra görüntü silinir. |
+| `privacy.keep_cookie` | A random number in a cookie, to count how many people opened a room, and a sign-in cookie. We don’t store your IP address, and the site has no ads and no tracking scripts. | Bir odayı kaç kişinin açtığını saymak için çerezde rastgele bir sayı ve bir giriş çerezi. IP adresini saklamayız; sitede reklam ve takip kodu yok. |
+| `privacy.why_h` | Why | Neden |
+| `privacy.why` | To run the site: show rooms and team-ups, pass on requests, share contact details when both people say yes, send the messages you asked for, and keep people safe (reports, bans, women-only rooms). | Siteyi çalıştırmak için: odaları ve ekipleri göstermek, istekleri iletmek, iki taraf da evet deyince iletişim bilgilerini paylaşmak, istediğin mesajları göndermek ve insanları güvende tutmak (şikâyetler, yasaklar, sadece kadınlara açık odalar). |
+| `privacy.never` | We never sell your data, never show ads, and never share your contact details before you both say yes. | Verini asla satmayız, asla reklam göstermeyiz ve ikiniz de evet demeden iletişim bilgilerini asla paylaşmayız. |
+| `privacy.who_h` | Who sees it | Kim görür |
+| `privacy.who_users` | Other users see your first name, your badges and what you post. Your phone number or email only goes to someone you both said yes to. | Diğer kullanıcılar adını, rozetlerini ve paylaştıklarını görür. Telefon numaran veya e-postan yalnızca karşılıklı evet dediğin kişiye gider. |
+| `privacy.who_vercel` | Vercel runs the site and Turso keeps the database, both on servers in Dublin, Ireland. Vercel keeps its own short request logs. | Siteyi Vercel çalıştırır, veritabanını Turso tutar; ikisi de İrlanda, Dublin’deki sunucularda. Vercel kendi kısa istek kayıtlarını tutar. |
+| `privacy.who_google` | Google: sign-in with Google, and Google Maps, which gets a room’s address or area to work out walking times. | Google: Google ile giriş ve yürüme sürelerini hesaplamak için bir odanın adresini veya semtini alan Google Haritalar. |
+| `privacy.who_send` | Resend sends our emails. WhatsApp (Meta) or Telegram carry our messages if you use them. | E-postalarımızı Resend gönderir. Kullanırsan mesajlarımızı WhatsApp (Meta) veya Telegram taşır. |
+| `privacy.time_h` | How long | Ne kadar süre |
+| `privacy.time` | Your data stays while your account exists. We keep a copy of each message we send for {days} days, to check it arrived. Sign-in codes go after a day. | Verin hesabın var oldukça kalır. Ulaştığını kontrol etmek için gönderdiğimiz her mesajın bir kopyasını {days} gün tutarız. Giriş kodları bir gün sonra silinir. |
+| `privacy.rights_h` | Take it back | Geri al |
+| `privacy.rights_self` | Download everything we keep about you, or delete your account, from your account page. Deleting removes your account, rooms, photos, requests, alerts and our copies of messages to you at once. Reports about someone stay, so a banned person can’t come back clean. | Hakkında tuttuğumuz her şeyi indirebilir veya hesabını silebilirsin; ikisi de hesap sayfanda. Silmek hesabını, odalarını, fotoğraflarını, isteklerini, bildirimlerini ve sana giden mesajların kopyalarını hemen kaldırır. Biri hakkındaki şikâyetler kalır; böylece yasaklanan biri temiz bir sayfayla dönemez. |
+| `privacy.rights_me` | Your account | Hesabın |
+| `privacy.rights_kvkk` | Under Turkey’s data protection law (KVKK, article 11) you can ask what we keep about you, have it corrected or deleted, and object to how it is used. | Kişisel Verilerin Korunması Kanunu (KVKK, 11. madde) kapsamında hakkında ne tuttuğumuzu sorabilir, düzeltilmesini veya silinmesini isteyebilir ve kullanımına itiraz edebilirsin. |
+| `privacy.contact` | Write to us: | Bize yaz: |
+| `privacy.controller` | Responsible for your data (data controller): {name}. | Verilerinden sorumlu (veri sorumlusu): {name}. |

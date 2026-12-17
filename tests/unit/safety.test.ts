@@ -7,6 +7,7 @@ import { startLogin, verifyLogin, deleteAccount, type User } from '../../src/lib
 import { lastDevMessage } from '../../src/lib/server/notify.ts';
 import { parseListing, createListing, getListing, toPublic } from '../../src/lib/server/listings.ts';
 import { sendRequest, decide, matchFor, DAILY_LIMIT, block, outgoing } from '../../src/lib/server/requests.ts';
+import { housekeep } from '../../src/lib/server/housekeep.ts';
 
 process.env.NODE_ENV = 'test';
 const ORIGIN = 'http://test.local';
@@ -169,6 +170,22 @@ test('deleting an account removes its rows even without foreign-key cascades', a
 	for (const [t, col] of [['users', 'id'], ['listings', 'user_id'], ['sessions', 'user_id']] as const)
 		assert.equal(((await one(`SELECT COUNT(*) AS n FROM ${t} WHERE ${col} = ?`, host.id)) as { n: number }).n, 0, t);
 	assert.equal(((await one('SELECT COUNT(*) AS n FROM requests WHERE listing_id = ?', id)) as { n: number }).n, 0, 'requests');
+	// The sign-in code and the "new request" message went to the host's phone: no copy stays.
+	assert.equal(((await one('SELECT COUNT(*) AS n FROM outbox WHERE to_addr = ?', host.phone)) as { n: number }).n, 0, 'outbox');
+	assert.ok(((await one('SELECT COUNT(*) AS n FROM outbox WHERE to_addr = ?', sara.phone)) as { n: number }).n > 0, 'other people keep theirs');
+});
+
+test('housekeeping drops message copies after 90 days and dead codes and sessions', async () => {
+	const ali = await signup('m');
+	await run("INSERT INTO outbox (channel, to_addr, kind, body, created_at) VALUES ('email', 'old@x.com', 'nudge', 'b', datetime('now', '-91 days'))");
+	await run("INSERT INTO outbox (channel, to_addr, kind, body, created_at) VALUES ('email', 'new@x.com', 'nudge', 'b', datetime('now', '-89 days'))");
+	await run("INSERT INTO otp (phone, code_hash, expires_at, sent_at) VALUES ('+905320000000', 'h', ?, ?)", new Date(Date.now() - 2 * 86_400_000).toISOString(), new Date().toISOString());
+	await run("INSERT INTO sessions (id, user_id, expires_at) VALUES ('dead', ?, ?)", ali.id, new Date(Date.now() - 1000).toISOString());
+	await housekeep();
+	assert.deepEqual(((await all("SELECT to_addr FROM outbox WHERE to_addr LIKE '%@x.com'")) as { to_addr: string }[]).map((r) => r.to_addr), ['new@x.com']);
+	assert.equal(await one("SELECT 1 FROM otp WHERE phone = '+905320000000'"), undefined);
+	assert.equal(await one("SELECT 1 FROM sessions WHERE id = 'dead'"), undefined);
+	assert.ok(await one('SELECT 1 FROM sessions WHERE user_id = ?', ali.id), 'live session kept');
 });
 
 test('only Turkish (+90) numbers can sign in for now', async () => {

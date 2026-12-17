@@ -801,7 +801,32 @@ export const en = {
 	'teams.show': 'Show team-ups',
 	'alerts.lead_team': 'One email for each new team-up that fits. Never “we miss you”.',
 	'share.groups_one': 'We also share it in 1 student group for you.',
-	'status.ready_n': 'We share it in {n} student groups too. Their names show here once it is posted.'
+	'status.ready_n': 'We share it in {n} student groups too. Their names show here once it is posted.',
+	'privacy.h1': 'Privacy',
+	'privacy.link': 'Privacy',
+	'privacy.lede': 'What BARINEST keeps about you, why, who else handles it, and how to take it back.',
+	'privacy.keep_h': 'What we keep',
+	'privacy.keep_account': 'Your account: first name, gender, language, and your university and photo if you add them. With Google sign-in, your Google email and account number. Google gives us your name and email, nothing else. With WhatsApp sign-in, your phone number.',
+	'privacy.keep_posts': 'What you post: photos, rent, area, move-in date, the first names you list, and the exact address if you give it. The address is shown only to the person you accept.',
+	'privacy.keep_requests': 'Requests and their short messages, your answers, the alerts you turn on, and reports and blocks.',
+	'privacy.keep_docs': 'A student certificate or ID, only until a person on our team checks it. Then the image is deleted.',
+	'privacy.keep_cookie': 'A random number in a cookie, to count how many people opened a room, and a sign-in cookie. We don’t store your IP address, and the site has no ads and no tracking scripts.',
+	'privacy.why_h': 'Why',
+	'privacy.why': 'To run the site: show rooms and team-ups, pass on requests, share contact details when both people say yes, send the messages you asked for, and keep people safe (reports, bans, women-only rooms).',
+	'privacy.never': 'We never sell your data, never show ads, and never share your contact details before you both say yes.',
+	'privacy.who_h': 'Who sees it',
+	'privacy.who_users': 'Other users see your first name, your badges and what you post. Your phone number or email only goes to someone you both said yes to.',
+	'privacy.who_vercel': 'Vercel runs the site and Turso keeps the database, both on servers in Dublin, Ireland. Vercel keeps its own short request logs.',
+	'privacy.who_google': 'Google: sign-in with Google, and Google Maps, which gets a room’s address or area to work out walking times.',
+	'privacy.who_send': 'Resend sends our emails. WhatsApp (Meta) or Telegram carry our messages if you use them.',
+	'privacy.time_h': 'How long',
+	'privacy.time': 'Your data stays while your account exists. We keep a copy of each message we send for {days} days, to check it arrived. Sign-in codes go after a day.',
+	'privacy.rights_h': 'Take it back',
+	'privacy.rights_self': 'Download everything we keep about you, or delete your account, from your account page. Deleting removes your account, rooms, photos, requests, alerts and our copies of messages to you at once. Reports about someone stay, so a banned person can’t come back clean.',
+	'privacy.rights_me': 'Your account',
+	'privacy.rights_kvkk': 'Under Turkey’s data protection law (KVKK, article 11) you can ask what we keep about you, have it corrected or deleted, and object to how it is used.',
+	'privacy.contact': 'Write to us:',
+	'privacy.controller': 'Responsible for your data (data controller): {name}.'
 } as const;
 
 export type Key = keyof typeof en;
