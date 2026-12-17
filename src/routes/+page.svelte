@@ -32,7 +32,7 @@
 			<h1 class="rise">{t('rooms.h1')}</h1>
 			<p class="lede rise d1">{t('rooms.lede')}</p>
 		</div>
-		<!-- Desktop only: the product at work, drawn, not a postcard. -->
+		<!-- Desktop only: the product at work. Room photo: Mitchell Luo on Unsplash (Unsplash License), see DESIGN.md. -->
 		<div class="scene" aria-hidden="true">
 			<div class="sc-req">
 				<p class="sc-k">{t('scene.req')}</p>
@@ -40,7 +40,10 @@
 				<p class="sc-lock"><Icon name="lock" size={14} />{t('scene.lock')}</p>
 			</div>
 			<div class="sc-card">
-				<span class="sc-ph"><img src="/logo/mark.svg" alt="" width="56" height="56" /></span>
+				<span class="sc-ph">
+					<img class="sc-photo" src="/img/hero-room.webp" alt="" width="720" height="458" fetchpriority="high" />
+					<span class="sc-tm"><img src="/logo/mark.svg" alt="" width="16" height="16" />BARINEST</span>
+				</span>
 				<p class="sc-price">12,000 TL<span>{t('rooms.month')}</span></p>
 				<p class="sc-where">Altunizade, Üsküdar</p>
 				<span class="chip ok"><Icon name="check" size={14} />{t('chip.lease')}</span>
@@ -398,12 +401,33 @@
 			gap: 4px;
 		}
 		.sc-ph {
+			position: relative;
 			height: 150px;
 			border-radius: 10px;
 			margin-bottom: 6px;
-			background: var(--accent-bg);
-			display: grid;
-			place-items: center;
+			overflow: hidden;
+			background: var(--bg-2);
+		}
+		.sc-photo {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+		/* Our mark on the photo, like a trademark in the corner. */
+		.sc-tm {
+			position: absolute;
+			left: 8px;
+			bottom: 8px;
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+			padding: 4px 8px 4px 6px;
+			border-radius: 999px;
+			background: rgb(255 255 255 / 0.92);
+			font-size: 0.625rem;
+			font-weight: 700;
+			letter-spacing: 0.12em;
+			color: var(--ink);
 		}
 		.sc-price {
 			font-weight: 700;
