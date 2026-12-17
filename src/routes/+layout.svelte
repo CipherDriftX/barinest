@@ -60,8 +60,15 @@
 
 	<footer class="foot">
 		<div class="wrap wide">
-			<p><strong>BARINEST</strong>{' · '}{t('foot.line')}</p>
-			<p class="links"><a href="/ikamet">{t('me.guide_ikamet')}</a><a href="/safety">{t('me.guide_safety')}</a><a href="/post">{t('rooms.post')}</a><a href="/privacy">{t('privacy.link')}</a></p>
+			<div class="f-brand">
+				<a class="f-logo" href="/"><img src="/logo/mark.svg" alt="" width="28" height="28" /><strong>BARINEST</strong></a>
+				<p>{t('foot.line')}</p>
+			</div>
+			<nav class="f-cols" aria-label="BARINEST">
+				<div><h2>{t('foot.find')}</h2><a href="/">{t('rooms.tab_rooms')}</a><a href="/?kind=team">{t('rooms.tab_teams')}</a></div>
+				<div><h2>{t('foot.post')}</h2><a href="/post">{t('rooms.post')}</a><a href="/post?kind=team">{t('teams.start')}</a></div>
+				<div><h2>{t('foot.guides')}</h2><a href="/ikamet">{t('me.guide_ikamet')}</a><a href="/safety">{t('me.guide_safety')}</a><a href="/privacy">{t('privacy.link')}</a></div>
+			</nav>
 		</div>
 	</footer>
 
@@ -213,19 +220,41 @@
 		.foot .wrap {
 			display: flex;
 			justify-content: space-between;
-			gap: 24px;
+			gap: 48px;
+			padding-top: 28px;
+			padding-bottom: 28px;
 		}
-		.foot strong {
+		.f-logo {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			text-decoration: none;
 			color: var(--ink);
+			letter-spacing: 0.08em;
 		}
-		.links {
+		.f-brand p {
+			margin-top: 10px;
+		}
+		.f-cols {
 			display: flex;
-			gap: 20px;
+			gap: 72px;
 		}
-		.links a {
+		.f-cols div {
+			display: grid;
+			gap: 10px;
+			align-content: start;
+		}
+		.f-cols h2 {
+			font-size: 0.8125rem;
+			font-weight: 700;
+			color: var(--ink);
+			margin-bottom: 4px;
+		}
+		.f-cols a {
 			text-decoration: none;
 		}
-		.links a:hover {
+		.f-cols a:hover {
+			color: var(--ink);
 			text-decoration: underline;
 		}
 	}

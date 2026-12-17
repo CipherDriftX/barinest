@@ -810,5 +810,10 @@ export const tr: Record<Key, string> = {
 	'privacy.controller': 'Verilerinden sorumlu (veri sorumlusu): {name}.',
 	'post.lede_team': 'Beş bilgi yeter, gruplar için ilan metnini biz yazarız.',
 	'teams.start_h': 'Birlikte kiralayacak kişiler mi arıyorsun?',
-	'teams.start_body': 'Bir ekip kur: kaç kişi olacağınızı, kişi başı bütçenizi ve semti yaz. Başkaları katılmak ister, sen seçersin.'
+	'teams.start_body': 'Bir ekip kur: kaç kişi olacağınızı, kişi başı bütçenizi ve semti yaz. Başkaları katılmak ister, sen seçersin.',
+	'home.ik_h': 'Her oda ikamet sorusunu yanıtlar',
+	'home.ik_lede': 'Kimseye yazmadan önce, oraya adres kaydı yaptırıp yaptıramayacağını bilirsin.',
+	'foot.find': 'Bul',
+	'foot.post': 'İlan ver',
+	'foot.guides': 'Rehberler'
 };

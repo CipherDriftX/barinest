@@ -1,6 +1,6 @@
 # All strings, English and Turkish side by side
 
-For the D7 check by a native Turkish speaker. 729 strings, generated from `src/lib/i18n/` on 2026-12-17 by `node scripts/strings-doc.ts`. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
+For the D7 check by a native Turkish speaker. 734 strings, generated from `src/lib/i18n/` on 2026-12-17 by `node scripts/strings-doc.ts`. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
 
 | Key | English | Türkçe |
 |---|---|---|
@@ -733,3 +733,8 @@ For the D7 check by a native Turkish speaker. 729 strings, generated from `src/l
 | `post.lede_team` | Five things, then we write the post for your groups. | Beş bilgi yeter, gruplar için ilan metnini biz yazarız. |
 | `teams.start_h` | Looking for people to rent with? | Birlikte kiralayacak kişiler mi arıyorsun? |
 | `teams.start_body` | Start a team-up: say how many you will be, your budget each and the area. Others ask to join, and you pick who. | Bir ekip kur: kaç kişi olacağınızı, kişi başı bütçenizi ve semti yaz. Başkaları katılmak ister, sen seçersin. |
+| `home.ik_h` | Every room answers the ikamet question | Her oda ikamet sorusunu yanıtlar |
+| `home.ik_lede` | Before you message anyone, you know if you can register your address there. | Kimseye yazmadan önce, oraya adres kaydı yaptırıp yaptıramayacağını bilirsin. |
+| `foot.find` | Find | Bul |
+| `foot.post` | Post | İlan ver |
+| `foot.guides` | Guides | Rehberler |

@@ -56,6 +56,20 @@ Light only (`color-scheme: light`, no dark mode).
 - Settings-type pages (Your room, Requests, Me, Match) stay a 720 px column under the header.
 - The fixed bottom bars become part of the page, and the filter sheet becomes a centred dialog (from 640 px).
 
+## Home sections (2026-12-17)
+
+Aryan asked for more layout ("so flat and boring"). The home is now a stack of full-width bands, each with its content in the 1200 px wrap, alternating warm grey (`--bg-2`), white and one ink band:
+
+1. Hero on warm grey: the title at `clamp(2.125rem, ..., 4rem)` with -0.035em tracking, a 16 to 20 px lede, and the drawn scene on desktop.
+2. The list: the Rooms / Team-ups tabs, filters and cards (unchanged).
+3. How it works on grey: three steps with large red numerals (the order matters, so numbers are earned), under a hairline on desktop.
+4. The ikamet answer on white: heading and lede on the left, the three real answers (chip and help text) as tiles on the right.
+5. Team-ups on ink (`--ink`), rooms tab only: a red round icon, the heading, the lease and deposit notes, a white button.
+6. Safety rules on white: the four rules from /safety with red-tint round icons, 2 columns on desktop.
+7. A column footer on desktop: mark and tagline, then Find, Post and Guides.
+
+Band headings: `clamp(1.625rem, ..., 2.5rem)`, -0.03em. Bands are 56 px tall padding on a phone, 96 px on desktop. Every word in the bands is an existing product string; no invented numbers, names or quotes.
+
 ## Rules
 
 - Phone first at 360 px. The main action is always in the thumb zone.
