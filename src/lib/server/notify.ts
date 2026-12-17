@@ -8,7 +8,8 @@ export type Channel = 'whatsapp' | 'telegram' | 'email';
 
 export function providerReady(channel: Channel): boolean {
 	if (channel === 'whatsapp') return Boolean(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_ID);
-	// Telegram and email senders don't exist; never mark their messages as sent.
+	if (channel === 'email') return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+	// No Telegram sender exists; never mark its messages as sent.
 	return false;
 }
 
@@ -21,7 +22,8 @@ export function channelsAvailable(): Channel[] {
 	return all.filter((c) => providerReady(c) || devDelivery());
 }
 
-export async function send(channel: Channel, to: string, kind: string, body: string): Promise<boolean> {
+// An email needs a subject line; the other channels ignore it.
+export async function send(channel: Channel, to: string, kind: string, body: string, subject?: string): Promise<boolean> {
 	const ready = providerReady(channel);
 	if (!ready && !devDelivery()) return false;
 	const info = await run('INSERT INTO outbox (channel, to_addr, kind, body, status) VALUES (?, ?, ?, ?, ?)', channel, to, kind, body, ready ? 'queued' : 'dev');
@@ -31,6 +33,7 @@ export async function send(channel: Channel, to: string, kind: string, body: str
 	}
 	try {
 		if (channel === 'whatsapp') await sendWhatsApp(to, kind, body);
+		if (channel === 'email') await sendEmail(to, subject ?? 'Barinest', body);
 		await run("UPDATE outbox SET status='sent', sent_at=datetime('now') WHERE id=?", info.lastId);
 		return true;
 	} catch (e) {
@@ -65,6 +68,17 @@ async function sendWhatsApp(to: string, kind: string, body: string): Promise<voi
 		body: JSON.stringify(payload)
 	});
 	if (!res.ok) throw new Error(`whatsapp ${res.status}: ${(await res.text()).slice(0, 300)}`);
+}
+
+// Resend's HTTP API (resend.com/docs/api-reference/emails/send-email). It sends only from a
+// domain verified in the Resend account, so EMAIL_FROM must be an address on that domain.
+async function sendEmail(to: string, subject: string, body: string): Promise<void> {
+	const res = await fetch('https://api.resend.com/emails', {
+		method: 'POST',
+		headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+		body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [to], subject, text: body })
+	});
+	if (!res.ok) throw new Error(`email ${res.status}: ${(await res.text()).slice(0, 300)}`);
 }
 
 // For tests and the dev console: the latest dev message to an address.

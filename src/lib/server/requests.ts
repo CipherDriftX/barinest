@@ -3,7 +3,7 @@
 import { one, all, run } from './db.ts';
 import { longId } from './ids.ts';
 import { getListing, type Listing } from './listings.ts';
-import { send } from './notify.ts';
+import { tell, type Reachable } from './contact.ts';
 import { hasPhone, type User } from './auth.ts';
 
 export const DAILY_LIMIT = 5;
@@ -67,16 +67,16 @@ export async function sendRequest(user: User, listingId: string, intro: string, 
 		DAILY_LIMIT
 	);
 	if (!ins.changes) return { ok: false, error: (await usedToday(user.id)) >= DAILY_LIMIT ? 'limit' : 'duplicate' };
-	const host = await one('SELECT phone, first_name, lang FROM users WHERE id = ?', l!.user_id) as { phone: string; first_name: string; lang: string };
-	if (hasPhone(host.phone))
-		await send(
-			'whatsapp',
-			host.phone,
-			'new_request',
-			host.lang === 'tr'
-				? `${user.first_name} ilanına istek gönderdi. Kabul veya ret: ${origin}/requests`
-				: `${user.first_name} sent a request for your listing. Accept or decline: ${origin}/requests`
-		);
+	const host = await one('SELECT phone, email, first_name, lang FROM users WHERE id = ?', l!.user_id) as Reachable & { first_name: string; lang: string };
+	const htr = host.lang === 'tr';
+	await tell(
+		host,
+		'new_request',
+		htr
+			? `${user.first_name} ilanına istek gönderdi. Kabul veya ret: ${origin}/requests`
+			: `${user.first_name} sent a request for your listing. Accept or decline: ${origin}/requests`,
+		htr ? `${user.first_name} odan için istek gönderdi` : `${user.first_name} asked about your room`
+	);
 	return { ok: true, id };
 }
 
@@ -138,21 +138,26 @@ export async function decide(user: User, requestId: string, accept: boolean, rea
 		r.id
 	);
 	if (!upd.changes) return false;
-	const seeker = await one('SELECT phone, lang FROM users WHERE id = ?', r.from_user) as { phone: string; lang: string };
+	const seeker = await one('SELECT phone, email, lang FROM users WHERE id = ?', r.from_user) as Reachable & { lang: string };
 	const tr = seeker.lang === 'tr';
-	if (hasPhone(seeker.phone))
-		await send(
-			'whatsapp',
-			seeker.phone,
-			accept ? 'accepted' : 'declined',
-			accept
-				? tr
-					? `Eşleştiniz! ${user.first_name} isteğini kabul etti: ${origin}/match/${r.id}`
-					: `It's a match. ${user.first_name} accepted your request: ${origin}/match/${r.id}`
-				: tr
-					? `${user.first_name} bu sefer kabul etmedi. Benzer odalar: ${origin}/`
-					: `${user.first_name} said no this time. Similar rooms: ${origin}/`
-		);
+	await tell(
+		seeker,
+		accept ? 'accepted' : 'declined',
+		accept
+			? tr
+				? `Eşleştiniz! ${user.first_name} isteğini kabul etti: ${origin}/match/${r.id}`
+				: `It's a match. ${user.first_name} accepted your request: ${origin}/match/${r.id}`
+			: tr
+				? `${user.first_name} bu sefer kabul etmedi. Benzer odalar: ${origin}/`
+				: `${user.first_name} said no this time. Similar rooms: ${origin}/`,
+		accept
+			? tr
+				? `${user.first_name} isteğini kabul etti`
+				: `${user.first_name} accepted your request`
+			: tr
+				? `${user.first_name} isteğine cevap verdi`
+				: `${user.first_name} answered your request`
+	);
 	return true;
 }
 

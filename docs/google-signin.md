@@ -12,7 +12,7 @@ Decided by Aryan on 2026-12-16: Google only for now, no phone, no cost. The phon
 
 ## No phone yet
 
-`users.phone` is required and unique, so a Google account stores the placeholder `google:<sub>` there. Nothing may show, export or message it. Check `hasPhone(phone)` first: without a phone there is no "Phone verified" badge and no WhatsApp message, and the match page offers the person's email instead. `phone_verified_at` is also filled, because the column is required, and it means nothing without a phone.
+`users.phone` is required and unique, so a Google account stores the placeholder `google:<sub>` there. Nothing may show, export or message it. Check `hasPhone(phone)` first: without a phone there is no "Phone verified" badge and no WhatsApp message, and the match page offers the person's email instead. Messages to a Google account (a new request, an answer, a 48 h nudge, a room alert) go to its own email through `tell()` in `src/lib/server/contact.ts`, once `RESEND_API_KEY` and `EMAIL_FROM` are set. `phone_verified_at` is also filled, because the column is required, and it means nothing without a phone.
 
 ## Setup
 

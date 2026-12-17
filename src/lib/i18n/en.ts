@@ -665,6 +665,7 @@ export const en = {
 	'next.1_sub': 'Your contact details are still hidden.',
 	'next.2': '{host} accepts or declines',
 	'next.2_sub': 'You’ll see the answer on your Requests page.',
+	'next.2_sub_told': 'We’ll tell you when they answer. You’ll also see it on your Requests page.',
 	'next.3': 'If it’s a yes, you both get each other’s contact details',
 	'next.3_sub': 'Then you arrange a visit. Never pay before you see the room.',
 	'sent.sent': 'Waiting for an answer',

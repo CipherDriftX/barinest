@@ -646,6 +646,7 @@ export const tr: Record<Key, string> = {
 	'next.1_sub': 'İletişim bilgilerin hâlâ gizli.',
 	'next.2': '{host} kabul eder ya da reddeder',
 	'next.2_sub': 'Cevabı İstekler sayfanda görürsün.',
+	'next.2_sub_told': 'Cevap verince sana haber veririz. Cevabı İstekler sayfanda da görürsün.',
 	'next.3': 'Cevap evetse, birbirinizin iletişim bilgilerini alırsınız',
 	'next.3_sub': 'Sonra bir ziyaret ayarlarsınız. Odayı görmeden asla ödeme yapma.',
 	'sent.sent': 'Cevap bekleniyor',

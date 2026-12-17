@@ -164,7 +164,7 @@ async function person(sub: string, name: string, gender: Gender): Promise<User> 
 	return (await userFromSession((await finishSignup(r.token, gender, 'en'))!))!;
 }
 
-test('a Google account has no phone: no phone badge, no WhatsApp message, and email only after a match', async () => {
+test('a Google account has no phone: no phone badge, no WhatsApp message, its own email gets the news, and the other email only after a match', async () => {
 	const host = await person('1', 'Leila', 'f');
 	const guest = await person('2', 'Omid', 'm');
 	assert.equal(hasPhone(host.phone), false);
@@ -187,10 +187,19 @@ test('a Google account has no phone: no phone badge, no WhatsApp message, and em
 	assert.equal(await matchFor(host, r.id), null);
 
 	await run("UPDATE requests SET created_at = datetime('now','-49 hours')");
+	assert.equal(await nudgeHosts(ORIGIN), 1);
 	assert.equal(await nudgeHosts(ORIGIN), 0);
 	assert.equal(await decide(host, r.id, true, null, ORIGIN), true);
 	assert.equal((await matchFor(host, r.id))!.other.email, 'omid@gmail.com');
-	assert.equal((await one('SELECT COUNT(*) AS n FROM outbox'))!.n, 0);
+	const out = (await all('SELECT channel, to_addr, kind, body FROM outbox ORDER BY id')) as { channel: string; to_addr: string; kind: string; body: string }[];
+	assert.deepEqual(out.map((o) => [o.channel, o.to_addr, o.kind]), [
+		['email', 'leila@gmail.com', 'new_request'],
+		['email', 'leila@gmail.com', 'nudge'],
+		['email', 'omid@gmail.com', 'accepted']
+	]);
+	// Each email goes to its owner and never carries the other person's address.
+	assert.doesNotMatch(out[0].body + out[1].body, /omid@/);
+	assert.doesNotMatch(out[2].body, /leila@/);
 });
 
 test('OPERATOR_EMAILS opens the operator console for that Google account only', async () => {

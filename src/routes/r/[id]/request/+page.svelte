@@ -20,7 +20,7 @@
 			<h1>{t('request.sent_h')}</h1>
 			<ol class="steps">
 				<li class="done"><span class="dot"><Icon name="check" size={14} /></span><span><strong>{t('next.1', { host: l.host })}</strong><small>{t('next.1_sub')}</small></span></li>
-				<li><span class="dot">2</span><span><strong>{t('next.2', { host: l.host })}</strong><small>{t('next.2_sub')}</small></span></li>
+				<li><span class="dot">2</span><span><strong>{t('next.2', { host: l.host })}</strong><small>{t(data.told ? 'next.2_sub_told' : 'next.2_sub')}</small></span></li>
 				<li><span class="dot">3</span><span><strong>{t('next.3')}</strong><small>{t('next.3_sub')}</small></span></li>
 			</ol>
 			<p class="muted small num">{t('request.left', { n: data.left, max: data.max })}</p>
