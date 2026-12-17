@@ -510,6 +510,8 @@ test('Team-up: a student starts a team with no photos, another asks to join, the
 	await expect(arman.getByRole('heading', { name: 'No team-ups yet' })).toBeVisible();
 	await arman.getByTestId('start-team').tap();
 	await expect(arman.getByRole('heading', { name: 'Start a team-up' })).toBeVisible();
+	// /post switches between a room and a team-up.
+	await expect(arman.getByTestId('kind-team')).toHaveAttribute('aria-current', 'page');
 	// A team has no flat yet: no photos, no ikamet question.
 	await expect(arman.locator('input[name=photos]')).toHaveCount(0);
 	await expect(arman.locator('input[name=ikamet]')).toHaveCount(0);
@@ -533,6 +535,8 @@ test('Team-up: a student starts a team with no photos, another asks to join, the
 	await deniz.getByTestId('tab-teams').click();
 	await deniz.waitForURL(/\?kind=team/);
 	await expect(deniz.getByText('1 team-up')).toBeVisible();
+	// Once teams exist, a second seeker can still start one from the tab.
+	await expect(deniz.getByTestId('start-team')).toHaveAttribute('href', '/post?kind=team');
 	await deniz.locator(`a[href="/r/${id}"]`).click();
 	await expect(deniz.getByRole('heading', { name: '3 people want to rent in Kadıköy' })).toBeVisible();
 	await expect(deniz.getByText('How renting together works')).toBeVisible();

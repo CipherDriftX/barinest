@@ -807,5 +807,8 @@ export const tr: Record<Key, string> = {
 	'privacy.rights_me': 'Hesabın',
 	'privacy.rights_kvkk': 'Kişisel Verilerin Korunması Kanunu (KVKK, 11. madde) kapsamında hakkında ne tuttuğumuzu sorabilir, düzeltilmesini veya silinmesini isteyebilir ve kullanımına itiraz edebilirsin.',
 	'privacy.contact': 'Bize yaz:',
-	'privacy.controller': 'Verilerinden sorumlu (veri sorumlusu): {name}.'
+	'privacy.controller': 'Verilerinden sorumlu (veri sorumlusu): {name}.',
+	'post.lede_team': 'Beş bilgi yeter, gruplar için ilan metnini biz yazarız.',
+	'teams.start_h': 'Birlikte kiralayacak kişiler mi arıyorsun?',
+	'teams.start_body': 'Bir ekip kur: kaç kişi olacağınızı, kişi başı bütçenizi ve semti yaz. Başkaları katılmak ister, sen seçersin.'
 };
