@@ -304,12 +304,10 @@ For the D7 check by a native Turkish speaker. 701 strings, generated from `src/l
 | `post.err.phone` | Remove phone numbers. People get your contact details after you accept them. | Telefon numaralarını sil. Kabul ettiğin kişiler iletişim bilgilerini zaten alır. |
 | `status.h1` | Your room | Odan |
 | `status.ready_text` | Ready to post in groups | Gruplara yapıştırmaya hazır |
-| `status.ready_hint` | We also post it in the student groups we work with. | Birlikte çalıştığımız öğrenci gruplarında biz de paylaşırız. |
 | `status.text_en` | English | English |
 | `status.text_tr` | Türkçe | Türkçe |
 | `status.text_fa` | فارسی | فارسی |
 | `status.shared_in` | Shared in | Paylaşıldığı yerler |
-| `status.shared_none` | Not shared in any group yet. Our team posts new listings in the student groups during the day. | Henüz hiçbir grupta paylaşılmadı. Ekibimiz yeni ilanları gün içinde öğrenci gruplarında paylaşıyor. |
 | `status.views` | Views | Görüntülenme |
 | `status.views_note` | People who opened the link. Link previews in chats are not counted. | Bağlantıyı açan kişiler. Sohbetlerdeki bağlantı önizlemeleri sayılmaz. |
 | `status.requests` | Requests | İstekler |
@@ -618,7 +616,7 @@ For the D7 check by a native Turkish speaker. 701 strings, generated from `src/l
 | `how.2` | Send a short request. Your contact details stay hidden. | Kısa bir istek gönder. İletişim bilgilerin gizli kalır. |
 | `how.3` | If you both say yes, you get each other’s contact details. | İkiniz de evet derseniz, birbirinizin iletişim bilgilerini alırsınız. |
 | `start.have_h` | Have a room? | Odan mı var? |
-| `start.have` | Post it in about a minute. We write the post for your groups, in English and Turkish. | Yaklaşık bir dakikada ilan ver. Grupların için İngilizce ve Türkçe ilan metnini biz yazarız. |
+| `start.have` | Your room gets one link with all the photos, the price and the area. Paste it in every group: it won’t get buried, and requests come to you in one place. | Odanın tüm fotoğrafları, fiyatı ve semti tek bir bağlantıda. Bu bağlantıyı her gruba yapıştır: kaybolmaz ve istekler tek bir yerde sana gelir. |
 | `start.need_h` | Looking for a room? | Oda mı arıyorsun? |
 | `start.need` | Rooms show up here as soon as they are posted. Until then, see what the ikamet office asks for. | Odalar ilan verildiği anda burada görünür. O zamana kadar ikamet ofisinin ne istediğine bak. |
 | `scene.req` | Request to Elif | Elif’e istek |
@@ -705,3 +703,5 @@ For the D7 check by a native Turkish speaker. 701 strings, generated from `src/l
 | `status.h1_team` | Your team-up | Ekibin |
 | `teams.show` | Show team-ups | Ekipleri göster |
 | `alerts.lead_team` | One email for each new team-up that fits. Never “we miss you”. | Uyan her yeni ekip için bir e-posta. Asla “seni özledik” yok. |
+| `share.groups_one` | We also share it in 1 student group for you. | Ayrıca 1 öğrenci grubunda senin için paylaşıyoruz. |
+| `status.ready_n` | We share it in {n} student groups too. Their names show here once it is posted. | Biz de {n} öğrenci grubunda paylaşıyoruz. Paylaşınca grupların adları burada görünür. |

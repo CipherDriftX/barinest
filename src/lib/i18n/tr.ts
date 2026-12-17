@@ -315,12 +315,10 @@ export const tr: Record<Key, string> = {
 
 	'status.h1': 'Odan',
 	'status.ready_text': 'Gruplara yapıştırmaya hazır',
-	'status.ready_hint': 'Birlikte çalıştığımız öğrenci gruplarında biz de paylaşırız.',
 	'status.text_en': 'English',
 	'status.text_tr': 'Türkçe',
 	'status.text_fa': 'فارسی',
 	'status.shared_in': 'Paylaşıldığı yerler',
-	'status.shared_none': 'Henüz hiçbir grupta paylaşılmadı. Ekibimiz yeni ilanları gün içinde öğrenci gruplarında paylaşıyor.',
 	'status.views': 'Görüntülenme',
 	'status.views_note': 'Bağlantıyı açan kişiler. Sohbetlerdeki bağlantı önizlemeleri sayılmaz.',
 	'status.requests': 'İstekler',
@@ -678,7 +676,7 @@ export const tr: Record<Key, string> = {
 
 	// redesign v2
 	'start.have_h': 'Odan mı var?',
-	'start.have': 'Yaklaşık bir dakikada ilan ver. Grupların için İngilizce ve Türkçe ilan metnini biz yazarız.',
+	'start.have': 'Odanın tüm fotoğrafları, fiyatı ve semti tek bir bağlantıda. Bu bağlantıyı her gruba yapıştır: kaybolmaz ve istekler tek bir yerde sana gelir.',
 	'start.need_h': 'Oda mı arıyorsun?',
 	'start.need': 'Odalar ilan verildiği anda burada görünür. O zamana kadar ikamet ofisinin ne istediğine bak.',
 
@@ -782,5 +780,7 @@ export const tr: Record<Key, string> = {
 	'status.live_team': 'Ekibin yayında',
 	'status.h1_team': 'Ekibin',
 	'teams.show': 'Ekipleri göster',
-	'alerts.lead_team': 'Uyan her yeni ekip için bir e-posta. Asla “seni özledik” yok.'
+	'alerts.lead_team': 'Uyan her yeni ekip için bir e-posta. Asla “seni özledik” yok.',
+	'share.groups_one': 'Ayrıca 1 öğrenci grubunda senin için paylaşıyoruz.',
+	'status.ready_n': 'Biz de {n} öğrenci grubunda paylaşıyoruz. Paylaşınca grupların adları burada görünür.'
 };

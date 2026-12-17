@@ -24,7 +24,7 @@
 				<p><a class="link" href="/post?for=owner" data-sveltekit-reload>{t('claim.another')}</a> · <a class="link" href="/ops?tab=claims">{t('ops.claims')}</a></p>
 			{:else}
 				<h1>{team ? t('post.h1_team') : t('post.h1_room')}</h1>
-				{#if data.forOwner}<p class="notice" role="status">{t('post.for_owner')}</p>{:else}<p class="lede">{t('post.lede')}</p>{/if}
+				{#if data.forOwner}<p class="notice" role="status">{t('post.for_owner')}</p>{:else}<p class="lede">{t('post.lede')}{#if data.groups}{' '}<strong data-testid="share-promise">{t(data.groups === 1 ? 'share.groups_one' : 'share.groups', { n: data.groups })}</strong>{/if}</p>{/if}
 				<PostForm districts={data.districts} universities={data.universities} values={form && 'values' in form ? form.values : {}} errors={form && 'errors' in form ? form.errors : {}} closedWarn={form && 'closedWarn' in form ? form.closedWarn : false} kind={team ? 'team' : 'room'} bind:draft />
 			{/if}
 		</div>

@@ -7,6 +7,7 @@ import { refreshPlaces } from '#lib/server/maps.ts';
 import { readPost } from '#lib/server/post.ts';
 import { DISTRICTS, UNIVERSITIES } from '#lib/server/areas.ts';
 import { holdForOwner, CLAIM_DAYS } from '#lib/server/claims.ts';
+import { groupCount } from '#lib/server/groups.ts';
 
 const forOwner = (locals: App.Locals, url: URL) => locals.isOperator && url.searchParams.get('for') === 'owner';
 
@@ -20,7 +21,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		kind: url.searchParams.get('kind') === 'team' && !forOwner(locals, url) ? ('team' as const) : ('room' as const),
 		claimDays: CLAIM_DAYS,
 		districts: DISTRICTS.map((d) => ({ name: d.name, closed: Boolean(d.closed) })),
-		universities: UNIVERSITIES.map((u) => u.name)
+		universities: UNIVERSITIES.map((u) => u.name),
+		groups: await groupCount()
 	};
 };
 

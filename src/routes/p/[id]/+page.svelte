@@ -45,8 +45,8 @@
 			<CopyButton {text} label={t('status.copy_text')} cls="btn block" />
 			{#if data.shares.length}
 				<p class="shared"><Icon name="check" size={16} /><span>{t('status.shared_by_us')} {#each data.shares as name, i (i)}<strong>{name}</strong>{i < data.shares.length - 1 ? ', ' : ''}{/each}</span></p>
-			{:else}
-				<p class="hint">{t('status.ready_hint')}</p>
+			{:else if data.groups}
+				<p class="hint">{t('status.ready_n', { n: data.groups })}</p>
 			{/if}
 		</section>
 	{/if}
