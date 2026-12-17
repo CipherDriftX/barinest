@@ -249,6 +249,12 @@ const MIGRATIONS: string[] = [
 		name TEXT NOT NULL,
 		expires_at TEXT NOT NULL
 	);
+	`,
+	// 8: Rooms the team posts for their owner (claims.ts): hidden until the owner claims them.
+	`
+	ALTER TABLE listings ADD COLUMN claim_hash TEXT;
+	ALTER TABLE listings ADD COLUMN claim_expires TEXT;
+	CREATE UNIQUE INDEX listings_claim ON listings(claim_hash);
 	`
 ];
 

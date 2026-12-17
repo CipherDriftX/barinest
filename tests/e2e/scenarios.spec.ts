@@ -402,3 +402,59 @@ test('Google: one button, one question, an honest badge, news by email, and the 
 	await ctx.close();
 	await gctx.close();
 });
+
+test('Claim: the team posts a room for its owner; it stays hidden until the owner signs in and claims it', async ({ browser }) => {
+	const octx = await browser.newContext();
+	const op = await octx.newPage();
+	await googleSignup(op, { sub: '601', name: 'Nima', gender: 'Man' }, '/me');
+	await op.goto('/post?for=owner');
+	await expect(op.getByText('You’re posting for someone else.')).toBeVisible();
+	await op.setInputFiles('input[name=photos]', [0, 1, 2].map((i) => join(FIX, `room${i}.jpg`)));
+	await op.fill('#rent_share', '9500');
+	await op.selectOption('#district', 'Beşiktaş');
+	await op.locator('label.choice', { hasText: 'I give a taahhütname' }).tap();
+	await op.fill('#move_in', '2027-03-01');
+	await op.getByTestId('submit-post').tap();
+	await expect(op.getByRole('heading', { name: 'Ready for its owner' })).toBeVisible({ timeout: 60_000 });
+	const link = await op.getByTestId('claim-link').locator('code').innerText();
+	const path = new URL(link).pathname;
+	expect(path).toMatch(/^\/claim\/[A-Za-z0-9_-]{20,}$/);
+	const [room] = sql<{ id: string; status: string; claim_hash: string; user_id: string }>("SELECT id, status, claim_hash, user_id FROM listings WHERE rent_share = 9500");
+	expect(room.status).toBe('hidden');
+	expect(room.claim_hash).toHaveLength(64);
+	expect(room.claim_hash).not.toBe(path.split('/')[2]);
+
+	// Hidden: no public page, no board, no group queue, not on the operator's own list.
+	expect((await octx.request.get(`/r/${room.id}`)).status()).toBe(404);
+	expect(await (await octx.request.get('/')).text()).not.toContain(`/r/${room.id}`);
+	await op.goto('/ops?tab=queue');
+	await expect(op.locator(`a[href="/r/${room.id}"]`)).toHaveCount(0);
+	await op.goto('/me');
+	await expect(op.getByText('Beşiktaş')).toHaveCount(0);
+	await op.goto('/ops?tab=claims');
+	await expect(op.getByTestId('pending-claim')).toHaveCount(1);
+
+	// The owner opens the link, signs in with Google, and the room is theirs and live.
+	const hctx = await browser.newContext();
+	const owner = await hctx.newPage();
+	await owner.goto(path);
+	await expect(owner.getByRole('heading', { name: 'Is this your room?' })).toBeVisible();
+	await expect(owner.getByTestId('claim-room')).toContainText('Beşiktaş');
+	await expect(owner.getByTestId('claim')).toHaveAttribute('href', `/login?next=${encodeURIComponent(path)}`);
+	await googleSignup(owner, { sub: '602', name: 'Hamid', gender: 'Man' }, path);
+	await owner.getByTestId('claim').tap();
+	await owner.waitForURL(new RegExp(`/p/${room.id}\\?new=1`));
+	await expect(owner.getByTestId('post-text')).toContainText(`/r/${room.id}`);
+	const hamid = sql<{ id: string }>("SELECT id FROM users WHERE google_sub = '602'")[0].id;
+	expect(sql("SELECT user_id, status, claim_hash FROM listings WHERE id = ?", room.id)[0]).toEqual({ user_id: hamid, status: 'active', claim_hash: null });
+	const pub = await (await hctx.request.get(`/r/${room.id}`)).text();
+	expect(pub).toContain('Hamid');
+	expect(pub).not.toContain('Nima');
+
+	// The link works once.
+	await owner.goto(path);
+	await expect(owner.getByRole('heading', { name: 'This link no longer works' })).toBeVisible();
+	await op.goto('/ops?tab=claims');
+	await expect(op.getByTestId('pending-claim')).toHaveCount(0);
+	await Promise.all([octx.close(), hctx.close()]);
+});

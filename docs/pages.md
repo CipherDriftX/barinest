@@ -146,6 +146,11 @@ Same as P0, plus: fit facts with your profile, whether you already requested it,
 - **Verification queue**: student documents (view, approve, reject, then the image is deleted automatically) and video-check scheduling.
 - **Reports**: queue with actions (warn, hide, ban) and a log.
 - **Numbers**: new listings, requests, matches, found-it events, time to first request, by university and by group.
+- **Waiting for owners**: rooms the team posted for their owner from `/post?for=owner`, after the owner said yes on WhatsApp. Each stays hidden (no public page, no board, no queue, no alerts) until the owner opens the claim link and signs in with Google. The link works once, for 14 days; "New link" makes a fresh one and kills the old one. Only the token's sha256 is stored (`src/lib/server/claims.ts`).
+
+### P17b. Claim a room (`/claim/<token>`)
+
+The owner sees their room (photo, area, rent, date) and one button: "Put my room live". Not signed in, the button goes through Google sign-in and comes back. After the claim the room is theirs and live, its walking times and alerts run, and the owner lands on their status page (P11) with the ready group post. A used or old link says so and offers the rooms.
 
 ### P18. The group post (the text that goes into WhatsApp and Telegram)
 
@@ -160,6 +165,8 @@ It's the most-read "page" we have, and it's 5 lines:
 **Rules**: no phone numbers in the post, and the link is always last. The text stays under the length WhatsApp folds behind "Read more".
 
 ## 3. Notifications (WhatsApp, Telegram, email)
+
+A real phone number gets WhatsApp once a WhatsApp sender exists. Everyone else, which is every Google account, gets email at their own address through `tell()` in `src/lib/server/contact.ts` once `RESEND_API_KEY` and `EMAIL_FROM` are set.
 
 | Event | To | Message job |
 |---|---|---|

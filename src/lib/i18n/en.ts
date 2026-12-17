@@ -756,7 +756,29 @@ export const en = {
 	'login.err_welcome': 'That took more than 15 minutes. Continue with Google again.',
 	'welcome.h1': 'Welcome, {name}',
 	'welcome.lead': 'One question, then you’re in. Others see only your first name.',
-	'match.email': 'Email {name}'
+	'match.email': 'Email {name}',
+	'post.for_owner': 'You’re posting for someone else. The room stays hidden until its owner opens the link and signs in.',
+	'claim.made_h': 'Ready for its owner',
+	'claim.made_body': 'Send the owner this link. It works for {days} days. When they sign in, the room goes live under their name.',
+	'claim.msg': 'Hi! I put your room on Barinest, a free site for students looking for rooms in Istanbul. Your room gets one link with all the photos, the price and the area. Paste it in every group: it won’t get buried or deleted, and requests come to you in one place. To put it live, open this link and sign in with Google: {url}',
+	'claim.send_whatsapp': 'Send on WhatsApp',
+	'claim.copy_link': 'Copy link',
+	'claim.copy_en': 'Copy message (English)',
+	'claim.copy_tr': 'Copy message (Turkish)',
+	'claim.another': 'Post another room',
+	'claim.h1': 'Is this your room?',
+	'claim.lede': 'Someone from Barinest made this page from your post. Put it live, and requests come to you here. Nobody sees your contact details until you both say yes.',
+	'claim.cta': 'Put my room live',
+	'claim.after': 'You can change anything later, or remove it.',
+	'claim.gone_h': 'This link no longer works',
+	'claim.gone_body': 'It was already used, or it is older than {days} days. Ask the person who sent it for a new link.',
+	'ops.claims': 'Waiting for owners',
+	'ops.claims_none': 'No rooms are waiting for their owner.',
+	'ops.post_for_owner': 'Post a room for its owner',
+	'ops.new_link': 'New link',
+	'ops.claim_until': 'Link works until {date}',
+	'ops.claim_expired': 'Link expired',
+	'claim.home': 'See rooms'
 } as const;
 
 export type Key = keyof typeof en;

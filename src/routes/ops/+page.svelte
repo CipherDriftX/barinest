@@ -1,13 +1,15 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import CopyButton from '#lib/components/CopyButton.svelte';
+	import ClaimLink from '#lib/components/ClaimLink.svelte';
 	import Icon from '#lib/components/Icon.svelte';
-	import { t, ago } from '#lib/t.ts';
+	import { t, ago, money, date } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 	const tabs = [
 		['queue', 'ops.queue'],
+		['claims', 'ops.claims'],
 		['targets', 'ops.targets'],
 		['verify', 'ops.verify'],
 		['reports', 'ops.reports'],
@@ -51,6 +53,22 @@
 				</section>
 			{/each}
 		{/if}
+	{:else if data.tab === 'claims'}
+		<p><a class="btn primary" href="/post?for=owner"><Icon name="plus" size={18} />{t('ops.post_for_owner')}</a></p>
+		{#if data.claims.length === 0}
+			<p class="muted">{t('ops.claims_none')}</p>
+		{/if}
+		{#each data.claims as c (c.id)}
+			<section class="card stack" data-testid="pending-claim">
+				<h2>{c.kind === 'room' ? t('listing.room_in', { district: c.district }) : t('kind.team')} <span class="muted small">{money(c.rent_share)} TL · {ago(c.created_at)}</span></h2>
+				<p class="muted small">{c.expired ? t('ops.claim_expired') : t('ops.claim_until', { date: date(c.claim_expires) })}</p>
+				{#if form?.renewed?.id === c.id}
+					<ClaimLink url={form.renewed.url} />
+				{:else}
+					<form method="POST" action="?/renew" use:enhance><input type="hidden" name="listing" value={c.id} /><button class="btn secondary">{t('ops.new_link')}</button></form>
+				{/if}
+			</section>
+		{/each}
 	{:else if data.tab === 'targets'}
 		<form method="POST" action="?/target" class="card row" use:enhance>
 			<input name="name" type="text" placeholder={t('ops.target_name')} aria-label={t('ops.target_name')} required />

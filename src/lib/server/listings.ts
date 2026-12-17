@@ -182,7 +182,8 @@ export async function toPublicAll(ls: Listing[]): Promise<PublicListing[]> {
 	return ls.map((l) => {
 		const host = hosts.get(l.user_id)!;
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-		const { exact_address, user_id, lat, lng, ...rest } = l as Listing & { lat?: number; lng?: number };
+		// The claim token's hash never leaves the server either.
+		const { exact_address, user_id, lat, lng, claim_hash, claim_expires, ...rest } = l as Listing & { lat?: number; lng?: number; claim_hash?: string | null; claim_expires?: string | null };
 		return {
 			...rest,
 			facts: JSON.parse(l.facts),

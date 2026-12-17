@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PostForm, { type Draft } from '#lib/components/PostForm.svelte';
+	import ClaimLink from '#lib/components/ClaimLink.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { t, money, date } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
@@ -15,9 +16,16 @@
 <div class="wrap wide page">
 	<div class="cols">
 		<div class="main">
-			<h1>{t('post.h1_room')}</h1>
-			<p class="lede">{t('post.lede')}</p>
-			<PostForm districts={data.districts} universities={data.universities} values={form?.values ?? {}} errors={form?.errors ?? {}} closedWarn={form?.closedWarn ?? false} bind:draft />
+			{#if form && 'claim' in form && form.claim}
+				<h1>{t('claim.made_h')}</h1>
+				<p class="lede">{t('claim.made_body', { days: data.claimDays })}</p>
+				<ClaimLink url={form.claim.url} />
+				<p><a class="link" href="/post?for=owner" data-sveltekit-reload>{t('claim.another')}</a> · <a class="link" href="/ops?tab=claims">{t('ops.claims')}</a></p>
+			{:else}
+				<h1>{t('post.h1_room')}</h1>
+				{#if data.forOwner}<p class="notice" role="status">{t('post.for_owner')}</p>{:else}<p class="lede">{t('post.lede')}</p>{/if}
+				<PostForm districts={data.districts} universities={data.universities} values={form && 'values' in form ? form.values : {}} errors={form && 'errors' in form ? form.errors : {}} closedWarn={form && 'closedWarn' in form ? form.closedWarn : false} bind:draft />
+			{/if}
 		</div>
 		<!-- Desktop only: what happens after posting, next to the form. -->
 		<aside class="how" aria-labelledby="how-h">
