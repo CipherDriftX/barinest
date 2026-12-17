@@ -21,7 +21,8 @@ The build switches to `@sveltejs/adapter-vercel` when `VERCEL=1` is set, which V
 2. Set `GOOGLE_MAPS_API_KEY` (Geocoding API, Places API (New) and Routes API enabled; restrict it to those three APIs). Each room's walking times are computed once when it is posted or edited and stored in `listing_places`. Without a key no times are shown.
 3. Set up sign-in: in Google Cloud, create an OAuth client of type "Web application" with the redirect URI `https://<host>/auth/google/callback`. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Details are in `docs/google-signin.md`.
 4. Set `CRON_SECRET` (any long random string) and `OPERATOR_EMAILS` (the Google accounts that may open `/ops`, comma-separated). Once the Meta account exists, also set `WHATSAPP_TOKEN` and `WHATSAPP_PHONE_ID`.
-5. Deploy. The schema is created on the first request. `vercel.json` runs the 48 h host nudge once a day.
+5. Set up email: verify your domain in Resend, then set `RESEND_API_KEY` and `EMAIL_FROM` (an address on that domain). Without them, nobody hears about a new request or an answer until they open the site.
+6. Deploy. The schema is created on the first request. `vercel.json` runs the 48 h host nudge once a day.
 
 Sign-in is "Continue with Google" only. Without the two Google keys the login page says that sign-in opens soon. The phone form is for development and tests. Never set `DEV_OUTBOX=1` on a public deployment: it brings the phone form back and shows its codes in the operator console.
 

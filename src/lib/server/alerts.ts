@@ -5,6 +5,7 @@ import { longId } from './ids.ts';
 import { misses, type Filters, type Listing } from './listings.ts';
 import { send, type Channel } from './notify.ts';
 import { hasPhone } from './auth.ts';
+import { reach, tell, type Reachable } from './contact.ts';
 import { groupPost } from './text.ts';
 import { isLang } from '../i18n/index.ts';
 
@@ -66,7 +67,9 @@ export async function alertNewListing(l: Listing, origin: string): Promise<numbe
 		if (!to) continue;
 		const lang = isLang(s.lang) ? s.lang : 'en';
 		const head = lang === 'tr' ? 'Aramana uyan yeni bir ilan:' : 'A new listing fits your search:';
-		if (await send(s.channel, to, 'new_fit', `${head}\n${groupPost(l, lang, origin, 'alert')}`)) sent++;
+		const subject = lang === 'tr' ? 'Aramana uyan yeni bir oda' : 'A new room fits your search';
+		const body = `${head}\n${groupPost(l, lang, origin, 'alert')}${s.channel === 'email' ? `\n\n${lang === 'tr' ? 'Bu uyarıları durdur' : 'Stop these alerts'}: ${origin}/alerts` : ''}`;
+		if (await send(s.channel, to, 'new_fit', body, subject)) sent++;
 		await run("UPDATE saved_searches SET last_sent_at = datetime('now') WHERE id = ?", s.id);
 	}
 	return sent;
@@ -75,17 +78,17 @@ export async function alertNewListing(l: Listing, origin: string): Promise<numbe
 // Runs from a daily cron on Vercel (hourly on a plain Node server): one gentle nudge per request,
 // after 48 h without an answer.
 export async function nudgeHosts(origin: string): Promise<number> {
-	const rows = await all(`SELECT r.id, u.phone, u.lang, su.first_name FROM requests r JOIN listings l ON l.id = r.listing_id
+	const rows = await all(`SELECT r.id, u.phone, u.email, u.lang, su.first_name FROM requests r JOIN listings l ON l.id = r.listing_id
 			 JOIN users u ON u.id = l.user_id JOIN users su ON su.id = r.from_user
-			 WHERE r.status IN ('sent','seen') AND r.nudged_at IS NULL AND r.created_at < datetime('now','-48 hours')`) as { id: string; phone: string; lang: string; first_name: string }[];
+			 WHERE r.status IN ('sent','seen') AND r.nudged_at IS NULL AND r.created_at < datetime('now','-48 hours')`) as (Reachable & { id: string; lang: string; first_name: string })[];
 	let nudged = 0;
 	for (const r of rows) {
-		if (!hasPhone(r.phone)) continue;
-		const text = r.lang === 'tr' ? `${r.first_name} 2 gündür cevabını bekliyor. Tek dokunuşla cevap ver: ${origin}/requests` : `${r.first_name} has waited 2 days for your answer. Answer in one tap: ${origin}/requests`;
+		if (!reach(r)) continue;
+		const tr = r.lang === 'tr';
+		const text = tr ? `${r.first_name} 2 gündür cevabını bekliyor. Tek dokunuşla cevap ver: ${origin}/requests` : `${r.first_name} has waited 2 days for your answer. Answer in one tap: ${origin}/requests`;
 		// Claim the nudge before sending, so two runs at once can't send it twice.
 		if (!(await run("UPDATE requests SET nudged_at = datetime('now') WHERE id = ? AND nudged_at IS NULL", r.id)).changes) continue;
-		await send('whatsapp', r.phone, 'nudge', text);
-		nudged++;
+		if (await tell(r, 'nudge', text, tr ? `${r.first_name} cevabını bekliyor` : `${r.first_name} is waiting for your answer`)) nudged++;
 	}
 	return nudged;
 }

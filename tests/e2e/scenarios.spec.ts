@@ -349,7 +349,7 @@ async function googleSignup(page: Page, who: { sub: string; name: string; gender
 	await page.waitForURL('**' + next);
 }
 
-test('Google: one button, one question, an honest badge, and email only after a match', async ({ browser }) => {
+test('Google: one button, one question, an honest badge, news by email, and the other email only after a match', async ({ browser }) => {
 	const ctx = await browser.newContext();
 	const page = await ctx.newPage();
 	await page.goto('/login?next=/requests');
@@ -380,6 +380,12 @@ test('Google: one button, one question, an honest badge, and email only after a 
 	await googleSignup(guest, { sub: '502', name: 'Kian', gender: 'Man' }, '/r/ggl234/request');
 	await guest.getByTestId('send-request').tap();
 	await expect(guest.getByRole('heading', { name: 'Request sent' })).toBeVisible();
+	await expect(guest.getByText('We’ll tell you when they answer.')).toBeVisible();
+	// The host hears about it at their own Google email; nothing names the guest's address.
+	const mail = sql<{ channel: string; to_addr: string; body: string }>("SELECT channel, to_addr, body FROM outbox WHERE kind = 'new_request' ORDER BY id DESC LIMIT 1")[0];
+	expect([mail.channel, mail.to_addr]).toEqual(['email', 'parisa@gmail.com']);
+	expect(mail.body).toContain('/requests');
+	expect(mail.body).not.toContain('kian@');
 	const before = await (await gctx.request.get('/r/ggl234')).text();
 	expect(before).toContain('Google account');
 	expect(before).not.toMatch(/google:|gmail|Phone verified/);
@@ -392,6 +398,7 @@ test('Google: one button, one question, an honest badge, and email only after a 
 	await expect(page.getByText('kian@gmail.com')).toBeVisible();
 	expect(await page.content()).not.toContain('wa.me/google');
 	expect(sql<{ n: number }>("SELECT COUNT(*) AS n FROM outbox WHERE to_addr LIKE 'google:%'")[0].n).toBe(0);
+	expect(sql<{ channel: string }>("SELECT channel FROM outbox WHERE kind = 'accepted' AND to_addr = 'kian@gmail.com'")).toEqual([{ channel: 'email' }]);
 	await ctx.close();
 	await gctx.close();
 });
