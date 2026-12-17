@@ -384,7 +384,7 @@ export const en = {
 
 	// P12 alerts
 	'alerts.h1': 'Alerts',
-	'alerts.lead': 'One message for each new room that fits. Never “we miss you”.',
+	'alerts.lead': 'One email for each new room that fits. Never “we miss you”.',
 	'alerts.channel': 'Send to',
 	'alerts.ch.whatsapp': 'WhatsApp',
 	'alerts.ch.telegram': 'Telegram',
@@ -392,7 +392,7 @@ export const en = {
 	'alerts.save': 'Turn on alerts for this search',
 	'alerts.saved': 'Alerts are on for this search.',
 	'alerts.list': 'Your alerts',
-	'alerts.none': 'No alerts yet. Search on Find, then turn on alerts.',
+	'alerts.none': 'No alerts yet. Filter the rooms, then turn on alerts.',
 	'alerts.delete': 'Stop',
 	'alerts.no_channel': 'Alerts can’t be sent yet: no message channel is set up. Check back soon.',
 
@@ -778,7 +778,13 @@ export const en = {
 	'ops.new_link': 'New link',
 	'ops.claim_until': 'Link works until {date}',
 	'ops.claim_expired': 'Link expired',
-	'claim.home': 'See rooms'
+	'claim.home': 'See rooms',
+	'alerts.any': 'Any new room',
+	'alerts.to': 'We email {email}, once for each new room that fits.',
+	'alerts.need_google': 'Alerts go to the email of your Google account. Sign in with Google to turn them on.',
+	'alerts.limit': 'You have 5 alerts. Stop one to add another.',
+	'alerts.cta_h': 'Hear about new rooms first',
+	'alerts.cta': 'Email me new rooms like these'
 } as const;
 
 export type Key = keyof typeof en;

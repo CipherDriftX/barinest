@@ -5,6 +5,7 @@ import { DISTRICTS } from '#lib/server/areas.ts';
 import { EXAMPLES } from '#lib/examples.ts';
 import { exampleNear } from '#lib/server/maps.ts';
 import { one, all } from '#lib/server/db.ts';
+import { devDelivery, providerReady } from '#lib/server/notify.ts';
 
 // Home is the list of rooms (docs/redesign.md 7.1). Filters live in the query string, so a
 // filtered list is a link anyone can share.
@@ -37,6 +38,8 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 		near: fits.length ? [] : (await toPublicAll(near.map((n) => n.listing))).map((p, i) => ({ ...p, misses: near[i].misses })),
 		total,
 		summary: { ikamet: Number(sum.ik), women: Number(sum.w) },
+		// Email alerts for this search, only when an email can really be sent.
+		alerts: providerReady('email') || devDelivery(),
 		districts: DISTRICTS.map((d) => d.name),
 		// Only while there are no rooms: the labelled examples, with real Google walking times when a key is set.
 		examples: total === 0 ? await Promise.all(EXAMPLES.map(async (e) => ({ ...e, near: await exampleNear(`${e.neighborhood}, ${e.district}, İstanbul`, e.university) }))) : []

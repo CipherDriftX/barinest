@@ -127,6 +127,16 @@
 			</ul>
 		{/if}
 	{/if}
+	{#if data.alerts}
+		<section class="alert-cta" aria-labelledby="alert-h">
+			<span class="sc-ic"><Icon name="bell" size={22} /></span>
+			<div>
+				<h2 id="alert-h">{t('alerts.cta_h')}</h2>
+				<p>{t('alerts.lead')}</p>
+			</div>
+			<a class="btn" href="/alerts?kind=room{data.query ? '&' + data.query : ''}" data-testid="alert-cta">{t('alerts.cta')}</a>
+		</section>
+	{/if}
 	</div>
 	</div>
 </div>
@@ -576,5 +586,40 @@
 	.sheet-actions .btn {
 		flex: 1;
 		max-width: 220px;
+	}
+	.alert-cta {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 12px 14px;
+		align-items: start;
+		margin-top: 24px;
+		padding: 16px;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+	}
+	.alert-cta h2 {
+		font-size: 1.0625rem;
+		margin: 0 0 4px;
+	}
+	.alert-cta p {
+		margin: 0;
+		color: var(--ink-2);
+	}
+	.alert-cta .sc-ic {
+		width: 44px;
+		height: 44px;
+		background: var(--accent-bg);
+	}
+	.alert-cta .btn {
+		grid-column: 1 / -1;
+	}
+	@media (min-width: 720px) {
+		.alert-cta {
+			grid-template-columns: auto 1fr auto;
+			align-items: center;
+		}
+		.alert-cta .btn {
+			grid-column: auto;
+		}
 	}
 </style>

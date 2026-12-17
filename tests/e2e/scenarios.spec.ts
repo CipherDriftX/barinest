@@ -458,3 +458,46 @@ test('Claim: the team posts a room for its owner; it stays hidden until the owne
 	await expect(op.getByTestId('pending-claim')).toHaveCount(0);
 	await Promise.all([octx.close(), hctx.close()]);
 });
+
+test('Alerts: a seeker turns on an email alert from the rooms list and hears about the next room that fits', async ({ browser }) => {
+	const sctx = await browser.newContext();
+	const seeker = await sctx.newPage();
+	await googleSignup(seeker, { sub: '701', name: 'Sima', gender: 'Woman' }, '/');
+	await seeker.goto('/?budget=15000');
+	await expect(seeker.getByTestId('alert-cta')).toHaveAttribute('href', '/alerts?kind=room&budget=15000');
+	await seeker.getByTestId('alert-cta').tap();
+	await expect(seeker.getByTestId('alert-form')).toContainText('Up to 15,000 TL');
+	await expect(seeker.getByText('We email sima@gmail.com')).toBeVisible();
+	await seeker.getByRole('button', { name: 'Turn on alerts for this search' }).tap();
+	await seeker.waitForURL(/\/alerts\?saved=1/);
+	await expect(seeker.getByTestId('saved-alert')).toHaveCount(1);
+	// The same search again doesn't double the emails.
+	await seeker.goto('/alerts?kind=room&budget=15000');
+	await seeker.getByRole('button', { name: 'Turn on alerts for this search' }).tap();
+	await seeker.waitForURL(/\/alerts\?saved=1/);
+	await expect(seeker.getByTestId('saved-alert')).toHaveCount(1);
+	expect(sql("SELECT channel, to_addr FROM saved_searches WHERE to_addr = 'sima@gmail.com'")).toEqual([{ channel: 'email', to_addr: 'sima@gmail.com' }]);
+
+	// A host posts a room that fits: Sima gets one email with the room and a way to stop.
+	const hctx = await browser.newContext();
+	const host = await hctx.newPage();
+	await googleSignup(host, { sub: '702', name: 'Dara', gender: 'Man' }, '/post');
+	await host.setInputFiles('input[name=photos]', [0, 1, 2].map((i) => join(FIX, `room${i}.jpg`)));
+	await host.fill('#rent_share', '12500');
+	await host.selectOption('#district', 'Kadıköy');
+	await host.locator('label.choice', { hasText: 'I give a taahhütname' }).tap();
+	await host.fill('#move_in', '2027-02-15');
+	await host.getByTestId('submit-post').tap();
+	await host.waitForURL(/\/p\/[a-z0-9]{6}\?new=1/, { timeout: 60_000 });
+	const id = host.url().match(/\/p\/([a-z0-9]{6})/)![1];
+	const mail = sql<{ channel: string; body: string }>("SELECT channel, body FROM outbox WHERE kind = 'new_fit' AND to_addr = 'sima@gmail.com'");
+	expect(mail).toHaveLength(1);
+	expect(mail[0].channel).toBe('email');
+	expect(mail[0].body).toContain(`/r/${id}`);
+	expect(mail[0].body).toContain('/alerts');
+
+	await seeker.goto('/alerts');
+	await seeker.getByRole('button', { name: 'Stop' }).tap();
+	await expect(seeker.getByTestId('saved-alert')).toHaveCount(0);
+	await Promise.all([sctx.close(), hctx.close()]);
+});

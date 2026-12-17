@@ -370,7 +370,7 @@ export const tr: Record<Key, string> = {
 	'find.seeker_from': ', {date} itibarıyla',
 
 	'alerts.h1': 'Bildirimler',
-	'alerts.lead': 'Uygun her yeni oda için bir mesaj. Asla “seni özledik” yok.',
+	'alerts.lead': 'Uyan her yeni oda için bir e-posta. Asla “seni özledik” yok.',
 	'alerts.channel': 'Nereye gönderelim',
 	'alerts.ch.whatsapp': 'WhatsApp',
 	'alerts.ch.telegram': 'Telegram',
@@ -378,7 +378,7 @@ export const tr: Record<Key, string> = {
 	'alerts.save': 'Bu arama için bildirimleri aç',
 	'alerts.saved': 'Bu arama için bildirimler açık.',
 	'alerts.list': 'Bildirimlerin',
-	'alerts.none': 'Henüz bildirim yok. Ara sayfasında ara, sonra bildirimleri aç.',
+	'alerts.none': 'Henüz bildirim yok. Odaları filtrele, sonra bildirimleri aç.',
 	'alerts.delete': 'Durdur',
 	'alerts.no_channel': 'Bildirimler henüz gönderilemiyor: mesaj kanalı kurulmadı. Yakında tekrar bak.',
 
@@ -759,5 +759,11 @@ export const tr: Record<Key, string> = {
 	'ops.new_link': 'Yeni bağlantı',
 	'ops.claim_until': 'Bağlantı {date} tarihine kadar geçerli',
 	'ops.claim_expired': 'Bağlantının süresi doldu',
-	'claim.home': 'Odalara bak'
+	'claim.home': 'Odalara bak',
+	'alerts.any': 'Her yeni oda',
+	'alerts.to': 'Uyan her yeni oda için {email} adresine bir e-posta göndeririz.',
+	'alerts.need_google': 'Bildirimler Google hesabının e-postasına gider. Açmak için Google ile giriş yap.',
+	'alerts.limit': '5 bildirimin var. Yenisini eklemek için birini durdur.',
+	'alerts.cta_h': 'Yeni odaları ilk sen duy',
+	'alerts.cta': 'Bunlara benzer yeni odaları bana e-postayla gönder'
 };
