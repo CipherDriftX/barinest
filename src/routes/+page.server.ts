@@ -4,6 +4,7 @@ import { filtersFromQuery, queryFromFilters } from '#lib/server/alerts.ts';
 import { DISTRICTS } from '#lib/server/areas.ts';
 import { one, all } from '#lib/server/db.ts';
 import { devDelivery, providerReady } from '#lib/server/notify.ts';
+import { groupCount } from '#lib/server/groups.ts';
 
 // Home is the list of rooms (docs/redesign.md 7.1), with a second tab for team-ups (?kind=team).
 // Filters live in the query string, so a filtered list is a link anyone can share.
@@ -43,6 +44,8 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 		summary: { ikamet: Number(sum.ik), women: Number(sum.w) },
 		// Email alerts for this search, only when an email can really be sent.
 		alerts: providerReady('email') || devDelivery(),
-		districts: DISTRICTS.map((d) => d.name)
+		districts: DISTRICTS.map((d) => d.name),
+		// Student groups the team posts new rooms in: the promise to posters names the real number.
+		groups: await groupCount()
 	};
 };

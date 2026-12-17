@@ -5,6 +5,7 @@ import { groupPost } from '#lib/server/text.ts';
 import { viewStats } from '#lib/server/views.ts';
 import { all, run } from '#lib/server/db.ts';
 import { markFilled } from '#lib/server/found.ts';
+import { groupCount } from '#lib/server/groups.ts';
 
 async function own(id: string, user: App.Locals['user']) {
 	const l = await getListing(id);
@@ -26,6 +27,7 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 	return {
 		listing: { id: l.id, kind: l.kind, team_size: l.team_size, district: l.district, status: l.status, rent_share: l.rent_share, photo: photo[0]?.file ?? null },
 		isNew: url.searchParams.has('new'),
+		groups: await groupCount(),
 		posts: { en: groupPost(l, 'en', url.origin), tr: groupPost(l, 'tr', url.origin) },
 		views: views.total,
 		shares: shares.map((s) => s.name),

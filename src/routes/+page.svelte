@@ -108,7 +108,7 @@
 				<img src="/img/empty-home.svg" alt="" width="120" height="90" />
 				<div>
 					<h2>{t('start.have_h')}</h2>
-					<p>{t('start.have')}</p>
+					<p>{t('start.have')}{#if data.groups}{' '}<strong data-testid="share-promise">{t(data.groups === 1 ? 'share.groups_one' : 'share.groups', { n: data.groups })}</strong>{/if}</p>
 					<a class="btn primary" href="/post">{t('rooms.post')}</a>
 				</div>
 			</section>
@@ -135,6 +135,16 @@
 				{#each data.near as l (l.id)}<li><ListingCard {l} misses={l.misses} /></li>{/each}
 			</ul>
 		{/if}
+	{/if}
+	{#if !team && data.total > 0}
+		<section class="alert-cta poster" aria-labelledby="poster-h">
+			<span class="sc-ic"><Icon name="plus" size={22} /></span>
+			<div>
+				<h2 id="poster-h">{t('start.have_h')}</h2>
+				<p>{t('start.have')}{#if data.groups}{' '}<strong>{t(data.groups === 1 ? 'share.groups_one' : 'share.groups', { n: data.groups })}</strong>{/if}</p>
+			</div>
+			<a class="btn" href="/post">{t('rooms.post')}</a>
+		</section>
 	{/if}
 	{#if data.alerts}
 		<section class="alert-cta" aria-labelledby="alert-h">

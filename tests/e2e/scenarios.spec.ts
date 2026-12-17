@@ -45,6 +45,8 @@ test.describe.serial('Definition of Done', () => {
 		// An empty board shows no rooms at all: no made-up example rooms (D8).
 		await expect(page.locator('.room')).toHaveCount(0);
 		await expect(page.getByText('Example', { exact: true })).toHaveCount(0);
+		// No groups set up yet, so no "we share it in N groups" promise (D8).
+		await expect(page.getByTestId('share-promise')).toHaveCount(0);
 		checks.home = true;
 		await page.goto('/find?budget=9000');
 		expect(new URL(page.url()).pathname).toBe('/'); // old links land on the list
@@ -299,6 +301,9 @@ test.describe.serial('Definition of Done', () => {
 		await op.goto('/ops?tab=targets');
 		await op.fill('input[name=name]', 'Iranians in Istanbul (WhatsApp)');
 		await op.getByRole('button', { name: 'Add group' }).click();
+		// The post page now promises the real number of groups.
+		await op.goto('/post');
+		await expect(op.getByTestId('share-promise')).toHaveText('We also share it in 1 student group for you.');
 		await op.goto('/ops?tab=queue');
 		await expect(op.locator('pre').first()).toContainText('?g=');
 		const card = op.locator('section.card', { has: op.locator(`a[href="/r/${listingId}"]`) });

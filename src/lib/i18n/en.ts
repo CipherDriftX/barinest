@@ -327,12 +327,10 @@ export const en = {
 	// P11 status
 	'status.h1': 'Your room',
 	'status.ready_text': 'Ready to post in groups',
-	'status.ready_hint': 'We also post it in the student groups we work with.',
 	'status.text_en': 'English',
 	'status.text_tr': 'Türkçe',
 	'status.text_fa': 'فارسی',
 	'status.shared_in': 'Shared in',
-	'status.shared_none': 'Not shared in any group yet. Our team posts new listings in the student groups during the day.',
 	'status.views': 'Views',
 	'status.views_note': 'People who opened the link. Link previews in chats are not counted.',
 	'status.requests': 'Requests',
@@ -697,7 +695,7 @@ export const en = {
 
 	// redesign v2
 	'start.have_h': 'Have a room?',
-	'start.have': 'Post it in about a minute. We write the post for your groups, in English and Turkish.',
+	'start.have': 'Your room gets one link with all the photos, the price and the area. Paste it in every group: it won’t get buried, and requests come to you in one place.',
 	'start.need_h': 'Looking for a room?',
 	'start.need': 'Rooms show up here as soon as they are posted. Until then, see what the ikamet office asks for.',
 
@@ -801,7 +799,9 @@ export const en = {
 	'status.live_team': 'Your team-up is live',
 	'status.h1_team': 'Your team-up',
 	'teams.show': 'Show team-ups',
-	'alerts.lead_team': 'One email for each new team-up that fits. Never “we miss you”.'
+	'alerts.lead_team': 'One email for each new team-up that fits. Never “we miss you”.',
+	'share.groups_one': 'We also share it in 1 student group for you.',
+	'status.ready_n': 'We share it in {n} student groups too. Their names show here once it is posted.'
 } as const;
 
 export type Key = keyof typeof en;
