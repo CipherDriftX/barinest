@@ -2,6 +2,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import * as ops from '#lib/server/ops.ts';
 import { devDelivery } from '#lib/server/notify.ts';
+import { pendingClaims, renewLink } from '#lib/server/claims.ts';
 
 function guard(locals: App.Locals) {
 	if (!locals.user || !locals.isOperator) error(403, 'ops');
@@ -18,6 +19,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		docs: tab === 'verify' ? await ops.pendingDocs() : [],
 		video: tab === 'verify' ? await ops.videoQueue() : [],
 		reports: tab === 'reports' ? await ops.openReports() : [],
+		claims: tab === 'claims' ? await pendingClaims() : [],
 		numbers: tab === 'numbers' ? await ops.numbers() : null,
 		outbox: tab === 'outbox' && devDelivery() ? await ops.outbox() : [],
 		dev: devDelivery()
@@ -25,6 +27,13 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 };
 
 export const actions: Actions = {
+	// A fresh claim link for a room waiting for its owner; the old link stops working.
+	renew: async ({ locals, request, url }) => {
+		guard(locals);
+		const id = String((await request.formData()).get('listing'));
+		const token = await renewLink(id);
+		return token ? { renewed: { id, url: `${url.origin}/claim/${token}` } } : { renewed: null };
+	},
 	posted: async ({ locals, request }) => {
 		const u = guard(locals);
 		const f = await request.formData();

@@ -11,6 +11,8 @@ async function own(id: string, user: App.Locals['user']) {
 	if (!l || l.status === 'removed') error(404, 'listing');
 	if (!user) redirect(303, `/login?next=/p/${id}`);
 	if (l.user_id !== user.id) error(404, 'listing');
+	// A room still waiting for its owner has no status page: it is hidden and must not be shared.
+	if ((l as typeof l & { claim_hash?: string | null }).claim_hash) redirect(303, '/ops?tab=claims');
 	return l;
 }
 

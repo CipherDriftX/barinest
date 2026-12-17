@@ -9,7 +9,7 @@ import { endSession, deleteAccount, hasPhone } from '#lib/server/auth.ts';
 export const load: PageServerLoad = async ({ locals }) => {
 	const me = locals.user;
 	if (!me) redirect(303, '/login?next=/me');
-	const listings = await all("SELECT id, kind, district, rent_share, status FROM listings WHERE user_id = ? AND status != 'removed' ORDER BY created_at DESC", me.id) as { id: string; kind: 'room' | 'team'; district: string; rent_share: number; status: string }[];
+	const listings = await all("SELECT id, kind, district, rent_share, status FROM listings WHERE user_id = ? AND status != 'removed' AND claim_hash IS NULL ORDER BY created_at DESC", me.id) as { id: string; kind: 'room' | 'team'; district: string; rent_share: number; status: string }[];
 	const doc = await one("SELECT status FROM student_docs WHERE user_id = ? ORDER BY created_at DESC LIMIT 1", me.id) as { status: string } | undefined;
 	return {
 		user: {
