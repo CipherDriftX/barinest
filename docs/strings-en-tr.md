@@ -1,11 +1,11 @@
 # All strings, English and Turkish side by side
 
-For the D7 check by a native Turkish speaker. 655 strings, generated from `src/lib/i18n/` on 2026-12-17. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
+For the D7 check by a native Turkish speaker. 677 strings, generated from `src/lib/i18n/` on 2026-12-17. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
 
 | Key | English | Türkçe |
 |---|---|---|
 | `meta.title` | BARINEST: rooms in Istanbul for students and newcomers | BARINEST: İstanbul’da öğrenciler ve yeni gelenler için odalar |
-| `meta.description` | Find your place. Make it home. Rooms in Istanbul where every listing says if you can register your ikamet, and phone numbers stay hidden until both people say yes. | Yerini bul. Yuvan yap. İstanbul’da her ilanın ikamet alınıp alınamayacağını söylediği, numaraların iki taraf da evet diyene kadar gizli kaldığı odalar. |
+| `meta.description` | Find your place. Make it home. Rooms in Istanbul where every listing says if you can register your ikamet, and contact details stay hidden until both people say yes. | Yerini bul. Yuvan yap. İstanbul’da her ilanın ikamet alınıp alınamayacağını söylediği, iletişim bilgilerinin iki taraf da evet diyene kadar gizli kaldığı odalar. |
 | `skip` | Skip to content | İçeriğe geç |
 | `lang.other` | Türkçe | English |
 | `lang.other_code` | tr | en |
@@ -301,7 +301,7 @@ For the D7 check by a native Turkish speaker. 655 strings, generated from `src/l
 | `post.err.required` | Required | Zorunlu |
 | `post.err.range` | This number looks wrong | Bu sayı yanlış görünüyor |
 | `post.err.invalid` | Choose from the list | Listeden seç |
-| `post.err.phone` | Remove phone numbers. People get your number after you accept them. | Telefon numaralarını sil. Kabul ettiğin kişiler numaranı zaten alır. |
+| `post.err.phone` | Remove phone numbers. People get your contact details after you accept them. | Telefon numaralarını sil. Kabul ettiğin kişiler iletişim bilgilerini zaten alır. |
 | `status.h1` | Your room | Odan |
 | `status.ready_text` | Ready to post in groups | Gruplara yapıştırmaya hazır |
 | `status.ready_hint` | We also post it in the student groups we work with. | Birlikte çalıştığımız öğrenci gruplarında biz de paylaşırız. |
@@ -357,7 +357,7 @@ For the D7 check by a native Turkish speaker. 655 strings, generated from `src/l
 | `find.seeker_near` |  near {place} |  {place} yakınında |
 | `find.seeker_from` | , from {date} | , {date} itibarıyla |
 | `alerts.h1` | Alerts | Bildirimler |
-| `alerts.lead` | One message for each new room that fits. Never “we miss you”. | Uygun her yeni oda için bir mesaj. Asla “seni özledik” yok. |
+| `alerts.lead` | One email for each new room that fits. Never “we miss you”. | Uyan her yeni oda için bir e-posta. Asla “seni özledik” yok. |
 | `alerts.channel` | Send to | Nereye gönderelim |
 | `alerts.ch.whatsapp` | WhatsApp | WhatsApp |
 | `alerts.ch.telegram` | Telegram | Telegram |
@@ -365,7 +365,7 @@ For the D7 check by a native Turkish speaker. 655 strings, generated from `src/l
 | `alerts.save` | Turn on alerts for this search | Bu arama için bildirimleri aç |
 | `alerts.saved` | Alerts are on for this search. | Bu arama için bildirimler açık. |
 | `alerts.list` | Your alerts | Bildirimlerin |
-| `alerts.none` | No alerts yet. Search on Find, then turn on alerts. | Henüz bildirim yok. Ara sayfasında ara, sonra bildirimleri aç. |
+| `alerts.none` | No alerts yet. Filter the rooms, then turn on alerts. | Henüz bildirim yok. Odaları filtrele, sonra bildirimleri aç. |
 | `alerts.delete` | Stop | Durdur |
 | `alerts.no_channel` | Alerts can’t be sent yet: no message channel is set up. Check back soon. | Bildirimler henüz gönderilemiyor: mesaj kanalı kurulmadı. Yakında tekrar bak. |
 | `guide.h1` | Ikamet and your address | İkamet ve adresin |
@@ -388,7 +388,7 @@ For the D7 check by a native Turkish speaker. 655 strings, generated from `src/l
 | `guide.check_office` | Check with your office | Ofisine sor |
 | `safety.h1` | Safety | Güvenlik |
 | `safety.rules_h` | Rules that keep you safe | Seni koruyan kurallar |
-| `safety.rule_1` | Numbers stay hidden until both people accept. | İki kişi de kabul edene kadar numaralar gizli kalır. |
+| `safety.rule_1` | Contact details stay hidden until both people accept. | İki kişi de kabul edene kadar iletişim bilgileri gizli kalır. |
 | `safety.rule_2` | Never pay a kapora before you have seen the room in person. Scammers use photos of real buildings. | Odayı yüz yüze görmeden asla kapora ödeme. Dolandırıcılar gerçek binaların fotoğraflarını kullanıyor. |
 | `safety.rule_3` | Agents and landlords who don’t live in the flat can’t post here. | Evde yaşamayan emlakçılar ve ev sahipleri burada ilan veremez. |
 | `safety.rule_4` | Women-only rooms are checked on our side: men can’t send requests to them. | Sadece kadınlara açık odaları biz kontrol ediyoruz: erkekler bu odalara istek gönderemez. |
@@ -486,7 +486,7 @@ For the D7 check by a native Turkish speaker. 655 strings, generated from `src/l
 | `ops.forbidden` | This page is for the BARINEST team. | Bu sayfa BARINEST ekibi için. |
 | `common.close` | Close | Kapat |
 | `rooms.h1` | Rooms in Istanbul | İstanbul’da odalar |
-| `rooms.lede` | For students and newcomers to Istanbul. Every room says if you can register your ikamet there, and phone numbers stay hidden until you both say yes. | İstanbul’a yeni gelen öğrenciler ve herkes için. Her oda, orada ikamet alıp alamayacağını söyler; numaralar ikiniz de evet diyene kadar gizli kalır. |
+| `rooms.lede` | For students and newcomers to Istanbul. Every room says if you can register your ikamet there, and contact details stay hidden until you both say yes. | İstanbul’a yeni gelen öğrenciler ve herkes için. Her oda, orada ikamet alıp alamayacağını söyler; iletişim bilgileri ikiniz de evet diyene kadar gizli kalır. |
 | `rooms.area` | Area | Bölge |
 | `rooms.area_any` | All of Istanbul | Tüm İstanbul |
 | `rooms.max` | Max rent | En fazla kira |
@@ -594,6 +594,7 @@ For the D7 check by a native Turkish speaker. 655 strings, generated from `src/l
 | `next.1_sub` | Your contact details are still hidden. | İletişim bilgilerin hâlâ gizli. |
 | `next.2` | {host} accepts or declines | {host} kabul eder ya da reddeder |
 | `next.2_sub` | You’ll see the answer on your Requests page. | Cevabı İstekler sayfanda görürsün. |
+| `next.2_sub_told` | We’ll tell you when they answer. You’ll also see it on your Requests page. | Cevap verince sana haber veririz. Cevabı İstekler sayfanda da görürsün. |
 | `next.3` | If it’s a yes, you both get each other’s contact details | Cevap evetse, birbirinizin iletişim bilgilerini alırsınız |
 | `next.3_sub` | Then you arrange a visit. Never pay before you see the room. | Sonra bir ziyaret ayarlarsınız. Odayı görmeden asla ödeme yapma. |
 | `sent.sent` | Waiting for an answer | Cevap bekleniyor |
@@ -608,10 +609,6 @@ For the D7 check by a native Turkish speaker. 655 strings, generated from `src/l
 | `stats.rooms` | rooms open | açık oda |
 | `stats.ikamet` | with ikamet | ikametli |
 | `stats.women` | women only | sadece kadınlar |
-| `img.skyline` | Istanbul from the water, with the Galata Tower | Denizden İstanbul ve Galata Kulesi |
-| `img.rooftops` | Rooftops of Istanbul seen from the Galata Tower | Galata Kulesi’nden İstanbul’un çatıları |
-| `foot.photos` | City photos: | Şehir fotoğrafları: |
-| `foot.photos_mod` | Resized. | Boyutlandırıldı. |
 | `login.side_h` | How we keep it safe | Güvenliği nasıl sağlıyoruz |
 | `login.side_1` | Your contact details stay hidden until you both say yes. | İkiniz de evet diyene kadar iletişim bilgilerin gizli kalır. |
 | `login.side_2` | Only women can request women-only rooms. | Kadınlara özel odalara sadece kadınlar istek gönderebilir. |
@@ -624,12 +621,9 @@ For the D7 check by a native Turkish speaker. 655 strings, generated from `src/l
 | `start.have` | Post it in about a minute. We write the post for your groups, in English and Turkish. | Yaklaşık bir dakikada ilan ver. Grupların için İngilizce ve Türkçe ilan metnini biz yazarız. |
 | `start.need_h` | Looking for a room? | Oda mı arıyorsun? |
 | `start.need` | Rooms show up here as soon as they are posted. Until then, see what the ikamet office asks for. | Odalar ilan verildiği anda burada görünür. O zamana kadar ikamet ofisinin ne istediğine bak. |
-| `ex.h` | What a room looks like here | Burada bir oda nasıl görünür |
-| `ex.note` | Examples with made-up details, so you can see the format. Real rooms appear here when posted. | Biçimi görebilmen için uydurma bilgilerle örnekler. Gerçek odalar ilan verildiğinde burada görünür. |
-| `ex.badge` | Example | Örnek |
 | `scene.req` | Request to Elif | Elif’e istek |
 | `scene.msg` | Hi Elif, I’m Sara, a master’s student at Marmara. I’d like to move in on 1 February. | Merhaba Elif, ben Sara, Marmara’da yüksek lisans öğrencisiyim. 1 Şubat’ta taşınmak istiyorum. |
-| `scene.lock` | Numbers hidden until you both say yes | İkiniz de evet diyene kadar numaralar gizli |
+| `scene.lock` | Contact details hidden until you both say yes | İkiniz de evet diyene kadar iletişim bilgileri gizli |
 | `scene.match` | It’s a match · Message Elif | Eşleştiniz · Elif’e yaz |
 | `near.h` | Getting around | Ulaşım |
 | `near.note` | Times from Google Maps, from the room’s address. | Süreler, odanın adresinden Google Haritalar ile hesaplandı. |
@@ -659,3 +653,31 @@ For the D7 check by a native Turkish speaker. 655 strings, generated from `src/l
 | `welcome.h1` | Welcome, {name} | Hoş geldin, {name} |
 | `welcome.lead` | One question, then you’re in. Others see only your first name. | Tek bir soru, sonra içeridesin. Diğerleri sadece adını görür. |
 | `match.email` | Email {name} | {name} ile e-postayla yazış |
+| `post.for_owner` | You’re posting for someone else. The room stays hidden until its owner opens the link and signs in. | Başkası adına ilan veriyorsun. Oda, sahibi bağlantıyı açıp giriş yapana kadar gizli kalır. |
+| `claim.made_h` | Ready for its owner | Sahibine hazır |
+| `claim.made_body` | Send the owner this link. It works for {days} days. When they sign in, the room goes live under their name. | Bu bağlantıyı odanın sahibine gönder. {days} gün geçerli. Giriş yapınca oda onun adıyla yayına girer. |
+| `claim.msg` | Hi! I put your room on Barinest, a free site for students looking for rooms in Istanbul. Your room gets one link with all the photos, the price and the area. Paste it in every group: it won’t get buried or deleted, and requests come to you in one place. To put it live, open this link and sign in with Google: {url} | Merhaba! Odanı Barinest’e koydum. Barinest, İstanbul’da oda arayan öğrenciler için ücretsiz bir site. Odanın tüm fotoğrafları, fiyatı ve semti tek bir bağlantıda. Bu bağlantıyı her gruba yapıştır: kaybolmaz, silinmez ve istekler tek bir yerde sana gelir. Yayına almak için bu bağlantıyı aç ve Google ile giriş yap: {url} |
+| `claim.send_whatsapp` | Send on WhatsApp | WhatsApp’tan gönder |
+| `claim.copy_link` | Copy link | Bağlantıyı kopyala |
+| `claim.copy_en` | Copy message (English) | Mesajı kopyala (İngilizce) |
+| `claim.copy_tr` | Copy message (Turkish) | Mesajı kopyala (Türkçe) |
+| `claim.another` | Post another room | Başka bir oda ekle |
+| `claim.h1` | Is this your room? | Bu senin odan mı? |
+| `claim.lede` | Someone from Barinest made this page from your post. Put it live, and requests come to you here. Nobody sees your contact details until you both say yes. | Barinest ekibi bu sayfayı senin ilanından hazırladı. Yayına al, istekler buraya sana gelsin. İkiniz de evet demeden kimse iletişim bilgilerini görmez. |
+| `claim.cta` | Put my room live | Odamı yayına al |
+| `claim.after` | You can change anything later, or remove it. | Sonra her şeyi değiştirebilir ya da kaldırabilirsin. |
+| `claim.gone_h` | This link no longer works | Bu bağlantı artık çalışmıyor |
+| `claim.gone_body` | It was already used, or it is older than {days} days. Ask the person who sent it for a new link. | Zaten kullanılmış ya da {days} günden eski. Gönderen kişiden yeni bir bağlantı iste. |
+| `ops.claims` | Waiting for owners | Sahibini bekleyenler |
+| `ops.claims_none` | No rooms are waiting for their owner. | Sahibini bekleyen oda yok. |
+| `ops.post_for_owner` | Post a room for its owner | Sahibi adına oda ekle |
+| `ops.new_link` | New link | Yeni bağlantı |
+| `ops.claim_until` | Link works until {date} | Bağlantı {date} tarihine kadar geçerli |
+| `ops.claim_expired` | Link expired | Bağlantının süresi doldu |
+| `claim.home` | See rooms | Odalara bak |
+| `alerts.any` | Any new room | Her yeni oda |
+| `alerts.to` | We email {email}, once for each new room that fits. | Uyan her yeni oda için {email} adresine bir e-posta göndeririz. |
+| `alerts.need_google` | Alerts go to the email of your Google account. Sign in with Google to turn them on. | Bildirimler Google hesabının e-postasına gider. Açmak için Google ile giriş yap. |
+| `alerts.limit` | You have 5 alerts. Stop one to add another. | 5 bildirimin var. Yenisini eklemek için birini durdur. |
+| `alerts.cta_h` | Hear about new rooms first | Yeni odaları ilk sen duy |
+| `alerts.cta` | Email me new rooms like these | Bunlara benzer yeni odaları bana e-postayla gönder |
