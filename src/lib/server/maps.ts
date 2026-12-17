@@ -136,15 +136,3 @@ export async function computeNear(at: LatLng, university: string | null): Promis
 	return out;
 }
 
-// The labelled example rooms: computed once from their area, cached, and only with a key.
-export async function exampleNear(area: string, university: string | null): Promise<Near[]> {
-	if (!mapsReady()) return [];
-	try {
-		return (await cached(`ex:${area}:${university ?? ''}`, async () => {
-			const at = await geocode(area);
-			return at ? await computeNear(at, university) : null;
-		})) ?? [];
-	} catch {
-		return [];
-	}
-}

@@ -97,12 +97,8 @@
 		</form>
 	{/if}
 </div>
-<!-- Desktop only: what keeps people safe, next to the form. Phones get a 1 px blank image. -->
+<!-- Desktop only: what keeps people safe, next to the form. -->
 <aside class="lg-side" aria-labelledby="side-h">
-	<picture>
-		<source media="(max-width: 899px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-		<img src="/img/istanbul-rooftops-800.webp" srcset="/img/istanbul-rooftops-800.webp 800w, /img/istanbul-rooftops-1400.webp 1400w" sizes="480px" alt={t('img.rooftops')} width="800" height="531" />
-	</picture>
 	<h2 id="side-h">{t('login.side_h')}</h2>
 	<ul>
 		<li><Icon name="lock" size={20} />{t('login.side_1')}</li>
@@ -173,16 +169,9 @@
 			position: sticky;
 			top: 104px;
 		}
-		.lg-side img {
-			width: 100%;
-			height: 280px;
-			object-fit: cover;
-			border-radius: 16px;
-			background: var(--bg-2);
-		}
 		.lg-side h2 {
 			font-size: 1.0625rem;
-			margin: 24px 0 12px;
+			margin: 0 0 12px;
 		}
 		.lg-side ul {
 			list-style: none;

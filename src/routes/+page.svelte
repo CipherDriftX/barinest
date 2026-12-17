@@ -32,16 +32,15 @@
 				<li><span class="n">3</span>{t('how.3')}</li>
 			</ol>
 		</div>
-		<!-- Desktop only: the product at work (an example, labelled), not a postcard. -->
+		<!-- Desktop only: the product at work, drawn, not a postcard. -->
 		<div class="scene" aria-hidden="true">
-			<span class="sc-tag">{t('ex.badge')}</span>
 			<div class="sc-req">
 				<p class="sc-k">{t('scene.req')}</p>
 				<p class="sc-msg">{t('scene.msg')}</p>
 				<p class="sc-lock"><Icon name="lock" size={14} />{t('scene.lock')}</p>
 			</div>
 			<div class="sc-card">
-				<img src="/img/istanbul-rooftops-800.webp" alt="" width="800" height="531" />
+				<span class="sc-ph"><img src="/logo/mark.svg" alt="" width="56" height="56" /></span>
 				<p class="sc-price">12,000 TL<span>{t('rooms.month')}</span></p>
 				<p class="sc-where">Altunizade, Üsküdar</p>
 				<span class="chip ok"><Icon name="check" size={14} />{t('chip.lease')}</span>
@@ -106,15 +105,6 @@
 				</div>
 			</section>
 		</div>
-		<section class="examples" aria-labelledby="ex-h">
-			<div class="ex-head">
-				<h2 id="ex-h">{t('ex.h')}</h2>
-				<p>{t('ex.note')}</p>
-			</div>
-			<ul class="list ex-list">
-				{#each data.examples as l (l.id)}<li><ListingCard {l} example /></li>{/each}
-			</ul>
-		</section>
 	{:else}
 		<div class="empty">
 			<h2>{t('rooms.nofit_h')}</h2>
@@ -301,18 +291,6 @@
 			position: relative;
 			height: 340px;
 		}
-		.sc-tag {
-			position: absolute;
-			left: 0;
-			top: 28px;
-			z-index: 4;
-			padding: 3px 10px;
-			border-radius: 999px;
-			background: var(--accent);
-			color: var(--on-accent);
-			font-size: 0.75rem;
-			font-weight: 700;
-		}
 		.sc-card,
 		.sc-req,
 		.sc-match {
@@ -331,12 +309,13 @@
 			display: grid;
 			gap: 4px;
 		}
-		.sc-card img {
-			width: 100%;
+		.sc-ph {
 			height: 150px;
-			object-fit: cover;
 			border-radius: 10px;
 			margin-bottom: 6px;
+			background: var(--accent-bg);
+			display: grid;
+			place-items: center;
 		}
 		.sc-price {
 			font-weight: 700;
@@ -513,22 +492,6 @@
 		margin: 4px 0 14px;
 		color: var(--ink-2);
 		font-size: 0.9375rem;
-	}
-	.examples {
-		margin-top: 32px;
-	}
-	.ex-head h2 {
-		font-size: 1.125rem;
-	}
-	.ex-head p {
-		color: var(--ink-2);
-		font-size: 0.875rem;
-		margin-top: 2px;
-	}
-	@media (min-width: 900px) {
-		.ex-list {
-			grid-template-columns: repeat(3, 1fr) !important;
-		}
 	}
 	.sc .btn:not(.primary) {
 		background: var(--bg);

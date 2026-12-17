@@ -21,7 +21,7 @@
 		requests?: number;
 		near?: { kind: string; name: string; min: number; meters: number; mode: string }[];
 	};
-	let { l, misses = [], eager = false, example = false }: { l: Card; misses?: string[]; eager?: boolean; example?: boolean } = $props();
+	let { l, misses = [], eager = false }: { l: Card; misses?: string[]; eager?: boolean } = $props();
 	const photo = $derived(l.photos[0]?.file);
 	const src = $derived(photo?.startsWith('img:') ? `/img/${photo.slice(4)}-800.webp` : `/media/${photo}-s.webp`);
 	const ik = $derived(l.ikamet ?? 'no');
@@ -31,7 +31,7 @@
 
 <!-- Enough to decide without opening it (docs/redesign-v3.md 5): price and bills, where, when,
      the ikamet answer, and who posted it. Fields the host left empty are not shown. -->
-<svelte:element this={example ? 'div' : 'a'} class="room" class:example href={example ? undefined : `/r/${l.id}`}>
+<a class="room" href="/r/{l.id}">
 	<div class="ph shimmer" class:nophoto={!photo}>
 		{#if photo}
 			<img
@@ -48,7 +48,6 @@
 			<span class="none"><Icon name="photo" size={28} /></span>
 		{/if}
 		{#if l.women_only}<span class="flag"><Icon name="gender-female" size={14} />{t('listing.women_only')}</span>{/if}
-		{#if example}<span class="exb">{t('ex.badge')}</span>{/if}
 	</div>
 	<div class="body">
 		<p class="line1">
@@ -74,7 +73,7 @@
 			<p class="miss">{misses.map((m) => t(`find.miss.${m}` as Key)).join(' · ')}</p>
 		{/if}
 	</div>
-</svelte:element>
+</a>
 
 <style>
 	.room {
@@ -221,20 +220,6 @@
 		place-items: center;
 		font-size: 0.6875rem;
 		font-weight: 700;
-	}
-	.exb {
-		position: absolute;
-		left: 10px;
-		bottom: 10px;
-		padding: 3px 9px;
-		border-radius: 999px;
-		background: var(--accent);
-		color: var(--on-accent);
-		font-size: 0.75rem;
-		font-weight: 700;
-	}
-	.room.example {
-		cursor: default;
 	}
 	.miss {
 		margin-top: 6px;

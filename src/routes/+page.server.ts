@@ -2,8 +2,6 @@ import type { PageServerLoad } from './$types';
 import { search, toPublicAll } from '#lib/server/listings.ts';
 import { filtersFromQuery, queryFromFilters } from '#lib/server/alerts.ts';
 import { DISTRICTS } from '#lib/server/areas.ts';
-import { EXAMPLES } from '#lib/examples.ts';
-import { exampleNear } from '#lib/server/maps.ts';
 import { one, all } from '#lib/server/db.ts';
 import { devDelivery, providerReady } from '#lib/server/notify.ts';
 
@@ -40,8 +38,6 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 		summary: { ikamet: Number(sum.ik), women: Number(sum.w) },
 		// Email alerts for this search, only when an email can really be sent.
 		alerts: providerReady('email') || devDelivery(),
-		districts: DISTRICTS.map((d) => d.name),
-		// Only while there are no rooms: the labelled examples, with real Google walking times when a key is set.
-		examples: total === 0 ? await Promise.all(EXAMPLES.map(async (e) => ({ ...e, near: await exampleNear(`${e.neighborhood}, ${e.district}, İstanbul`, e.university) }))) : []
+		districts: DISTRICTS.map((d) => d.name)
 	};
 };
