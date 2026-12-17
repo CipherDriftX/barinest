@@ -13,11 +13,11 @@
 		{ href: '/me', key: 'nav.me', icon: 'user' }
 	] as const;
 	const path = $derived(page.url.pathname);
-	// On sign-in, the header marks the page the person was trying to open (?next=), or "Sign in".
+	// The sign-in page is its own place in the header: "Sign in" is marked there, whatever
+	// page sent the person to it (Requests, Post, Me all need an account).
 	const signing = $derived(path === '/login' || path === '/welcome');
-	const here = $derived(signing ? (page.url.searchParams.get('next') ?? '').split('?')[0] : path);
-	const current = (href: string) => (href === '/' ? here === '/' && !signing : here === href || here.startsWith(href + '/'));
-	const signinHere = $derived(signing && !current('/requests'));
+	const current = (href: string) => !signing && (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+	const signinHere = $derived(signing);
 	const switchHref = $derived(`${path}${page.url.search ? page.url.search + '&' : '?'}lang=${t('lang.other_code')}`);
 	// Pages opened from chat links stay bare: the room, its request sheet, login and welcome.
 	const chatLink = $derived(/^\/r\/[^/]+/.test(path) || path === '/login' || path === '/welcome');
