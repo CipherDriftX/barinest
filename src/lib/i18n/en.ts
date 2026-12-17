@@ -829,7 +829,12 @@ export const en = {
 	'privacy.controller': 'Responsible for your data (data controller): {name}.',
 	'post.lede_team': 'Five things, then we write the post for your groups.',
 	'teams.start_h': 'Looking for people to rent with?',
-	'teams.start_body': 'Start a team-up: say how many you will be, your budget each and the area. Others ask to join, and you pick who.'
+	'teams.start_body': 'Start a team-up: say how many you will be, your budget each and the area. Others ask to join, and you pick who.',
+	'home.ik_h': 'Every room answers the ikamet question',
+	'home.ik_lede': 'Before you message anyone, you know if you can register your address there.',
+	'foot.find': 'Find',
+	'foot.post': 'Post',
+	'foot.guides': 'Guides'
 } as const;
 
 export type Key = keyof typeof en;

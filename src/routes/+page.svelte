@@ -23,16 +23,14 @@
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
-<div class="wrap wide page">
+<!-- The page is a stack of full-width bands: hero, the list, then what a first visit needs to
+     trust it (how it works, the ikamet answer, team-ups, safety). Every word is the product's own. -->
+<div class="band hero-band">
+<div class="wrap wide">
 	<section class="hero">
 		<div class="intro">
 			<h1 class="rise">{t('rooms.h1')}</h1>
 			<p class="lede rise d1">{t('rooms.lede')}</p>
-			<ol class="how rise d1" aria-label={t('how.h')}>
-				<li><span class="n">1</span>{t('how.1')}</li>
-				<li><span class="n">2</span>{t('how.2')}</li>
-				<li><span class="n">3</span>{t('how.3')}</li>
-			</ol>
 		</div>
 		<!-- Desktop only: the product at work, drawn, not a postcard. -->
 		<div class="scene" aria-hidden="true">
@@ -50,6 +48,10 @@
 			<p class="sc-match"><Icon name="message-circle" size={18} />{t('scene.match')}</p>
 		</div>
 	</section>
+</div>
+</div>
+
+<div class="wrap wide page list-band">
 
 	<nav class="kinds" aria-label={t('find.h1')}>
 		<a href="/" class:on={!team} aria-current={!team ? 'page' : undefined} data-sveltekit-noscroll>{t('rooms.tab_rooms')}{#if team && data.otherTotal}<span class="kn num">{data.otherTotal}</span>{/if}</a>
@@ -169,6 +171,68 @@
 	</div>
 	</div>
 </div>
+
+<section class="band soft" aria-labelledby="how-h">
+	<div class="wrap wide">
+		<h2 id="how-h" class="band-h">{t('how.h')}</h2>
+		<ol class="steps">
+			<li><span class="big num" aria-hidden="true">1</span><p>{t('how.1')}</p></li>
+			<li><span class="big num" aria-hidden="true">2</span><p>{t('how.2')}</p></li>
+			<li><span class="big num" aria-hidden="true">3</span><p>{t('how.3')}</p></li>
+		</ol>
+	</div>
+</section>
+
+<section class="band" aria-labelledby="ik-h">
+	<div class="wrap wide split">
+		<div class="split-text">
+			<h2 id="ik-h" class="band-h">{t('home.ik_h')}</h2>
+			<p class="band-lede">{t('home.ik_lede')}</p>
+			<a class="btn" href="/ikamet">{t('kf.ik_more')}</a>
+		</div>
+		<ul class="answers">
+			{#each ['lease', 'taahhut', 'no'] as const as k (k)}
+				<li class={k}>
+					<span class="chip {k === 'lease' ? 'ok' : k === 'taahhut' ? 'mid' : 'no'}">{#if k !== 'no'}<Icon name="check" size={14} />{/if}{t(`chip.${k}`)}</span>
+					<p>{t(`ikamet.${k}_help`)}</p>
+				</li>
+			{/each}
+		</ul>
+	</div>
+</section>
+
+{#if !team}
+	<section class="band ink" aria-labelledby="team-h">
+		<div class="wrap wide split">
+			<div class="split-text">
+				<span class="ink-ic" aria-hidden="true"><Icon name="users" size={28} /></span>
+				<h2 id="team-h" class="band-h">{t('teams.start_h')}</h2>
+				<p class="band-lede">{t('teams.start_body')}</p>
+			</div>
+			<div class="team-side">
+				<p>{t('listing.how_team_1')}</p>
+				<p>{t('listing.how_team_3')}</p>
+				<div class="acts">
+					<a class="btn light" href="/post?kind=team">{t('teams.start')}</a>
+					<a class="link" href="/?kind=team">{t('rooms.tab_teams')}</a>
+				</div>
+			</div>
+		</div>
+	</section>
+{/if}
+
+<section class="band rule-top" aria-labelledby="safe-h">
+	<div class="wrap wide">
+		<h2 id="safe-h" class="band-h">{t('safety.rules_h')}</h2>
+		<ul class="rules">
+			<li><span class="r-ic"><Icon name="lock" size={22} /></span><p>{t('safety.rule_1')}</p></li>
+			<li><span class="r-ic"><Icon name="shield-check" size={22} /></span><p>{t('safety.rule_2')}</p></li>
+			<li><span class="r-ic"><Icon name="flag" size={22} /></span><p>{t('safety.rule_3')}</p></li>
+			<li><span class="r-ic"><Icon name="gender-female" size={22} /></span><p>{t('safety.rule_4')}</p></li>
+		</ul>
+		<a class="link more" href="/safety">{t('me.guide_safety')}<Icon name="chevron-right" size={18} /></a>
+	</div>
+</section>
 
 {#snippet fields(p: string)}
 	{#if team}<input type="hidden" name="kind" value="team" />{/if}
@@ -300,33 +364,6 @@
 	.scene {
 		display: none;
 	}
-	.how {
-		list-style: none;
-		margin: 16px 0 0;
-		padding: 0;
-		display: grid;
-		gap: 8px;
-	}
-	.how li {
-		display: grid;
-		grid-template-columns: 22px 1fr;
-		gap: 10px;
-		align-items: start;
-		font-size: 0.9375rem;
-		line-height: 1.4;
-	}
-	.how .n {
-		width: 22px;
-		height: 22px;
-		border-radius: 50%;
-		background: var(--accent-bg);
-		color: var(--accent);
-		display: grid;
-		place-items: center;
-		font-size: 0.75rem;
-		font-weight: 700;
-		margin-top: 1px;
-	}
 	.list {
 		list-style: none;
 		margin: 12px 0 0;
@@ -346,9 +383,6 @@
 			grid-template-columns: minmax(0, 1fr) 480px;
 			gap: 48px;
 			align-items: center;
-		}
-		.how {
-			margin-top: 24px;
 		}
 		.intro {
 			max-width: 600px;
@@ -655,6 +689,227 @@
 		}
 		.alert-cta .btn {
 			grid-column: auto;
+		}
+	}
+
+	.list-band {
+		padding-bottom: 56px;
+	}
+	/* Bands: full-width sections that alternate white, warm grey and one ink band. */
+	.band {
+		padding: 56px 0;
+	}
+	.band.soft,
+	.hero-band {
+		background: var(--bg-2);
+	}
+	.hero-band {
+		padding: 24px 0 32px;
+		border-bottom: 1px solid var(--line);
+	}
+	.hero-band .hero h1 {
+		font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4rem);
+		line-height: 1.04;
+		letter-spacing: -0.035em;
+		text-wrap: balance;
+	}
+	.hero-band .lede {
+		font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+		line-height: 1.5;
+		max-width: 34em;
+		margin-top: 14px;
+	}
+	.band-h {
+		font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+		max-width: 18em;
+	}
+	.band-lede {
+		margin-top: 12px;
+		font-size: 1.0625rem;
+		line-height: 1.55;
+		color: var(--ink-2);
+		max-width: 32em;
+	}
+	.steps {
+		list-style: none;
+		margin: 32px 0 0;
+		padding: 0;
+		display: grid;
+		gap: 28px;
+	}
+	.steps li {
+		display: grid;
+		grid-template-columns: 56px 1fr;
+		gap: 16px;
+		align-items: start;
+		align-content: start;
+	}
+	.steps .big {
+		font-size: 3.5rem;
+		line-height: 0.9;
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		color: var(--accent);
+	}
+	.steps p {
+		font-size: 1.125rem;
+		line-height: 1.45;
+		font-weight: 600;
+		padding-top: 4px;
+	}
+	.split {
+		display: grid;
+		gap: 32px;
+	}
+	.split-text .btn {
+		margin-top: 24px;
+	}
+	.answers {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 12px;
+	}
+	.answers li {
+		display: grid;
+		gap: 10px;
+		padding: 20px;
+		border-radius: var(--r-photo);
+		border: 1px solid var(--line);
+		background: var(--bg);
+		box-shadow: 0 6px 20px -12px rgb(21 23 26 / 0.18);
+	}
+	.answers .chip {
+		justify-self: start;
+	}
+	.answers p {
+		color: var(--ink-2);
+		line-height: 1.5;
+	}
+	.band.rule-top {
+		border-top: 1px solid var(--line);
+	}
+	.band.ink {
+		background: var(--ink);
+		color: #fff;
+	}
+	.band.ink .band-lede,
+	.band.ink .team-side p {
+		color: rgb(255 255 255 / 0.78);
+	}
+	.ink-ic {
+		display: inline-grid;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		border-radius: 50%;
+		background: var(--accent);
+		color: #fff;
+		margin-bottom: 20px;
+	}
+	.team-side {
+		display: grid;
+		gap: 14px;
+		line-height: 1.55;
+		align-content: center;
+	}
+	.acts {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 20px;
+		margin-top: 8px;
+	}
+	.btn.light {
+		background: #fff;
+		color: var(--ink);
+	}
+	.btn.light:hover {
+		background: var(--bg-2);
+	}
+	.band.ink .link {
+		color: #fff;
+	}
+	.rules {
+		list-style: none;
+		margin: 28px 0 0;
+		padding: 0;
+		display: grid;
+		gap: 20px;
+	}
+	.rules li {
+		display: grid;
+		grid-template-columns: 44px 1fr;
+		gap: 14px;
+		align-items: start;
+	}
+	.r-ic {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: var(--accent-bg);
+		color: var(--accent);
+	}
+	.rules p {
+		line-height: 1.5;
+		padding-top: 10px;
+	}
+	.more {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin-top: 28px;
+		font-weight: 600;
+	}
+	@media (min-width: 900px) {
+		.band {
+			padding: 96px 0;
+		}
+		.hero-band {
+			padding: 40px 0 56px;
+		}
+		.list-band {
+			padding-bottom: 96px;
+		}
+		.steps {
+			grid-template-columns: repeat(3, 1fr);
+			gap: 40px;
+			margin-top: 48px;
+		}
+		.steps li {
+			grid-template-columns: 1fr;
+			gap: 12px;
+			padding-top: 24px;
+			border-top: 1px solid var(--field);
+		}
+		.steps .big {
+			font-size: 5rem;
+		}
+		.steps p {
+			font-size: 1.25rem;
+			max-width: 18em;
+		}
+		.split {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			gap: 72px;
+			align-items: center;
+		}
+		.answers li {
+			grid-template-columns: 210px 1fr;
+			align-items: center;
+			gap: 20px;
+			padding: 22px 24px;
+		}
+		.rules {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 32px 56px;
+			margin-top: 48px;
 		}
 	}
 </style>
