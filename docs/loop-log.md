@@ -100,3 +100,25 @@ Cut: the example rooms and the two CC BY city photos, so nothing needs a credit.
 Learned: Resend sends only from a verified domain ("You must add and verify at least one domain to send emails with Resend.", resend.com/docs/dashboard/domains/introduction). Free plan: 3,000 emails a month, 100 a day (resend.com/pricing).
 Open: email has never gone through the real Resend; Google sign-in has never run against the real Google.
 Next: Aryan buys the domain, adds the Google and Resend keys, then posts the first rooms for their owners from `/post?for=owner`.
+
+## 2026-12-17 iteration 4 (ready for real seekers: team-ups, the poster promise, privacy)
+
+Measured on the e2e run of 2026-12-17: 17 e2e scenarios and 49 unit tests pass.
+
+| D | Pass line | Now | Status |
+|---|---|---|---|
+| D1 | 6 taps, 90 s | The test path is still the phone form (6 taps, about 31 s, estimate). The Google path has not been timed: the keys are not on Vercel | **red: needs one timed run with the real Google keys** |
+| D2 | 2 min | Room: 13 taps, 31 typed characters, about 54 s (estimate). A team-up has 5 fields and no photos, so it is shorter; not timed separately | green (estimate) |
+| D3 | under 2 s on slow 4G | FCP 424 ms, LCP 1,104 ms, local server | green on the local server; not measured on Vercel |
+| D4 | no dead ends | the Team-ups tab with no teams explains what one is and offers "Start a team-up"; `/privacy` is linked from login and the footer | green |
+| D5 | no number before accept, report in 2 taps, women-only on the server | unchanged, and a team-up goes through the same request and accept flow (e2e). Deleting an account now also removes our copies of messages to that person | green |
+| D6 | 100% of rooms answer ikamet, filter works | rooms unchanged. A team-up has no flat yet, so it asks no ikamet question; its page explains that everyone signs the lease | green |
+| D7 | checked by a native Turkish speaker | 726 keys, every one in both languages; `docs/strings-en-tr.md` is now built by `node scripts/strings-doc.ts` | **red: native speaker check not done** |
+| D8 | zero fake records, every badge names its check | "We share it in N student groups" shows only when N active groups exist in /ops (0 on the live site today, so it is hidden). The old "We also post it in the student groups we work with" line, shown with no groups, is gone | green; the hero drawing is still Aryan's call |
+| D9 | 10 real listings, 5 real matches in 2 weeks | 0 of 10, 0 of 5 | **red: needs the Google keys and the email sender on Vercel, then rooms collected by hand** |
+
+Changed: PRs #118 (team-ups on screen), #120 (the real group count for posters), #122 (privacy page and data cleanup), #124 (sitemap and robots).
+Cut: nothing. Team-ups and email alerts moved out of "Later" in PLAN.md.
+Learned: Google shows an app's name and logo on its consent screen only after brand verification, and that needs a privacy policy on the same domain as the home page (developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification).
+Open: the claim flow is rooms only (a team-up can't be posted for someone else yet). The privacy page is plain words from the code, not checked by a lawyer.
+Next: Aryan sets `DATA_CONTROLLER` and `CONTACT_EMAIL`, adds the Google and Resend keys, adds the student groups in /ops, then posts the first rooms for their owners.
