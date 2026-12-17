@@ -249,7 +249,7 @@ For the D7 check by a native Turkish speaker. 733 strings, generated from `src/l
 | `post.h1_team` | Find roommates to rent with | Birlikte ev tutacak ev arkadaşı bul |
 | `post.kind` | What are you posting? | Ne ilanı veriyorsun? |
 | `post.kind_room` | I have a room | Odam var |
-| `post.kind_team` | I need roommates | Ev arkadaşı arıyorum |
+| `post.kind_team` | I need people to rent a flat with | Birlikte ev tutacak kişi arıyorum |
 | `post.photos` | Photos of the room | Odanın fotoğrafları |
 | `post.photos_hint` | 3 to 8 photos. Put the room first. We remove the location data from them. | 3 ile 8 fotoğraf. Önce oda gelsin. Fotoğraflardaki konum bilgisini sileriz. |
 | `post.money` | Money | Para |
@@ -685,7 +685,7 @@ For the D7 check by a native Turkish speaker. 733 strings, generated from `src/l
 | `teams.count_one` | 1 roommate ad | 1 ev arkadaşı ilanı |
 | `teams.empty_h` | No roommate ads yet | Henüz ev arkadaşı ilanı yok |
 | `teams.empty` | Want to rent a whole flat with 1 to 3 other students? Post a roommate ad. Others ask to join, and you pick who. | Bütün bir evi 1-3 öğrenciyle birlikte mi kiralamak istiyorsun? Ev arkadaşı ilanı ver. Başkaları katılmak ister, sen seçersin. |
-| `teams.start` | Find roommates | Ev arkadaşı bul |
+| `teams.start` | Find people to rent with | Birlikte ev tutacak kişi bul |
 | `post.move_in_team` | When you want to move in | Ne zaman taşınmak istiyorsunuz |
 | `post.note_team` | About your team | Ekibiniz hakkında |
 | `post.confirm_team` | By posting you confirm you are in this group, and you are not an agent. | Yayınlayarak bu grupta olduğunu ve emlakçı olmadığını onaylarsın. |
