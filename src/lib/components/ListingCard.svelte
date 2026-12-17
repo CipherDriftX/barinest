@@ -15,7 +15,7 @@
 		move_in: string;
 		ikamet: 'lease' | 'taahhut' | 'no' | null;
 		women_only: number;
-		created_at: string;
+		created_at?: string;
 		photos: { file: string; w?: number; h?: number }[];
 		host?: { first_name: string; phone_verified: boolean; student_verified_at: string | null };
 		requests?: number;
@@ -53,7 +53,7 @@
 	<div class="body">
 		<p class="line1">
 			<span class="price num">{money(l.rent_share)} TL<span class="per">{t('rooms.month')}</span></span>
-			<span class="when">{ago(l.created_at)}</span>
+			{#if l.created_at}<span class="when">{ago(l.created_at)}</span>{/if}
 		</p>
 		{#if bills}<p class="bills">{bills}{#if l.deposit}{' · '}{t('card.deposit', { n: money(l.deposit) })}{/if}</p>{:else if l.deposit}<p class="bills">{t('card.deposit', { n: money(l.deposit) })}</p>{/if}
 		<p class="where"><Icon name="map-pin" size={15} /><span>{l.neighborhood ? `${l.neighborhood}, ${l.district}` : l.district}{#if l.university}{' · '}{l.commute_min ? t('listing.commute', { min: l.commute_min, uni: l.university }) : t('listing.near_uni', { uni: l.university })}{/if}</span></p>

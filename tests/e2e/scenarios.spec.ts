@@ -42,6 +42,13 @@ test.describe.serial('Definition of Done', () => {
 		await expect(page.getByRole('link', { name: 'Post a room' })).toBeVisible();
 		await expect(page.getByRole('heading', { name: 'Looking for a room?' })).toBeVisible();
 		await expect(page.getByRole('link', { name: 'Ikamet guide' })).toBeVisible();
+		// Example rooms say "Example" and show no invented activity (D8).
+		const examples = page.locator('.room.example');
+		await expect(examples).toHaveCount(3);
+		for (const text of await examples.allInnerTexts()) {
+			expect(text).toContain('Example');
+			expect(text).not.toMatch(/request| ago|today|yesterday|just now/i);
+		}
 		checks.home = true;
 		await page.goto('/find?budget=9000');
 		expect(new URL(page.url()).pathname).toBe('/'); // old links land on the list
