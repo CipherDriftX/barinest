@@ -2,7 +2,7 @@
 // {name} placeholders are filled by t(). Plain words, short sentences (docs/pages.md rule 5).
 export const en = {
 	'meta.title': 'BARINEST: rooms in Istanbul for students and newcomers',
-	'meta.description': 'Find your place. Make it home. Rooms in Istanbul where every listing says if you can register your ikamet, and phone numbers stay hidden until both people say yes.',
+	'meta.description': 'Find your place. Make it home. Rooms in Istanbul where every listing says if you can register your ikamet, and contact details stay hidden until both people say yes.',
 	'skip': 'Skip to content',
 	'lang.other': 'Türkçe',
 	'lang.other_code': 'tr',
@@ -322,7 +322,7 @@ export const en = {
 	'post.err.required': 'Required',
 	'post.err.range': 'This number looks wrong',
 	'post.err.invalid': 'Choose from the list',
-	'post.err.phone': 'Remove phone numbers. People get your number after you accept them.',
+	'post.err.phone': 'Remove phone numbers. People get your contact details after you accept them.',
 
 	// P11 status
 	'status.h1': 'Your room',
@@ -419,7 +419,7 @@ export const en = {
 	// P14 safety and report
 	'safety.h1': 'Safety',
 	'safety.rules_h': 'Rules that keep you safe',
-	'safety.rule_1': 'Numbers stay hidden until both people accept.',
+	'safety.rule_1': 'Contact details stay hidden until both people accept.',
 	'safety.rule_2': 'Never pay a kapora before you have seen the room in person. Scammers use photos of real buildings.',
 	'safety.rule_3': 'Agents and landlords who don’t live in the flat can’t post here.',
 	'safety.rule_4': 'Women-only rooms are checked on our side: men can’t send requests to them.',

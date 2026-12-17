@@ -78,3 +78,25 @@ Cut: the phone form in production. It comes back once there are users.
 Learned: this SvelteKit version refuses `redirect()` to another site unless that site is allowed by name. Google's rules for "Testing" and "In production" are in `docs/google-signin.md`.
 Open: nobody is told about a new request or an answer until they open the site, because there is no email sender.
 Next: Aryan adds the Google keys (`docs/google-signin.md`, Setup), then one timed sign-in on a real phone for D1.
+
+## 2026-12-17 iteration 3 (first rooms by hand: email, claim links, alerts)
+
+Measured on the e2e run of 2026-12-17: 15 e2e scenarios and 48 unit tests pass.
+
+| D | Pass line | Now | Status |
+|---|---|---|---|
+| D1 | 6 taps, 90 s | The test path is still the phone form (6 taps, about 31 s, estimate). The Google path has not been timed: the keys are not on Vercel | **red: needs one timed run with the real Google keys** |
+| D2 | 2 min | 13 taps, 31 typed characters, about 53 s (estimate). A room the team posts for its owner costs the owner 2 taps on our pages (open the link, "Put my room live") plus Google's own page | green (estimate) |
+| D3 | under 2 s on slow 4G | FCP 420 ms, LCP 1,116 ms, local server | green on the local server; not measured on Vercel |
+| D4 | no dead ends | a used or old claim link says so and offers the rooms; `/alerts` without an email sender says alerts can't be sent yet | green |
+| D5 | no number before accept, report in 2 taps, women-only on the server | emails go only to their owner's address and never carry the other person's (unit and e2e tests); a room waiting for its owner shows no host at all | green |
+| D6 | 100% of rooms answer ikamet, filter works | unchanged; the team's form for an owner asks the same ikamet question | green |
+| D7 | checked by a native Turkish speaker | 677 keys, every one in both languages; `docs/strings-en-tr.md` regenerated | **red: native speaker check not done** |
+| D8 | zero fake records, every badge names its check | the example rooms are gone, so an empty board shows no room at all | green |
+| D9 | 10 real listings, 5 real matches in 2 weeks | 0 of 10, 0 of 5 | **red: needs the Google keys and the email sender on Vercel, then rooms collected by hand** |
+
+Changed: PRs #106 (email to accounts without a phone), #108 (post a room for its owner, claim link), #110 (email alerts), #112 (no example rooms, no city photos, no credits line).
+Cut: the example rooms and the two CC BY city photos, so nothing needs a credit.
+Learned: Resend sends only from a verified domain ("You must add and verify at least one domain to send emails with Resend.", resend.com/docs/dashboard/domains/introduction). Free plan: 3,000 emails a month, 100 a day (resend.com/pricing).
+Open: email has never gone through the real Resend; Google sign-in has never run against the real Google.
+Next: Aryan buys the domain, adds the Google and Resend keys, then posts the first rooms for their owners from `/post?for=owner`.

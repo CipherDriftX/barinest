@@ -3,7 +3,7 @@ import type { Key } from './en.ts';
 
 export const tr: Record<Key, string> = {
 	'meta.title': 'BARINEST: İstanbul’da öğrenciler ve yeni gelenler için odalar',
-	'meta.description': 'Yerini bul. Yuvan yap. İstanbul’da her ilanın ikamet alınıp alınamayacağını söylediği, numaraların iki taraf da evet diyene kadar gizli kaldığı odalar.',
+	'meta.description': 'Yerini bul. Yuvan yap. İstanbul’da her ilanın ikamet alınıp alınamayacağını söylediği, iletişim bilgilerinin iki taraf da evet diyene kadar gizli kaldığı odalar.',
 	'skip': 'İçeriğe geç',
 	'lang.other': 'English',
 	'lang.other_code': 'en',
@@ -311,7 +311,7 @@ export const tr: Record<Key, string> = {
 	'post.err.required': 'Zorunlu',
 	'post.err.range': 'Bu sayı yanlış görünüyor',
 	'post.err.invalid': 'Listeden seç',
-	'post.err.phone': 'Telefon numaralarını sil. Kabul ettiğin kişiler numaranı zaten alır.',
+	'post.err.phone': 'Telefon numaralarını sil. Kabul ettiğin kişiler iletişim bilgilerini zaten alır.',
 
 	'status.h1': 'Odan',
 	'status.ready_text': 'Gruplara yapıştırmaya hazır',
@@ -403,7 +403,7 @@ export const tr: Record<Key, string> = {
 
 	'safety.h1': 'Güvenlik',
 	'safety.rules_h': 'Seni koruyan kurallar',
-	'safety.rule_1': 'İki kişi de kabul edene kadar numaralar gizli kalır.',
+	'safety.rule_1': 'İki kişi de kabul edene kadar iletişim bilgileri gizli kalır.',
 	'safety.rule_2': 'Odayı yüz yüze görmeden asla kapora ödeme. Dolandırıcılar gerçek binaların fotoğraflarını kullanıyor.',
 	'safety.rule_3': 'Evde yaşamayan emlakçılar ve ev sahipleri burada ilan veremez.',
 	'safety.rule_4': 'Sadece kadınlara açık odaları biz kontrol ediyoruz: erkekler bu odalara istek gönderemez.',
