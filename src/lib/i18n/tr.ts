@@ -625,7 +625,7 @@ export const tr: Record<Key, string> = {
 	'card.free': '{date} itibarıyla boş',
 	'card.req_one': '1 istek',
 	'card.req_n': '{n} istek',
-	'rooms.summary': '{n} oda · {ik} ikametli · {w} sadece kadınlar',
+	'rooms.summary': '{n} oda · {w} sadece kadınlar',
 
 	// redesign v2
 	'kf.rent': 'Kira / ay',

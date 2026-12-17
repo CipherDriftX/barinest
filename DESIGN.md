@@ -66,6 +66,8 @@ Aryan asked for more layout, then for less empty space, and for the product's ow
 4. Roommates on ink (`--ink`), rooms tab only, with a white "Find roommates" button.
 5. A column footer on desktop: mark and tagline, then Find, Post and Guides. The last band meets it with no white strip.
 
+The hero card uses a real room photo, `static/img/hero-room.webp`: Mitchell Luo on Unsplash (https://unsplash.com/photos/-bujWNpNegs, Unsplash License, free, credit not required). Our mark sits on it in a white pill, bottom left, like a trademark.
+
 Bands: 40 px padding on a phone, 64 px on desktop. Ikamet is one fact on every card and a filter, not the headline: most seekers never had a room without it.
 
 Words: "Roommates" and "roommate ad" (what flatshare sites and students say; SpareRoom uses Rooms / Flatmates, Whomie "Find Housemates & Rental Rooms"); Turkish "ev arkadaşı" and "ev arkadaşı ilanı". Never "team-up" in the interface.

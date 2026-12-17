@@ -577,7 +577,7 @@ For the D7 check by a native Turkish speaker. 733 strings, generated from `src/l
 | `card.free` | Free from {date} | {date} itibarıyla boş |
 | `card.req_one` | 1 request | 1 istek |
 | `card.req_n` | {n} requests | {n} istek |
-| `rooms.summary` | {n} rooms · {ik} with ikamet · {w} women only | {n} oda · {ik} ikametli · {w} sadece kadınlar |
+| `rooms.summary` | {n} rooms · {w} women only | {n} oda · {w} sadece kadınlar |
 | `kf.rent` | Rent / month | Kira / ay |
 | `kf.bills` | Bills | Faturalar |
 | `kf.included` | Included | Dahil |

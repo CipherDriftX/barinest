@@ -644,7 +644,7 @@ export const en = {
 	'card.free': 'Free from {date}',
 	'card.req_one': '1 request',
 	'card.req_n': '{n} requests',
-	'rooms.summary': '{n} rooms · {ik} with ikamet · {w} women only',
+	'rooms.summary': '{n} rooms · {w} women only',
 
 	// redesign v2
 	'kf.rent': 'Rent / month',
