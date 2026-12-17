@@ -92,7 +92,7 @@ Measured on the e2e run of 2026-12-17: 15 e2e scenarios and 48 unit tests pass.
 | D5 | no number before accept, report in 2 taps, women-only on the server | emails go only to their owner's address and never carry the other person's (unit and e2e tests); a room waiting for its owner shows no host at all | green |
 | D6 | 100% of rooms answer ikamet, filter works | unchanged; the team's form for an owner asks the same ikamet question | green |
 | D7 | checked by a native Turkish speaker | 677 keys, every one in both languages; `docs/strings-en-tr.md` regenerated | **red: native speaker check not done** |
-| D8 | zero fake records, every badge names its check | the example rooms are gone, so an empty board shows no room at all | green |
+| D8 | zero fake records, every badge names its check | the example room cards are gone: an empty board lists no rooms. The desktop hero still draws one made-up room and request ("Elif", 12,000 TL, Altunizade) as an illustration, with no label since #112 | green for the board; the hero drawing is Aryan's call |
 | D9 | 10 real listings, 5 real matches in 2 weeks | 0 of 10, 0 of 5 | **red: needs the Google keys and the email sender on Vercel, then rooms collected by hand** |
 
 Changed: PRs #106 (email to accounts without a phone), #108 (post a room for its owner, claim link), #110 (email alerts), #112 (no example rooms, no city photos, no credits line).
