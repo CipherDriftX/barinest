@@ -115,7 +115,7 @@ Each word maps to a feature:
 
 Ali's flatmate left. He pays 32,000 TL for a 2+1 in Kadıköy and can't afford it alone past next month. He wants: **"Fill my room in 2 weeks with someone reliable, without 200 random DMs."** He gets a 2-minute post form and a ready post text. A status page shows "shared in 14 groups, 410 views, 7 requests". He accepts 2 requests and both get his WhatsApp.
 
-### Reza and Mina, team-up (later: cut from the screens in redesign v2, see section 4)
+### Reza and Mina, team-up (back on the screens since 2026-12-17, see section 4)
 
 They study at the same university and neither has a flat. They want: **"Find one more person and rent a 3+1 together, all names on the lease."** They make a team, list what they're looking for, and others request to join.
 
@@ -133,11 +133,11 @@ They study at the same university and neither has a flat. They want: **"Find one
 - Ikamet guide page (documents, taahhütname, closed neighborhoods), useful even with zero listings.
 - A closing step: the host marks the room filled, and a matched pair can say "we moved in together" (the success number).
 - English and Turkish for every string.
+- Team-ups: a group with no flat yet posts its size, a budget each, the area and a move-in date, with no photos and no ikamet question (everyone signs the lease). Others ask to join, the same request and match flow as a room. Back on the screens 2026-12-17, because Aryan wants roommate seekers served from day one, not only room seekers.
+- Saved search with email alerts: the sender exists now (Resend email). The button only shows when an email can really be sent.
 
 ### Later (cut from the screens in redesign v2, data model kept)
 
-- Team-ups (a second listing type): back when there are enough rooms to fill a team.
-- Saved search with alerts: back when a sender exists (WhatsApp, Telegram or email). A button that can't deliver breaks trust.
 - Seeker profile with house habits and prompts, and the fit facts built on it.
 - Verified-women-only listings: back when the student check runs at scale. Women-only stays.
 - Lease end date and refer a friend in the closing flow.

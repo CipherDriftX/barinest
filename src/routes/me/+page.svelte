@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
-	import { t, money } from '#lib/t.ts';
+	import { t, money, placeTitle } from '#lib/t.ts';
 	import type { PageProps } from './$types';
 	import { shrinkInput, fileBytes, UPLOAD_MAX } from '#lib/shrink.ts';
 
@@ -89,7 +89,7 @@
 				<li>
 					<a class="rowlink" href="/p/{l.id}">
 						<Icon name="home" size={22} />
-						<span class="grow">{t('listing.room_in', { district: l.district })}<span class="muted small line">{money(l.rent_share)} TL</span></span>
+						<span class="grow">{placeTitle(l)}<span class="muted small line">{money(l.rent_share)} TL</span></span>
 						<span class="end">{#if l.status === 'filled'}<span class="chip no">{t('me.filled')}</span>{/if}<Icon name="chevron-right" size={18} /></span>
 					</a>
 				</li>

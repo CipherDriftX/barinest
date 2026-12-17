@@ -10,10 +10,12 @@
 	let { data }: PageProps = $props();
 	const l = $derived(data.listing);
 	const url = $derived(`${data.origin}/r/${l.id}`);
-	const title = $derived(t('listing.room_in', { district: l.district }));
+	// A team-up is a group looking for a whole flat together: no photos, no ikamet answer, a budget each.
+	const team = $derived(l.kind === 'team');
+	const title = $derived(team ? t('listing.team_in', { n: l.team_size ?? 2, district: l.district }) : t('listing.room_in', { district: l.district }));
 	const ik = $derived(l.ikamet ?? 'no');
 	const ogDesc = $derived(
-		[`${money(l.rent_share)} TL ${t('common.per_month')}`, l.women_only ? t('listing.women_only') : null, `${t('ikamet.label')}: ${t(`ikamet.${ik}`)}`, t('listing.from', { date: date(l.move_in) })]
+		[`${money(l.rent_share)} TL ${team ? t('card.each') : t('common.per_month')}`, l.women_only ? t('listing.women_only') : null, `${t('ikamet.label')}: ${team ? t('ikamet.team') : t(`ikamet.${ik}`)}`, t('listing.from', { date: date(l.move_in) })]
 			.filter(Boolean)
 			.join(' · ')
 	);
@@ -71,13 +73,13 @@
 				{/each}
 			</div>
 		{:else}
-			<div class="nophoto"></div>
+			<div class="nophoto">{#if team}<Icon name="users" size={40} />{/if}</div>
 		{/if}
 	</div>
 
 	<div class="body">
 	<div class="wrap">
-		{#if filled}<p class="notice info taken" role="status"><Icon name="check" size={18} /><strong>{t('listing.filled_h')}</strong></p>{/if}
+		{#if filled}<p class="notice info taken" role="status"><Icon name="check" size={18} /><strong>{team ? t('listing.filled_team_h') : t('listing.filled_h')}</strong></p>{/if}
 
 		<header class="head">
 			<h1>{title}{#if l.neighborhood}<span class="muted">, {l.neighborhood}</span>{/if}</h1>
@@ -88,13 +90,31 @@
 
 		<!-- The numbers a seeker compares, side by side. Only what the host gave. -->
 		<dl class="keyfacts">
+			{#if team}
+			<div><dt>{t('kf.budget_each')}</dt><dd class="num">{money(l.rent_share)} TL</dd></div>
+			<div><dt>{t('kf.team')}</dt><dd>{t('common.people_n', { n: l.team_size ?? 2 })}</dd></div>
+			<div><dt>{t('kf.move')}</dt><dd>{date(l.move_in, { day: 'numeric', month: 'short' })}</dd></div>
+			{:else}
 			<div><dt>{t('kf.rent')}</dt><dd class="num">{money(l.rent_share)} TL</dd></div>
 			<div><dt>{t('kf.bills')}</dt><dd>{l.bills_mode === 'included' ? t('kf.included') : l.bills_est ? `~${money(l.bills_est)} TL` : t('kf.extra')}</dd></div>
 			{#if l.deposit !== null}<div><dt>{t('kf.deposit')}</dt><dd class="num">{l.deposit === 0 ? t('kf.none') : `${money(l.deposit)} TL`}</dd></div>{/if}
 			<div><dt>{t('kf.free')}</dt><dd>{date(l.move_in, { day: 'numeric', month: 'short' })}</dd></div>
 			{#if l.min_stay_months}<div><dt>{t('kf.min')}</dt><dd>{l.min_stay_months === 1 ? t('common.month') : t('common.months', { n: l.min_stay_months })}</dd></div>{/if}
+			{/if}
 		</dl>
 
+		{#if team}
+			<section class="ikpanel lease" aria-label={t('listing.how_team')}>
+				<Icon name="file-certificate" size={24} />
+				<div>
+					<p class="ik-k">{t('listing.how_team')}</p>
+					<p class="ik-a">{t('ikamet.team')}</p>
+					<p class="ik-h">{t('listing.how_team_1')}</p>
+					<p class="ik-h">{t('listing.how_team_2')}</p>
+					<p class="ik-h">{t('listing.how_team_3')} <a href="/ikamet">{t('kf.ik_more')}</a></p>
+				</div>
+			</section>
+		{:else}
 		<section class="ikpanel {ik}" aria-label={t('ikamet.label')}>
 			<Icon name="file-certificate" size={24} />
 			<div>
@@ -103,6 +123,7 @@
 				<p class="ik-h">{t(`ikamet.${ik}_help` as Key)} <a href="/ikamet">{t('kf.ik_more')}</a></p>
 			</div>
 		</section>
+		{/if}
 
 		<ul class="facts plain-facts">
 			<li>
@@ -142,7 +163,7 @@
 
 		{#if others.length}
 			<section class="section">
-				<h2>{t('listing.who')}</h2>
+				<h2>{team ? t('listing.who_team') : t('listing.who')}</h2>
 				<ul class="rows people">
 					{#each others as p, i (i)}
 						<li><span class="avatar sm" aria-hidden="true">{p.name.slice(0, 1).toUpperCase()}</span><span><strong>{p.name}</strong>{#if p.university}<span class="muted">, {p.university}</span>{/if}</span></li>
@@ -171,7 +192,7 @@
 
 	<aside class="bar book" aria-label={t('room.book')}>
 		<div class="wrap">
-			<p class="price"><strong class="num">{money(l.rent_share)} TL</strong><span>{t('rooms.month')}</span></p>
+			<p class="price"><strong class="num">{money(l.rent_share)} TL</strong><span>{team ? t('card.each') : t('rooms.month')}</span></p>
 			{#if data.own}
 				<a class="btn" href="/p/{l.id}">{t('room.manage')}</a>
 			{:else if data.mine}
@@ -181,7 +202,7 @@
 			{:else if menBlocked}
 				<p class="blocked">{t('room.women_block')}</p>
 			{:else}
-				<a class="btn primary" href="/r/{l.id}/request" data-testid="request">{t('listing.request_room')}</a>
+				<a class="btn primary" href="/r/{l.id}/request" data-testid="request">{team ? t('listing.request_team') : t('listing.request_room')}</a>
 			{/if}
 			<p class="book-note"><Icon name="lock" size={16} />{t('request.promise')}</p>
 			<p class="book-share"><a href="https://wa.me/?text={encodeURIComponent(shareText)}" target="_blank" rel="noopener"><Icon name="whatsapp" size={16} />{t('common.share_whatsapp')}</a></p>
@@ -243,7 +264,14 @@
 		object-fit: cover;
 	}
 	.nophoto {
+		display: grid;
+		place-items: center;
 		height: 72px;
+		color: var(--accent);
+	}
+	.nophoto:not(:empty) {
+		height: 132px;
+		background: var(--accent-bg);
 	}
 	.count {
 		position: absolute;

@@ -9,9 +9,10 @@
 	let draft = $state<Draft | undefined>();
 	const ikKey = (k: string) => (k === 'lease' ? 'chip.lease' : k === 'taahhut' ? 'chip.taahhut' : k === 'no' ? 'chip.no' : null);
 	const num = (s: string) => Number(s.replace(/\D/g, '')) || 0;
+	const team = $derived((form && 'values' in form && form.values?.kind ? form.values.kind : data.kind) === 'team');
 </script>
 
-<svelte:head><title>{t('post.h1_room')} · BARINEST</title></svelte:head>
+<svelte:head><title>{team ? t('post.h1_team') : t('post.h1_room')} · BARINEST</title></svelte:head>
 
 <div class="wrap wide page">
 	<div class="cols">
@@ -22,13 +23,14 @@
 				<ClaimLink url={form.claim.url} />
 				<p><a class="link" href="/post?for=owner" data-sveltekit-reload>{t('claim.another')}</a> · <a class="link" href="/ops?tab=claims">{t('ops.claims')}</a></p>
 			{:else}
-				<h1>{t('post.h1_room')}</h1>
+				<h1>{team ? t('post.h1_team') : t('post.h1_room')}</h1>
 				{#if data.forOwner}<p class="notice" role="status">{t('post.for_owner')}</p>{:else}<p class="lede">{t('post.lede')}</p>{/if}
-				<PostForm districts={data.districts} universities={data.universities} values={form && 'values' in form ? form.values : {}} errors={form && 'errors' in form ? form.errors : {}} closedWarn={form && 'closedWarn' in form ? form.closedWarn : false} bind:draft />
+				<PostForm districts={data.districts} universities={data.universities} values={form && 'values' in form ? form.values : {}} errors={form && 'errors' in form ? form.errors : {}} closedWarn={form && 'closedWarn' in form ? form.closedWarn : false} kind={team ? 'team' : 'room'} bind:draft />
 			{/if}
 		</div>
 		<!-- Desktop only: what happens after posting, next to the form. -->
 		<aside class="how" aria-labelledby="how-h">
+			{#if !team}
 			<p class="pv-k">{t('post.preview')}</p>
 			<div class="pv" aria-hidden="true">
 				<div class="pv-ph">{#if draft?.photo}<img src={draft.photo} alt="" />{:else}<Icon name="photo" size={26} />{/if}{#if draft && draft.photos > 1}<span class="pv-n">{draft.photos}</span>{/if}{#if draft?.women}<span class="pv-w">{t('listing.women_only')}</span>{/if}</div>
@@ -37,6 +39,7 @@
 				<p class="pv-where">{draft?.district ? t('listing.room_in', { district: draft.district }) : t('post.preview_area')}{#if draft?.moveIn}{' · '}{t('card.free', { date: date(draft.moveIn, { day: 'numeric', month: 'short' }) })}{/if}</p>
 				{#if draft && ikKey(draft.ikamet)}<span class="chip {draft.ikamet === 'lease' ? 'ok' : draft.ikamet === 'taahhut' ? 'mid' : 'no'}">{t(ikKey(draft.ikamet) as Key)}</span>{:else}<span class="chip">{t('post.preview_ik')}</span>{/if}
 			</div>
+			{/if}
 			<h2 id="how-h">{t('post.how_h')}</h2>
 			<ol>
 				<li><span class="n">1</span><span><strong>{t('post.how_1')}</strong><small>{t('post.how_1_sub')}</small></span></li>

@@ -67,7 +67,9 @@ export async function alertNewListing(l: Listing, origin: string): Promise<numbe
 		if (!to) continue;
 		const lang = isLang(s.lang) ? s.lang : 'en';
 		const head = lang === 'tr' ? 'Aramana uyan yeni bir ilan:' : 'A new listing fits your search:';
-		const subject = lang === 'tr' ? 'Aramana uyan yeni bir oda' : 'A new room fits your search';
+		const subject = l.kind === 'team'
+			? lang === 'tr' ? 'Aramana uyan yeni bir ekip' : 'A new team-up fits your search'
+			: lang === 'tr' ? 'Aramana uyan yeni bir oda' : 'A new room fits your search';
 		const body = `${head}\n${groupPost(l, lang, origin, 'alert')}${s.channel === 'email' ? `\n\n${lang === 'tr' ? 'Bu uyarıları durdur' : 'Stop these alerts'}: ${origin}/alerts` : ''}`;
 		if (await send(s.channel, to, 'new_fit', body, subject)) sent++;
 		await run("UPDATE saved_searches SET last_sent_at = datetime('now') WHERE id = ?", s.id);

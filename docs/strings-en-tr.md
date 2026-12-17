@@ -1,6 +1,6 @@
 # All strings, English and Turkish side by side
 
-For the D7 check by a native Turkish speaker. 677 strings, generated from `src/lib/i18n/` on 2026-12-17. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
+For the D7 check by a native Turkish speaker. 701 strings, generated from `src/lib/i18n/` on 2026-12-17 by `node scripts/strings-doc.ts`. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
 
 | Key | English | Türkçe |
 |---|---|---|
@@ -569,7 +569,7 @@ For the D7 check by a native Turkish speaker. 677 strings, generated from `src/l
 | `post.how_1` | You get a ready post | Hazır bir ilan metni alırsın |
 | `post.how_1_sub` | Five short lines with a link, in English and Turkish, for your own groups. | Kendi grupların için İngilizce ve Türkçe, bağlantılı beş kısa satır. |
 | `post.how_2` | Students send requests | Öğrenciler istek gönderir |
-| `post.how_2_sub` | Each one comes with a short message. Your number stays hidden. | Her istek kısa bir mesajla gelir. Numaran gizli kalır. |
+| `post.how_2_sub` | Each one comes with a short message. Your contact details stay hidden. | Her istek kısa bir mesajla gelir. İletişim bilgilerin gizli kalır. |
 | `post.how_3` | You accept who you like | Beğendiğini kabul edersin |
 | `post.how_3_sub` | Only then do you both get each other’s contact details. | Ancak o zaman birbirinizin iletişim bilgilerini alırsınız. |
 | `post.how_free` | Free. No agents, no fees. | Ücretsiz. Emlakçı yok, ücret yok. |
@@ -681,3 +681,27 @@ For the D7 check by a native Turkish speaker. 677 strings, generated from `src/l
 | `alerts.limit` | You have 5 alerts. Stop one to add another. | 5 bildirimin var. Yenisini eklemek için birini durdur. |
 | `alerts.cta_h` | Hear about new rooms first | Yeni odaları ilk sen duy |
 | `alerts.cta` | Email me new rooms like these | Bunlara benzer yeni odaları bana e-postayla gönder |
+| `rooms.tab_rooms` | Rooms | Odalar |
+| `rooms.tab_teams` | Team-ups | Ekipler |
+| `teams.count` | {n} team-ups | {n} ekip |
+| `teams.count_one` | 1 team-up | 1 ekip |
+| `teams.empty_h` | No team-ups yet | Henüz ekip yok |
+| `teams.empty` | Want to rent a whole flat with 1 to 3 other students? Start a team-up. Everyone signs the lease, which is the cleanest address for an ikamet. | Bütün bir evi 1-3 öğrenciyle birlikte kiralamak mı istiyorsun? Bir ekip kur. Herkes sözleşmeyi imzalar; ikamet için en temiz adres budur. |
+| `teams.start` | Start a team-up | Ekip kur |
+| `post.move_in_team` | When you want to move in | Ne zaman taşınmak istiyorsunuz |
+| `post.note_team` | About your team | Ekibiniz hakkında |
+| `post.confirm_team` | By posting you confirm you are in this team, and you are not an agent. | Yayınlayarak bu ekipte olduğunu ve emlakçı olmadığını onaylarsın. |
+| `share.groups` | We also share it in {n} student groups for you. | Ayrıca {n} öğrenci grubunda senin için paylaşıyoruz. |
+| `kf.budget_each` | Budget each / month | Kişi başı bütçe / ay |
+| `kf.move` | Move in | Taşınma |
+| `kf.team` | Team when complete | Ekip tamamlanınca |
+| `common.people_n` | {n} people | {n} kişi |
+| `card.each` | each / month | kişi başı / ay |
+| `card.move` | Moving {date} | {date} taşınma |
+| `alerts.cta_team` | Email me new team-ups like these | Bunlara benzer yeni ekipleri bana e-postayla gönder |
+| `alerts.cta_team_h` | Hear about new team-ups first | Yeni ekipleri ilk sen duy |
+| `listing.team_title` | Team-up in {district} | {district} bölgesinde ekip |
+| `status.live_team` | Your team-up is live | Ekibin yayında |
+| `status.h1_team` | Your team-up | Ekibin |
+| `teams.show` | Show team-ups | Ekipleri göster |
+| `alerts.lead_team` | One email for each new team-up that fits. Never “we miss you”. | Uyan her yeni ekip için bir e-posta. Asla “seni özledik” yok. |

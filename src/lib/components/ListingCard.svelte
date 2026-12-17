@@ -4,6 +4,8 @@
 	import type { Key } from '#lib/i18n/index.ts';
 	type Card = {
 		id: string;
+		kind?: 'room' | 'team';
+		team_size?: number | null;
 		district: string;
 		neighborhood?: string | null;
 		university?: string | null;
@@ -26,7 +28,8 @@
 	const src = $derived(photo?.startsWith('img:') ? `/img/${photo.slice(4)}-800.webp` : `/media/${photo}-s.webp`);
 	const ik = $derived(l.ikamet ?? 'no');
 	const stop = $derived((l.near ?? []).find((n) => n.kind !== 'university'));
-	const bills = $derived(l.bills_mode === 'included' ? t('card.bills_in') : l.bills_est ? t('card.bills_plus', { n: money(l.bills_est) }) : '');
+	const team = $derived(l.kind === 'team');
+	const bills = $derived(team ? '' : l.bills_mode === 'included' ? t('card.bills_in') : l.bills_est ? t('card.bills_plus', { n: money(l.bills_est) }) : '');
 </script>
 
 <!-- Enough to decide without opening it (docs/redesign-v3.md 5): price and bills, where, when,
@@ -45,23 +48,27 @@
 			/>
 			{#if l.photos.length > 1}<span class="badge num"><Icon name="photo" size={14} />{l.photos.length}</span>{/if}
 		{:else}
-			<span class="none"><Icon name="photo" size={28} /></span>
+			<span class="none">{#if team}<Icon name="users" size={28} /><strong>{t('listing.team_in', { n: l.team_size ?? 2, district: l.district })}</strong>{:else}<Icon name="photo" size={28} />{/if}</span>
 		{/if}
 		{#if l.women_only}<span class="flag"><Icon name="gender-female" size={14} />{t('listing.women_only')}</span>{/if}
 	</div>
 	<div class="body">
 		<p class="line1">
-			<span class="price num">{money(l.rent_share)} TL<span class="per">{t('rooms.month')}</span></span>
+			<span class="price num">{money(l.rent_share)} TL<span class="per">{team ? t('card.each') : t('rooms.month')}</span></span>
 			{#if l.created_at}<span class="when">{ago(l.created_at)}</span>{/if}
 		</p>
 		{#if bills}<p class="bills">{bills}{#if l.deposit}{' · '}{t('card.deposit', { n: money(l.deposit) })}{/if}</p>{:else if l.deposit}<p class="bills">{t('card.deposit', { n: money(l.deposit) })}</p>{/if}
 		<p class="where"><Icon name="map-pin" size={15} /><span>{l.neighborhood ? `${l.neighborhood}, ${l.district}` : l.district}{#if l.university}{' · '}{l.commute_min ? t('listing.commute', { min: l.commute_min, uni: l.university }) : t('listing.near_uni', { uni: l.university })}{/if}</span></p>
 		{#if stop}<p class="where"><Icon name="train" size={15} /><span>{t(`near.${stop.kind}` as Key, { min: stop.min })}</span></p>{/if}
-		<p class="where"><Icon name="calendar" size={15} /><span>{t('card.free', { date: date(l.move_in, { day: 'numeric', month: 'short' }) })}</span></p>
+		<p class="where"><Icon name="calendar" size={15} /><span>{t(team ? 'card.move' : 'card.free', { date: date(l.move_in, { day: 'numeric', month: 'short' }) })}</span></p>
 		<p class="tags">
-			<span class="chip {ik === 'lease' ? 'ok' : ik === 'taahhut' ? 'mid' : 'no'}">
-				{#if ik !== 'no'}<Icon name="check" size={14} />{/if}{t(`chip.${ik}` as Key)}
-			</span>
+			{#if team}
+				<span class="chip ok"><Icon name="check" size={14} />{t('ikamet.team')}</span>
+			{:else}
+				<span class="chip {ik === 'lease' ? 'ok' : ik === 'taahhut' ? 'mid' : 'no'}">
+					{#if ik !== 'no'}<Icon name="check" size={14} />{/if}{t(`chip.${ik}` as Key)}
+				</span>
+			{/if}
 		</p>
 		{#if l.host}
 			<p class="meta">
@@ -112,8 +119,17 @@
 	.none {
 		display: grid;
 		place-items: center;
+		align-content: center;
+		gap: 8px;
 		height: 100%;
+		padding: 0 20px;
 		color: var(--ink-2);
+		text-align: center;
+	}
+	.none strong {
+		color: var(--ink);
+		font-size: 1.0625rem;
+		line-height: 1.3;
 	}
 	.badge,
 	.flag {

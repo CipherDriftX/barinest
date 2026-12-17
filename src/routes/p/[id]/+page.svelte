@@ -10,19 +10,20 @@
 	const text = $derived(data.posts[lang]);
 	const l = $derived(data.listing);
 	const filled = $derived(l.status === 'filled');
+	const team = $derived(l.kind === 'team');
 </script>
 
-<svelte:head><title>{t('status.h1')} · BARINEST</title></svelte:head>
+<svelte:head><title>{team ? t('status.h1_team') : t('status.h1')} · BARINEST</title></svelte:head>
 
 <div class="wrap page">
 	<h1 class="title">
-		{#if filled}{t('status.filled_h')}{:else}<Icon name="check" size={26} />{data.isNew ? t('status.live_new') : t('status.live')}{/if}
+		{#if filled}{team ? t('listing.filled_team_h') : t('status.filled_h')}{:else}<Icon name="check" size={26} />{team ? t('status.live_team') : data.isNew ? t('status.live_new') : t('status.live')}{/if}
 	</h1>
 
 	<a class="summary" href="/r/{l.id}">
-		{#if l.photo}<img src="/media/{l.photo}-s.webp" alt="" width="72" height="72" />{:else}<span class="ph"><Icon name="photo" size={22} /></span>{/if}
+		{#if l.photo}<img src="/media/{l.photo}-s.webp" alt="" width="72" height="72" />{:else}<span class="ph"><Icon name={team ? 'users' : 'photo'} size={22} /></span>{/if}
 		<span class="grow">
-			<strong>{t('listing.room_in', { district: l.district })}</strong>
+			<strong>{team ? t('listing.team_in', { n: l.team_size ?? 2, district: l.district }) : t('listing.room_in', { district: l.district })}</strong>
 			<span class="muted">{money(l.rent_share)} TL{' · '}{t('status.views_n', { n: data.views })}</span>
 		</span>
 		<Icon name="chevron-right" size={20} />

@@ -24,7 +24,7 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 	// Where our team posted it (PLAN: the status page shows where the post went).
 	const shares = (await all('SELECT t.name FROM shares s JOIN share_targets t ON t.id = s.target_id WHERE s.listing_id = ? ORDER BY s.posted_at', l.id)) as { name: string }[];
 	return {
-		listing: { id: l.id, district: l.district, status: l.status, rent_share: l.rent_share, photo: photo[0]?.file ?? null },
+		listing: { id: l.id, kind: l.kind, team_size: l.team_size, district: l.district, status: l.status, rent_share: l.rent_share, photo: photo[0]?.file ?? null },
 		isNew: url.searchParams.has('new'),
 		posts: { en: groupPost(l, 'en', url.origin), tr: groupPost(l, 'tr', url.origin) },
 		views: views.total,

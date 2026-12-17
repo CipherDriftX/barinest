@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
-	import { t, money } from '#lib/t.ts';
+	import { t, money, placeTitle } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
 
@@ -28,7 +28,7 @@
 			<a class="btn block" href="/requests?tab=sent">{t('listing.see_request')}</a>
 		</section>
 	{:else}
-		<a class="link back" href="/r/{l.id}"><Icon name="arrow-left" size={18} />{t('listing.room_in', { district: l.district })} · {money(l.rent_share)} TL</a>
+		<a class="link back" href="/r/{l.id}"><Icon name="arrow-left" size={18} />{placeTitle(l)} · {money(l.rent_share)} TL</a>
 		<h1>{t('request.h1', { name: l.host })}</h1>
 		{#if blocked && blocked !== 'intro'}
 			<div class="blocked">
