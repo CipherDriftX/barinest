@@ -166,7 +166,10 @@
 			grid-template-columns: minmax(0, 440px) 440px;
 			justify-content: center;
 			gap: 72px;
-			align-items: start;
+			/* A short page: sit in the middle of the screen, not at the top with a blank half below. */
+			align-items: center;
+			align-content: center;
+			min-height: calc(100dvh - 240px);
 			padding-top: 24px;
 		}
 		.lg-side {

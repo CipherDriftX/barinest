@@ -13,7 +13,11 @@
 		{ href: '/me', key: 'nav.me', icon: 'user' }
 	] as const;
 	const path = $derived(page.url.pathname);
-	const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+	// On sign-in, the header marks the page the person was trying to open (?next=), or "Sign in".
+	const signing = $derived(path === '/login' || path === '/welcome');
+	const here = $derived(signing ? (page.url.searchParams.get('next') ?? '').split('?')[0] : path);
+	const current = (href: string) => (href === '/' ? here === '/' && !signing : here === href || here.startsWith(href + '/'));
+	const signinHere = $derived(signing && !current('/requests'));
 	const switchHref = $derived(`${path}${page.url.search ? page.url.search + '&' : '?'}lang=${t('lang.other_code')}`);
 	// Pages opened from chat links stay bare: the room, its request sheet, login and welcome.
 	const chatLink = $derived(/^\/r\/[^/]+/.test(path) || path === '/login' || path === '/welcome');
@@ -42,7 +46,7 @@
 				{#if data.me}
 					<a href="/me" aria-current={current('/me') ? 'page' : undefined} class="me"><span class="avatar xs" aria-hidden="true">{data.me.first_name.slice(0, 1).toUpperCase()}</span>{data.me.first_name}</a>
 				{:else}
-					<a href="/login?next={encodeURIComponent(path)}">{t('common.signin')}</a>
+					<a href={signing ? `${path}${page.url.search}` : `/login?next=${encodeURIComponent(path)}`} aria-current={signinHere ? 'page' : undefined}>{t('common.signin')}</a>
 				{/if}
 				<a class="btn primary post" href="/post"><Icon name="plus" size={18} />{t('rooms.post')}</a>
 			</nav>
@@ -167,8 +171,11 @@
 			background: var(--bg-2);
 			color: var(--ink);
 		}
-		.desk a[aria-current='page'] {
-			color: var(--ink);
+		/* The page you are on: the brand red in a soft pill, like the phone tab bar's red tab. */
+		.desk a[aria-current='page'],
+		.desk a[aria-current='page']:hover {
+			background: var(--accent-bg);
+			color: var(--accent);
 		}
 		.desk .post {
 			white-space: nowrap;
@@ -190,15 +197,10 @@
 		.tabs {
 			display: none !important;
 		}
-		/* The footer follows the content and fills the rest of a tall screen in its own grey,
-		   so there is never a white band between the page and the footer. */
+		/* A short page keeps its white space; the footer stays its own height at the bottom. */
 		main,
 		.has-nav main {
-			flex: none;
 			padding-bottom: 48px;
-		}
-		.foot {
-			flex: 1;
 		}
 		.foot {
 			display: block;
