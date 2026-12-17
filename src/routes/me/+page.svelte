@@ -39,7 +39,8 @@
 		<input type="hidden" name="university" value={u.university ?? ''} />
 		<div>
 			<p class="name">{u.first_name}</p>
-			<p class="check"><Icon name="check" size={16} />{t('badge.phone')}</p>
+			{#if u.phone_verified}<p class="check"><Icon name="check" size={16} />{t('badge.phone')}</p>{/if}
+			{#if u.google}<p class="check"><Icon name="check" size={16} />{t('badge.google')}</p>{/if}
 			{#if u.student_verified_at}<p class="check"><Icon name="check" size={16} />{t('badge.student')}</p>{/if}
 		</div>
 	</form>

@@ -2,7 +2,7 @@ import { one, all, run } from './db.ts';
 import { shortId } from './ids.ts';
 import { isDistrict, isClosed, UNIVERSITIES, universityDistrict } from './areas.ts';
 import type { Near } from './maps.ts';
-import type { User } from './auth.ts';
+import { hasPhone, type User } from './auth.ts';
 
 export const FACTS = {
 	smoking: ['no', 'outside', 'yes'],
@@ -50,7 +50,7 @@ export type PublicListing = Omit<Listing, 'exact_address' | 'user_id' | 'facts' 
 	facts: Facts;
 	people: Person[];
 	photos: { file: string; w: number; h: number; label: string | null }[];
-	host: { first_name: string; phone_verified: boolean; student_verified_at: string | null; student_check: string | null };
+	host: { first_name: string; phone_verified: boolean; google: boolean; student_verified_at: string | null; student_check: string | null };
 	closed_area: boolean;
 	near: Near[];
 };
@@ -162,10 +162,11 @@ export async function toPublicAll(ls: Listing[]): Promise<PublicListing[]> {
 	const marks = (n: number) => Array(n).fill('?').join(',');
 	const userIds = [...new Set(ls.map((l) => l.user_id))];
 	const hosts = new Map(
-		((await all(`SELECT id, first_name, phone_verified_at, student_verified_at, student_check FROM users WHERE id IN (${marks(userIds.length)})`, ...userIds)) as {
+		((await all(`SELECT id, first_name, phone, google_sub, student_verified_at, student_check FROM users WHERE id IN (${marks(userIds.length)})`, ...userIds)) as {
 			id: string;
 			first_name: string;
-			phone_verified_at: string;
+			phone: string;
+			google_sub: string | null;
 			student_verified_at: string | null;
 			student_check: string | null;
 		}[]).map((h) => [h.id, h])
@@ -189,7 +190,8 @@ export async function toPublicAll(ls: Listing[]): Promise<PublicListing[]> {
 			photos: photos.filter((p) => p.listing_id === l.id).map(({ file, w, h, label }) => ({ file, w, h, label })),
 			host: {
 				first_name: host.first_name,
-				phone_verified: Boolean(host.phone_verified_at),
+				phone_verified: hasPhone(host.phone),
+				google: Boolean(host.google_sub),
 				student_verified_at: host.student_verified_at,
 				student_check: host.student_check
 			},

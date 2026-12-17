@@ -4,7 +4,7 @@ import { one, all, run } from '#lib/server/db.ts';
 import { UNIVERSITIES } from '#lib/server/areas.ts';
 import { processPhoto, processDoc, validPhoto, deleteMedia, photoNames } from '#lib/server/photos.ts';
 import { longId } from '#lib/server/ids.ts';
-import { endSession, deleteAccount } from '#lib/server/auth.ts';
+import { endSession, deleteAccount, hasPhone } from '#lib/server/auth.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const me = locals.user;
@@ -16,7 +16,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 			first_name: me.first_name,
 			university: me.university,
 			photo: me.photo,
-			phone_verified_at: me.phone_verified_at,
+			phone_verified: hasPhone(me.phone),
+			google: Boolean(me.google_sub),
 			student_verified_at: me.student_verified_at,
 			student_check: me.student_check
 		},

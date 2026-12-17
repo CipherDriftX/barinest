@@ -34,6 +34,8 @@ export default defineConfig({
 			DATA_DIR: DATA,
 			BODY_SIZE_LIMIT: '4500000', // Vercel's request cap, so the tests catch a form that won't fit
 			OPERATOR_PHONES: OPERATOR,
+			GOOGLE_CLIENT_ID: 'e2e-client', // shows the button; the tests never reach Google
+			GOOGLE_CLIENT_SECRET: 'e2e-secret',
 			NODE_ENV: 'production',
 			DEV_OUTBOX: '1'
 		}

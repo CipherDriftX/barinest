@@ -3,6 +3,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { FIX, sql, slow4g, signup, login, phoneNo, Taps, lastCode } from './helpers.ts';
 import { OPERATOR } from '../../playwright.config.ts';
 
@@ -327,4 +328,63 @@ test('Turkish: the listing and login render in Turkish from the device language 
 	await page.getByRole('link', { name: 'English' }).click();
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 	await ctx.close();
+});
+
+// Google itself is not called: the tests start where its answer lands (the exchange is unit tested).
+async function googleSignup(page: Page, who: { sub: string; name: string; gender: 'Woman' | 'Man' }, next: string) {
+	const token = 'e2e-' + who.sub;
+	sql('INSERT INTO google_pending (token, sub, email, name, expires_at) VALUES (?, ?, ?, ?, ?)', createHash('sha256').update(token).digest('hex'), who.sub, `${who.name.toLowerCase()}@gmail.com`, who.name, new Date(Date.now() + 60_000).toISOString());
+	await page.context().addCookies([{ name: 'g_pending', value: token, url: 'http://localhost:4173' }]);
+	await page.goto('/welcome?next=' + encodeURIComponent(next));
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Welcome, ${who.name}`);
+	await page.getByText(who.gender, { exact: true }).tap();
+	await page.getByRole('button', { name: 'Continue' }).tap();
+	await page.waitForURL('**' + next);
+}
+
+test('Google: one button, one question, an honest badge, and email only after a match', async ({ browser }) => {
+	const ctx = await browser.newContext();
+	const page = await ctx.newPage();
+	await page.goto('/login?next=/requests');
+	await expect(page.getByText('Your email is only shared when you both say yes.')).toBeVisible();
+	const href = (await page.getByRole('link', { name: 'Continue with Google' }).getAttribute('href'))!;
+	const toGoogle = new URL((await ctx.request.get(href, { maxRedirects: 0 })).headers().location);
+	expect(toGoogle.origin).toBe('https://accounts.google.com');
+	expect(toGoogle.searchParams.get('redirect_uri')).toBe('http://localhost:4173/auth/google/callback');
+
+	// Cancelled at Google, and a callback nobody started: a message and a way on, never an error page.
+	await page.goto('/auth/google/callback?error=access_denied&state=' + toGoogle.searchParams.get('state'));
+	await expect(page.getByRole('alert')).toContainText('You cancelled the Google sign-in');
+	await page.goto('/auth/google/callback?code=x&state=forged');
+	await expect(page.getByRole('alert')).toContainText('didn’t work');
+	await page.goto('/welcome');
+	await expect(page.getByRole('link', { name: 'Continue with Google' })).toBeVisible();
+
+	await googleSignup(page, { sub: '501', name: 'Parisa', gender: 'Woman' }, '/me');
+	await expect(page.getByText('Google account')).toBeVisible();
+	await expect(page.getByText('Phone verified')).toHaveCount(0);
+	const mine = await (await ctx.request.get('/me/data')).json();
+	expect(mine.account).toMatchObject({ email: 'parisa@gmail.com', phone: null, phone_verified_at: null });
+
+	const uid = sql<{ id: string }>("SELECT id FROM users WHERE google_sub = '501'")[0].id;
+	sql("INSERT INTO listings (id, kind, user_id, district, rent_share, move_in, ikamet) VALUES ('ggl234', 'room', ?, 'Kadıköy', 12000, '2027-02-15', 'lease')", uid);
+	const gctx = await browser.newContext();
+	const guest = await gctx.newPage();
+	await googleSignup(guest, { sub: '502', name: 'Kian', gender: 'Man' }, '/r/ggl234/request');
+	await guest.getByTestId('send-request').tap();
+	await expect(guest.getByRole('heading', { name: 'Request sent' })).toBeVisible();
+	const before = await (await gctx.request.get('/r/ggl234')).text();
+	expect(before).toContain('Google account');
+	expect(before).not.toMatch(/google:|gmail|Phone verified/);
+
+	await page.goto('/requests');
+	await expect(page.getByText('Google account')).toBeVisible();
+	await page.getByRole('button', { name: 'Accept' }).first().tap();
+	await page.waitForURL(/\/match\//);
+	await expect(page.getByTestId('email')).toHaveAttribute('href', /^mailto:kian@gmail\.com\?subject=/);
+	await expect(page.getByText('kian@gmail.com')).toBeVisible();
+	expect(await page.content()).not.toContain('wa.me/google');
+	expect(sql<{ n: number }>("SELECT COUNT(*) AS n FROM outbox WHERE to_addr LIKE 'google:%'")[0].n).toBe(0);
+	await ctx.close();
+	await gctx.close();
 });

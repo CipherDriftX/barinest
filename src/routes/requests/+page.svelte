@@ -11,6 +11,8 @@
 	const open = $derived(data.received.filter((r) => r.status === 'sent' || r.status === 'seen'));
 	const done = $derived(data.received.filter((r) => r.status !== 'sent' && r.status !== 'seen'));
 	const hoursSince = (iso: string) => Math.floor((Date.now() - Date.parse(iso.replace(' ', 'T') + 'Z')) / 3_600_000);
+	const checks = (p: { phone_verified: boolean; google: boolean; student_verified_at: string | null }) =>
+		[p.phone_verified && t('badge.phone'), p.google && t('badge.google'), p.student_verified_at && t('badge.student')].filter(Boolean);
 	const chip = (s: string) => (s === 'accepted' ? 'ok' : s === 'declined' || s === 'filled' || s === 'withdrawn' ? 'no' : 'new');
 </script>
 
@@ -51,7 +53,7 @@
 								</div>
 							</details>
 						</div>
-						<p class="check"><Icon name="check" size={16} />{t('badge.phone')}{#if r.from.student_verified_at}{' · '}{t('badge.student')}{/if}</p>
+						{#if checks(r.from).length}<p class="check"><Icon name="check" size={16} />{checks(r.from).join(' · ')}</p>{/if}
 						<p class="intro">{r.intro}</p>
 						{#if hoursSince(r.created_at) >= 48}<p class="chip mid">{t('requests.waiting', { n: hoursSince(r.created_at) })}</p>{/if}
 						<div class="answer">

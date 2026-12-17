@@ -670,7 +670,7 @@ export const tr: Record<Key, string> = {
 	'foot.photos': 'Şehir fotoğrafları:',
 	'foot.photos_mod': 'Boyutlandırıldı.',
 	'login.side_h': 'Güvenliği nasıl sağlıyoruz',
-	'login.side_1': 'İkiniz de evet diyene kadar numaran gizli kalır.',
+	'login.side_1': 'İkiniz de evet diyene kadar iletişim bilgilerin gizli kalır.',
 	'login.side_2': 'Kadınlara özel odalara sadece kadınlar istek gönderebilir.',
 	'login.side_3': 'Herkesi iki dokunuşla bildir. Her bildirimi okuyoruz.',
 
@@ -721,5 +721,21 @@ export const tr: Record<Key, string> = {
 	// redesign v2
 	'login.phone_tg': 'Telefon numarası',
 	'login.send_tg': 'Kodu Telegram’dan gönder',
-	'login.code_sent_tg': '{phone} numarasına Telegram’dan 6 haneli bir kod gönderdik.'
+	'login.code_sent_tg': '{phone} numarasına Telegram’dan 6 haneli bir kod gönderdik.',
+
+	// Sign in with Google
+	'badge.google': 'Google hesabı',
+	'badge.google_how': 'Google ile giriş yaptı ve e-posta adresini Google doğruladı. Telefon numarasını kontrol etmedik.',
+	'login.google_h1': 'Tek dokunuşla giriş yap',
+	'login.google': 'Google ile devam et',
+	'login.google_promise': 'E-postan sadece ikiniz de evet derseniz paylaşılır.',
+	'login.soon_h1': 'Giriş yakında açılıyor',
+	'login.soon': 'Tüm odalara şimdiden bakabilirsin. İlan vermek ve istek göndermek, giriş açılınca başlıyor.',
+	'login.soon_rooms': 'Odalara bak',
+	'login.err_cancelled': 'Google ile girişi iptal ettin. Hazır olunca tekrar dene.',
+	'login.err_google': 'Google ile giriş bu sefer olmadı. Lütfen tekrar dene.',
+	'login.err_welcome': '15 dakikadan uzun sürdü. Google ile tekrar devam et.',
+	'welcome.h1': 'Hoş geldin, {name}',
+	'welcome.lead': 'Tek bir soru, sonra içeridesin. Diğerleri sadece adını görür.',
+	'match.email': '{name} ile e-postayla yazış'
 };

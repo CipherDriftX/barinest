@@ -1,5 +1,5 @@
 <script lang="ts">
-		import Icon from '#lib/components/Icon.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import { t } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
@@ -20,10 +20,30 @@
 
 <div class="wrap wide lg">
 <div class="lg-main">
-	{#if step === 'phone'}
+	{#if step === 'phone' && (data.google || !data.phone)}
+		<section class="stack sheet">
+			<h1>{t(data.google ? 'login.google_h1' : 'login.soon_h1')}</h1>
+			{#if data.problem}<p class="notice bad" role="alert"><Icon name="alert-triangle" size={18} /><span>{t(`login.err_${data.problem}`)}</span></p>{/if}
+			{#if data.google}
+				{#if why}<p class="lead">{t(why)}</p>{/if}
+				<a class="btn block google" href="/auth/google?next={encodeURIComponent(data.next)}" data-sveltekit-reload>
+					<!-- Google's own mark in its own colours, as its brand rules ask. -->
+					<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" /><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" /><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" /><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" /></svg>
+					{t('login.google')}
+				</a>
+				<p class="promise"><Icon name="lock" size={18} />{t('login.google_promise')}</p>
+			{:else}
+				<p class="lead">{t('login.soon')}</p>
+				<a class="btn primary block" href="/">{t('login.soon_rooms')}</a>
+			{/if}
+		</section>
+	{/if}
+	{#if data.phone && step === 'phone'}
 		<form method="POST" action="?/start&next={encodeURIComponent(data.next)}" class="stack sheet" novalidate>
-			<h1>{t('login.h1')}</h1>
-			{#if why}<p class="lead">{t(why)}</p>{/if}
+			{#if !data.google}
+				<h1>{t('login.h1')}</h1>
+				{#if why}<p class="lead">{t(why)}</p>{/if}
+			{/if}
 
 			<div class="field">
 				<label for="phone">{data.via === 'telegram' ? t('login.phone_tg') : t('login.phone')}</label>
@@ -54,7 +74,7 @@
 			<p class="promise"><Icon name="lock" size={18} />{t('login.promise')}</p>
 			<button class="btn primary block" disabled={busy}>{#if data.via === 'whatsapp'}<Icon name="whatsapp" size={20} />{/if}{data.via === 'telegram' ? t('login.send_tg') : t('login.send')}</button>
 		</form>
-	{:else}
+	{:else if data.phone}
 		<form method="POST" action="?/verify&next={encodeURIComponent(data.next)}" class="stack sheet">
 			<h1>{t('login.code_h1')}</h1>
 			<p class="lead">{data.via === 'telegram' ? t('login.code_sent_tg', { phone: form?.phone ?? '' }) : t('login.code_sent', { phone: form?.phone ?? '' })}</p>
@@ -110,6 +130,15 @@
 	.promise :global(svg) {
 		flex: none;
 		margin-top: 2px;
+	}
+	/* Google's light button: white, a grey line, the mark as it is. */
+	.google {
+		background: #fff;
+		border: 1px solid #747775;
+		color: #1f1f1f;
+	}
+	.google:hover {
+		background: #f2f2f2;
 	}
 	.code {
 		font-size: 1.8rem;

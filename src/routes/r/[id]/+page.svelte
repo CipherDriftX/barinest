@@ -132,6 +132,7 @@
 				<p class="name">{l.host.first_name}</p>
 				<ul class="checks">
 					{#if l.host.phone_verified}<li class="check"><Icon name="check" size={16} />{t('badge.phone')}</li>{/if}
+					{#if l.host.google}<li class="check"><Icon name="check" size={16} />{t('badge.google')}</li>{/if}
 					{#if l.host.student_verified_at}<li class="check"><Icon name="check" size={16} />{t('badge.student')}</li>{/if}
 					{#if l.video_checked_at}<li class="check"><Icon name="check" size={16} />{t('badge.video')}</li>{/if}
 				</ul>

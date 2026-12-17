@@ -1,4 +1,5 @@
-// Phone login: a 6-digit code by WhatsApp (P2). No passwords, no email required.
+// Users and sessions. People sign in with Google (google.ts). The phone login below, a 6-digit code,
+// is for development and tests until the phone step comes back.
 import { one, run, batch } from './db.ts';
 import { longId, sha256, otpCode, shortId } from './ids.ts';
 import { send, providerReady, devDelivery } from './notify.ts';
@@ -7,7 +8,9 @@ import { gatewayReady, sendGatewayCode } from './gateway.ts';
 export type Gender = 'f' | 'm' | 'x';
 export type User = {
 	id: string;
-	phone: string;
+	phone: string; // 'google:<sub>' until this person adds a phone: check hasPhone() first
+	email: string | null;
+	google_sub: string | null;
 	first_name: string;
 	gender: Gender;
 	lang: string;
@@ -26,6 +29,17 @@ const CODE_TTL_MIN = 10;
 const RESEND_AFTER_S = 30;
 const MAX_ATTEMPTS = 5;
 export const SESSION_DAYS = 90;
+
+// Options for the session cookie 's', the same for every way to sign in.
+export function sessionCookie(url: URL) {
+	return { path: '/', httpOnly: true, sameSite: 'lax' as const, secure: url.protocol === 'https:', maxAge: SESSION_DAYS * 86400 };
+}
+
+// A Google account has no phone yet: users.phone then holds the placeholder 'google:<sub>', which is
+// never shown, messaged or exported. Real numbers are E.164, so they start with '+'.
+export function hasPhone(phone: string): boolean {
+	return phone.startsWith('+');
+}
 
 // Accepts what people type: "0532 123 45 67", "+90 532...", "0098 912...", "+98 912 ...".
 export function normalizePhone(raw: string): string | null {
@@ -148,8 +162,9 @@ export async function endSession(token: string | undefined): Promise<void> {
 
 export function isOperator(user: User | null): boolean {
 	if (!user) return false;
-	const list = (process.env.OPERATOR_PHONES ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-	return list.includes(user.phone);
+	const list = (v: string | undefined) => (v ?? '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+	// Only Google sets users.email, and only after it verified the address.
+	return list(process.env.OPERATOR_PHONES).includes(user.phone) || (user.email !== null && list(process.env.OPERATOR_EMAILS).includes(user.email.toLowerCase()));
 }
 
 // Every row spelled out, in one transaction: deletion must not depend on the database enforcing
