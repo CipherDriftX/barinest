@@ -70,7 +70,7 @@ The hero card uses a real room photo, `static/img/hero-room.webp`: Mitchell Luo 
 
 Bands: 40 px padding on a phone, 64 px on desktop. Ikamet is one fact on every card and a filter, not the headline: most seekers never had a room without it.
 
-Words: "Roommates" and "roommate ad" (what flatshare sites and students say; SpareRoom uses Rooms / Flatmates, Whomie "Find Housemates & Rental Rooms"); Turkish "ev arkadaşı" and "ev arkadaşı ilanı". Never "team-up" in the interface.
+Words: the tab is "Roommates" (TR "Ev arkadaşı"), the ad is a "roommate ad" ("ev arkadaşı ilanı"), and every button for it says "rent together" ("Find people to rent with", "I need people to rent a flat with"), so someone with a spare room picks "Post a room" instead. Students say roommate and ev arkadaşı; SpareRoom calls the same thing "Buddy ups" (its "Flatmates" tab lists people who need a room), Whomie says "Find Housemates & Rental Rooms" (read 2026-12-17). Never "team-up" in the interface.
 
 ## Rules
 

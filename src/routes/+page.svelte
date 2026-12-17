@@ -46,7 +46,7 @@
 				</span>
 				<p class="sc-price">12,000 TL<span>{t('rooms.month')}</span></p>
 				<p class="sc-where">Altunizade, Üsküdar</p>
-				<span class="chip ok"><Icon name="check" size={14} />{t('chip.lease')}</span>
+				<span class="chip ok"><Icon name="check" size={14} />{t('card.bills_in')}</span>
 			</div>
 			<p class="sc-match"><Icon name="message-circle" size={18} />{t('scene.match')}</p>
 		</div>
@@ -705,8 +705,9 @@
 	.band {
 		padding: 40px 0;
 	}
+	/* Clear the sticky header when a tab switch lands on #list. */
 	.kinds {
-		scroll-margin-top: 12px;
+		scroll-margin-top: 72px;
 	}
 	.duo {
 		display: grid;
@@ -860,6 +861,9 @@
 		}
 		.list-band {
 			padding-bottom: 56px;
+		}
+		.kinds {
+			scroll-margin-top: 92px;
 		}
 		/* The last band meets the footer: no white strip between them. */
 		:global(#main:has(> .band)) {
