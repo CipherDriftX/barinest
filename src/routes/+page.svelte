@@ -53,9 +53,9 @@
 
 <div class="wrap wide page list-band">
 
-	<nav class="kinds" aria-label={t('find.h1')}>
-		<a href="/" class:on={!team} aria-current={!team ? 'page' : undefined} data-sveltekit-noscroll>{t('rooms.tab_rooms')}{#if team && data.otherTotal}<span class="kn num">{data.otherTotal}</span>{/if}</a>
-		<a href="/?kind=team" class:on={team} aria-current={team ? 'page' : undefined} data-sveltekit-noscroll data-testid="tab-teams">{t('rooms.tab_teams')}{#if !team && data.otherTotal}<span class="kn num">{data.otherTotal}</span>{/if}</a>
+	<nav class="kinds" id="list" aria-label={t('find.h1')}>
+		<a href="/#list" class:on={!team} aria-current={!team ? 'page' : undefined} data-sveltekit-noscroll>{t('rooms.tab_rooms')}{#if team && data.otherTotal}<span class="kn num">{data.otherTotal}</span>{/if}</a>
+		<a href="/?kind=team#list" class:on={team} aria-current={team ? 'page' : undefined} data-sveltekit-noscroll data-testid="tab-teams">{t('rooms.tab_teams')}{#if !team && data.otherTotal}<span class="kn num">{data.otherTotal}</span>{/if}</a>
 	</nav>
 
 	{#if data.total > 0}
@@ -172,32 +172,27 @@
 	</div>
 </div>
 
-<section class="band soft" aria-labelledby="how-h">
-	<div class="wrap wide">
-		<h2 id="how-h" class="band-h">{t('how.h')}</h2>
-		<ol class="steps">
-			<li><span class="big num" aria-hidden="true">1</span><p>{t('how.1')}</p></li>
-			<li><span class="big num" aria-hidden="true">2</span><p>{t('how.2')}</p></li>
-			<li><span class="big num" aria-hidden="true">3</span><p>{t('how.3')}</p></li>
-		</ol>
-	</div>
-</section>
-
-<section class="band" aria-labelledby="ik-h">
-	<div class="wrap wide split">
-		<div class="split-text">
-			<h2 id="ik-h" class="band-h">{t('home.ik_h')}</h2>
-			<p class="band-lede">{t('home.ik_lede')}</p>
-			<a class="btn" href="/ikamet">{t('kf.ik_more')}</a>
+<!-- How it works and the safety rules side by side: one band, no empty half. -->
+<section class="band soft" aria-label={t('how.h')}>
+	<div class="wrap wide duo">
+		<div>
+			<h2 class="band-h">{t('how.h')}</h2>
+			<ol class="steps">
+				<li><span class="big num" aria-hidden="true">1</span><p>{t('how.1')}</p></li>
+				<li><span class="big num" aria-hidden="true">2</span><p>{t('how.2')}</p></li>
+				<li><span class="big num" aria-hidden="true">3</span><p>{t('how.3')}</p></li>
+			</ol>
 		</div>
-		<ul class="answers">
-			{#each ['lease', 'taahhut', 'no'] as const as k (k)}
-				<li class={k}>
-					<span class="chip {k === 'lease' ? 'ok' : k === 'taahhut' ? 'mid' : 'no'}">{#if k !== 'no'}<Icon name="check" size={14} />{/if}{t(`chip.${k}`)}</span>
-					<p>{t(`ikamet.${k}_help`)}</p>
-				</li>
-			{/each}
-		</ul>
+		<div>
+			<h2 class="band-h">{t('safety.rules_h')}</h2>
+			<ul class="rules">
+				<li><span class="r-ic"><Icon name="lock" size={20} /></span><p>{t('safety.rule_1')}</p></li>
+				<li><span class="r-ic"><Icon name="shield-check" size={20} /></span><p>{t('safety.rule_2')}</p></li>
+				<li><span class="r-ic"><Icon name="flag" size={20} /></span><p>{t('safety.rule_3')}</p></li>
+				<li><span class="r-ic"><Icon name="gender-female" size={20} /></span><p>{t('safety.rule_4')}</p></li>
+			</ul>
+			<a class="link more" href="/safety">{t('me.guide_safety')}<Icon name="chevron-right" size={18} /></a>
+		</div>
 	</div>
 </section>
 
@@ -205,7 +200,7 @@
 	<section class="band ink" aria-labelledby="team-h">
 		<div class="wrap wide split">
 			<div class="split-text">
-				<span class="ink-ic" aria-hidden="true"><Icon name="users" size={28} /></span>
+				<span class="ink-ic" aria-hidden="true"><Icon name="users" size={26} /></span>
 				<h2 id="team-h" class="band-h">{t('teams.start_h')}</h2>
 				<p class="band-lede">{t('teams.start_body')}</p>
 			</div>
@@ -214,25 +209,12 @@
 				<p>{t('listing.how_team_3')}</p>
 				<div class="acts">
 					<a class="btn light" href="/post?kind=team">{t('teams.start')}</a>
-					<a class="link" href="/?kind=team">{t('rooms.tab_teams')}</a>
+					<a class="link" href="/?kind=team#list">{t('home.team_see')}</a>
 				</div>
 			</div>
 		</div>
 	</section>
 {/if}
-
-<section class="band rule-top" aria-labelledby="safe-h">
-	<div class="wrap wide">
-		<h2 id="safe-h" class="band-h">{t('safety.rules_h')}</h2>
-		<ul class="rules">
-			<li><span class="r-ic"><Icon name="lock" size={22} /></span><p>{t('safety.rule_1')}</p></li>
-			<li><span class="r-ic"><Icon name="shield-check" size={22} /></span><p>{t('safety.rule_2')}</p></li>
-			<li><span class="r-ic"><Icon name="flag" size={22} /></span><p>{t('safety.rule_3')}</p></li>
-			<li><span class="r-ic"><Icon name="gender-female" size={22} /></span><p>{t('safety.rule_4')}</p></li>
-		</ul>
-		<a class="link more" href="/safety">{t('me.guide_safety')}<Icon name="chevron-right" size={18} /></a>
-	</div>
-</section>
 
 {#snippet fields(p: string)}
 	{#if team}<input type="hidden" name="kind" value="team" />{/if}
@@ -693,11 +675,18 @@
 	}
 
 	.list-band {
-		padding-bottom: 56px;
+		padding-bottom: 40px;
 	}
 	/* Bands: full-width sections that alternate white, warm grey and one ink band. */
 	.band {
-		padding: 56px 0;
+		padding: 40px 0;
+	}
+	.kinds {
+		scroll-margin-top: 12px;
+	}
+	.duo {
+		display: grid;
+		gap: 40px;
 	}
 	.band.soft,
 	.hero-band {
@@ -708,7 +697,7 @@
 		border-bottom: 1px solid var(--line);
 	}
 	.hero-band .hero h1 {
-		font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4rem);
+		font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem);
 		line-height: 1.04;
 		letter-spacing: -0.035em;
 		text-wrap: balance;
@@ -735,7 +724,7 @@
 	}
 	.steps {
 		list-style: none;
-		margin: 32px 0 0;
+		margin: 20px 0 0;
 		padding: 0;
 		display: grid;
 		gap: 28px;
@@ -748,50 +737,21 @@
 		align-content: start;
 	}
 	.steps .big {
-		font-size: 3.5rem;
+		font-size: 2.75rem;
 		line-height: 0.9;
 		font-weight: 700;
 		letter-spacing: -0.04em;
 		color: var(--accent);
 	}
 	.steps p {
-		font-size: 1.125rem;
+		font-size: 1.0625rem;
 		line-height: 1.45;
 		font-weight: 600;
-		padding-top: 4px;
+		padding-top: 2px;
 	}
 	.split {
 		display: grid;
 		gap: 32px;
-	}
-	.split-text .btn {
-		margin-top: 24px;
-	}
-	.answers {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: 12px;
-	}
-	.answers li {
-		display: grid;
-		gap: 10px;
-		padding: 20px;
-		border-radius: var(--r-photo);
-		border: 1px solid var(--line);
-		background: var(--bg);
-		box-shadow: 0 6px 20px -12px rgb(21 23 26 / 0.18);
-	}
-	.answers .chip {
-		justify-self: start;
-	}
-	.answers p {
-		color: var(--ink-2);
-		line-height: 1.5;
-	}
-	.band.rule-top {
-		border-top: 1px solid var(--line);
 	}
 	.band.ink {
 		background: var(--ink);
@@ -836,80 +796,76 @@
 	}
 	.rules {
 		list-style: none;
-		margin: 28px 0 0;
+		margin: 20px 0 0;
 		padding: 0;
 		display: grid;
-		gap: 20px;
+		gap: 16px;
 	}
 	.rules li {
 		display: grid;
-		grid-template-columns: 44px 1fr;
+		grid-template-columns: 40px 1fr;
 		gap: 14px;
 		align-items: start;
 	}
 	.r-ic {
 		display: grid;
 		place-items: center;
-		width: 44px;
-		height: 44px;
+		width: 40px;
+		height: 40px;
 		border-radius: 50%;
 		background: var(--accent-bg);
 		color: var(--accent);
 	}
 	.rules p {
 		line-height: 1.5;
-		padding-top: 10px;
+		padding-top: 8px;
 	}
 	.more {
 		display: inline-flex;
 		align-items: center;
 		gap: 4px;
-		margin-top: 28px;
+		margin-top: 20px;
 		font-weight: 600;
 	}
 	@media (min-width: 900px) {
 		.band {
-			padding: 96px 0;
+			padding: 64px 0;
 		}
 		.hero-band {
-			padding: 40px 0 56px;
+			padding: 24px 0 32px;
 		}
 		.list-band {
-			padding-bottom: 96px;
+			padding-bottom: 56px;
+		}
+		/* The last band meets the footer: no white strip between them. */
+		:global(#main:has(> .band)) {
+			padding-bottom: 0;
+		}
+		.duo {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: 72px;
 		}
 		.steps {
-			grid-template-columns: repeat(3, 1fr);
-			gap: 40px;
-			margin-top: 48px;
+			gap: 24px;
+			margin-top: 28px;
 		}
 		.steps li {
-			grid-template-columns: 1fr;
-			gap: 12px;
-			padding-top: 24px;
-			border-top: 1px solid var(--field);
+			grid-template-columns: 64px 1fr;
 		}
 		.steps .big {
-			font-size: 5rem;
+			font-size: 3.25rem;
 		}
 		.steps p {
-			font-size: 1.25rem;
-			max-width: 18em;
+			font-size: 1.125rem;
 		}
 		.split {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 			gap: 72px;
 			align-items: center;
 		}
-		.answers li {
-			grid-template-columns: 210px 1fr;
-			align-items: center;
-			gap: 20px;
-			padding: 22px 24px;
-		}
 		.rules {
-			grid-template-columns: repeat(2, 1fr);
-			gap: 32px 56px;
-			margin-top: 48px;
+			gap: 18px;
+			margin-top: 28px;
 		}
 	}
 </style>

@@ -1,11 +1,11 @@
 # All strings, English and Turkish side by side
 
-For the D7 check by a native Turkish speaker. 734 strings, generated from `src/lib/i18n/` on 2026-12-17 by `node scripts/strings-doc.ts`. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
+For the D7 check by a native Turkish speaker. 733 strings, generated from `src/lib/i18n/` on 2026-12-17 by `node scripts/strings-doc.ts`. Mark a row by writing the better Turkish under it, or edit `src/lib/i18n/tr.ts` directly. Words in {braces} are filled in by the app; keep them.
 
 | Key | English | Türkçe |
 |---|---|---|
-| `meta.title` | BARINEST: rooms in Istanbul for students and newcomers | BARINEST: İstanbul’da öğrenciler ve yeni gelenler için odalar |
-| `meta.description` | Find your place. Make it home. Rooms in Istanbul where every listing says if you can register your ikamet, and contact details stay hidden until both people say yes. | Yerini bul. Yuvan yap. İstanbul’da her ilanın ikamet alınıp alınamayacağını söylediği, iletişim bilgilerinin iki taraf da evet diyene kadar gizli kaldığı odalar. |
+| `meta.title` | BARINEST: rooms and roommates in Istanbul | BARINEST: İstanbul’da oda ve ev arkadaşı |
+| `meta.description` | Find a room or roommates in Istanbul. Real photos and rent, posted by the people who live there. No agents, no fees, and your contact details stay private until you both say yes. | İstanbul’da oda veya ev arkadaşı bul. Evde yaşayanların verdiği gerçek fotoğraflar ve kira. Emlakçı yok, komisyon yok; iletişim bilgilerin ikiniz de evet diyene kadar gizli kalır. |
 | `skip` | Skip to content | İçeriğe geç |
 | `lang.other` | Türkçe | English |
 | `lang.other_code` | tr | en |
@@ -42,16 +42,16 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `home.need_sub` | See rooms and request one in a minute | Odaları gör, bir dakikada istek gönder |
 | `home.have` | I have a room | Odam var |
 | `home.have_sub` | Post in 2 minutes, we share it for you | 2 dakikada ilan ver, senin için paylaşalım |
-| `home.team` | Team up to rent together | Birlikte kiralamak için ekip kur |
-| `home.team_sub` | Find 1 or 2 people, all names on the lease | 1 veya 2 kişi bul, herkesin adı sözleşmede olsun |
+| `home.team` | Find roommates to rent a flat together | Birlikte ev tutacak ev arkadaşı bul |
+| `home.team_sub` | Find 1 to 3 people, every name on the lease | 1-3 kişi bul, herkesin adı sözleşmede |
 | `home.proof` | {n} rooms posted this week | Bu hafta {n} oda ilanı verildi |
 | `home.guides` | Before you look | Aramaya başlamadan önce |
 | `home.guide_ikamet` | Ikamet and your address: what offices ask for | İkamet ve adresin: ofisler ne istiyor |
 | `home.guide_safety` | Kapora scams and how to avoid them | Kapora dolandırıcılığı ve nasıl korunursun |
 | `kind.room` | Room | Oda |
-| `kind.team` | Team-up | Ekip |
+| `kind.team` | Roommates | Ev arkadaşı |
 | `listing.room_in` | Room in {district} | {district} bölgesinde oda |
-| `listing.team_in` | {n} people want to rent in {district} | {n} kişi, {district} bölgesinde ev kiralamak istiyor |
+| `listing.team_in` | Roommates wanted in {district} | {district} bölgesinde ev arkadaşı aranıyor |
 | `listing.your_share` | your share | senin payın |
 | `listing.budget_each` | budget for each person | kişi başı bütçe |
 | `listing.bills_included` | bills included | faturalar dahil |
@@ -73,12 +73,12 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `listing.photo_alt` | Photo {n} of the room in {district} | {district} bölgesindeki odanın {n}. fotoğrafı |
 | `listing.no_photos` | No photos | Fotoğraf yok |
 | `listing.who` | Who lives there | Evde kimler yaşıyor |
-| `listing.who_team` | Who is in the team | Ekipte kimler var |
+| `listing.who_team` | Who is in so far | Şu ana kadar kimler var |
 | `listing.house` | House rules and habits | Ev kuralları ve alışkanlıklar |
 | `listing.note` | From {name} | {name} diyor ki |
 | `listing.trust` | What we checked | Neleri kontrol ettik |
 | `listing.request_room` | Request this room | Bu oda için istek gönder |
-| `listing.request_team` | Ask to join this team | Bu ekibe katılmak iste |
+| `listing.request_team` | Ask to join | Katılmak istiyorum |
 | `listing.request_sent` | You sent a request | İstek gönderdin |
 | `listing.see_request` | See your request | İsteğini gör |
 | `listing.own` | This is your listing | Bu senin ilanın |
@@ -88,13 +88,13 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `listing.report` | Report this listing | Bu ilanı bildir |
 | `listing.requests_count` | {n} people requested this | {n} kişi istek gönderdi |
 | `listing.filled_h` | This room is taken. | Bu oda tutuldu. |
-| `listing.filled_team_h` | This team found its flat. | Bu ekip evini buldu. |
+| `listing.filled_team_h` | They found their flat. | Evlerini buldular. |
 | `listing.removed_h` | This listing was removed. | Bu ilan kaldırıldı. |
 | `listing.similar` | Similar rooms right now | Şu an benzer odalar |
 | `listing.no_similar` | No similar rooms right now. Turn on alerts and you hear first when one is posted. | Şu an benzer oda yok. Bildirimleri aç, yeni bir oda eklenince ilk sen duy. |
 | `listing.closed_area` | Fatih and Esenyurt were reported closed to new foreign residence registrations in 2026. Check with your office before you move. | Fatih ve Esenyurt’un 2026’da yeni yabancı ikamet kayıtlarına kapalı olduğu bildirildi. Taşınmadan önce göç idaresi ofisine sor. |
-| `listing.how_team` | How renting together works | Birlikte kiralamak nasıl olur |
-| `listing.how_team_1` | Everyone signs the lease, so every name is on it. That is the cleanest address for an ikamet. | Herkes kira sözleşmesini imzalar, böylece herkesin adı sözleşmede olur. İkamet için en temiz adres budur. |
+| `listing.how_team` | Renting a flat together | Birlikte ev tutmak |
+| `listing.how_team_1` | Everyone signs the lease, so every name is on it. That also makes the ikamet simple. | Herkes sözleşmeyi imzalar, böylece her isim sözleşmede olur. Bu, ikameti de kolaylaştırır. |
 | `listing.how_team_2` | Each person usually needs a passport, a Turkish tax number and a phone number. Some landlords also ask for a student certificate. | Genelde herkesin pasaportu, vergi numarası ve telefon numarası gerekir. Bazı ev sahipleri öğrenci belgesi de ister. |
 | `listing.how_team_3` | Split the deposit equally and write down who paid what. Pay the deposit only after you have seen the flat and signed. | Depozitoyu eşit bölün ve kimin ne ödediğini yazın. Depozitoyu ancak evi gördükten ve imzaladıktan sonra ödeyin. |
 | `ikamet.label` | Ikamet | İkamet |
@@ -188,7 +188,7 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `request.send` | Send request | İsteği gönder |
 | `request.prefill` | Hi {host}, I’m {name}.{uni} I’d like to move in {date}.{facts} | Merhaba {host}, ben {name}.{uni} {date} itibarıyla taşınmak istiyorum.{facts} |
 | `request.prefill_uni` |  I study at {uni}. |  {uni} öğrencisiyim. |
-| `request.prefill_team` | Hi {host}, I’m {name}.{uni} I’d like to join your team and rent together from {date}.{facts} | Merhaba {host}, ben {name}.{uni} {date} itibarıyla ekibinize katılıp birlikte kiralamak istiyorum.{facts} |
+| `request.prefill_team` | Hi {host}, I’m {name}.{uni} I’d like to join you and rent a flat together from {date}.{facts} | Merhaba {host}, ben {name}.{uni} {date} tarihinden itibaren sizinle birlikte ev tutmak istiyorum.{facts} |
 | `request.err_women_only` | This room is for women only. | Bu oda sadece kadınlar için. |
 | `request.err_verified_women_only` | The host accepts requests only from verified women. Verify your student status on your profile first. | İlan sahibi sadece doğrulanmış kadınlardan istek kabul ediyor. Önce profilinden öğrenci durumunu doğrula. |
 | `request.err_limit` | You used your {max} requests for today. More tomorrow. This keeps requests thoughtful. | Bugünkü {max} isteğini kullandın. Yarın yenilenir. Böylece istekler özenli kalır. |
@@ -246,10 +246,10 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `match.block` | Block {name} | {name} adlı kişiyi engelle |
 | `match.not_found` | This match doesn’t exist, or you’re not part of it. | Böyle bir eşleşme yok ya da sen bu eşleşmede değilsin. |
 | `post.h1_room` | Post a room | Oda ilanı ver |
-| `post.h1_team` | Start a team-up | Ekip kur |
+| `post.h1_team` | Find roommates to rent with | Birlikte ev tutacak ev arkadaşı bul |
 | `post.kind` | What are you posting? | Ne ilanı veriyorsun? |
-| `post.kind_room` | A room in my flat | Evimdeki bir oda |
-| `post.kind_team` | A team looking for a flat | Ev arayan bir ekip |
+| `post.kind_room` | I have a room | Odam var |
+| `post.kind_team` | I need roommates | Ev arkadaşı arıyorum |
 | `post.photos` | Photos of the room | Odanın fotoğrafları |
 | `post.photos_hint` | 3 to 8 photos. Put the room first. We remove the location data from them. | 3 ile 8 fotoğraf. Önce oda gelsin. Fotoğraflardaki konum bilgisini sileriz. |
 | `post.money` | Money | Para |
@@ -279,20 +279,20 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `post.women_only` | Women only | Sadece kadınlar |
 | `post.verified_women_only` | Only women with a verified student status | Sadece öğrenci durumu doğrulanmış kadınlar |
 | `post.people` | Who lives there now | Şu an evde kimler yaşıyor |
-| `post.people_team` | Who is in the team now | Şu an ekipte kimler var |
+| `post.people_team` | Who is in so far | Şu ana kadar kimler var |
 | `post.person_name` | First name | Ad |
 | `post.person_uni` | University | Üniversite |
 | `post.person_prompt` | A line about them | Onunla ilgili bir cümle |
 | `post.person_answer` | Answer | Cevap |
 | `post.add_person` | Add another person | Bir kişi daha ekle |
 | `post.house` | House habits | Ev alışkanlıkları |
-| `post.team_size` | Team size when complete | Tamamlanınca ekip kaç kişi |
+| `post.team_size` | How many people in total | Toplam kaç kişi olacaksınız |
 | `post.note` | Anything else (no phone numbers) | Eklemek istediğin bir şey (telefon numarası yok) |
-| `post.not_agent` | I live in this flat or I am in this team. I am not an agent or a landlord. | Bu evde yaşıyorum veya bu ekipteyim. Emlakçı veya ev sahibi değilim. |
+| `post.not_agent` | I live in this flat or I am in this group. I am not an agent or a landlord. | Bu evde yaşıyorum ya da bu grubun içindeyim. Emlakçı veya ev sahibi değilim. |
 | `post.closed_warn` | Fatih and Esenyurt were reported closed to new foreign residence registrations in 2026. Students may not be able to register an ikamet at this address. Your listing will show this warning. | Fatih ve Esenyurt’un 2026’da yeni yabancı ikamet kayıtlarına kapalı olduğu bildirildi. Öğrenciler bu adreste ikamet kaydı yapamayabilir. İlanında bu uyarı görünecek. |
 | `post.closed_ok` | I understand, post it with the warning | Anladım, uyarıyla birlikte yayınla |
 | `post.submit_room` | Post room | Odayı yayınla |
-| `post.submit_team` | Post team-up | Ekip ilanını yayınla |
+| `post.submit_team` | Post roommate ad | Ev arkadaşı ilanı ver |
 | `post.err_photos` | Add at least 3 photos of the room. | Odanın en az 3 fotoğrafını ekle. |
 | `post.err_photos_max` | Up to 8 photos. | En fazla 8 fotoğraf. |
 | `post.err_photo_file` | One photo couldn’t be read. Use JPG, PNG or WebP under 12 MB. | Bir fotoğraf okunamadı. 12 MB’tan küçük JPG, PNG veya WebP kullan. |
@@ -322,10 +322,10 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `status.view_listing` | View your listing | İlanını gör |
 | `status.filled` | This listing is marked as filled. | Bu ilan tutuldu olarak işaretli. |
 | `status.reopen` | Open it again | Yeniden aç |
-| `find.h1` | Rooms and teams | Odalar ve ekipler |
+| `find.h1` | Rooms and roommates | Odalar ve ev arkadaşları |
 | `find.filters` | Filters | Filtreler |
 | `find.kind_room` | Rooms | Odalar |
-| `find.kind_team` | Team-ups | Ekipler |
+| `find.kind_team` | Roommates | Ev arkadaşı |
 | `find.budget` | Max your share (TL) | En fazla payın (TL) |
 | `find.near` | Near | Yakınında |
 | `find.near_any` | Anywhere in Istanbul | İstanbul’un her yeri |
@@ -338,7 +338,7 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `find.count` | {n} fit | {n} uygun ilan |
 | `find.count_one` | 1 fits | 1 uygun ilan |
 | `find.empty_h` | No rooms fit yet. | Henüz uygun oda yok. |
-| `find.empty_team_h` | No team-ups fit yet. | Henüz uygun ekip yok. |
+| `find.empty_team_h` | No roommate ads fit yet. | Henüz uyan bir ev arkadaşı ilanı yok. |
 | `find.empty_body` | New rooms come in every week. Here is what you can do now: | Her hafta yeni odalar geliyor. Şimdi yapabileceklerin: |
 | `find.empty_alerts` | Turn on alerts | Bildirimleri aç |
 | `find.empty_alerts_sub` | We message you when a room that fits is posted. | Uygun bir oda eklenince sana yazarız. |
@@ -483,8 +483,8 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `ops.by_group` | Views by group | Gruba göre görüntülenme |
 | `ops.forbidden` | This page is for the BARINEST team. | Bu sayfa BARINEST ekibi için. |
 | `common.close` | Close | Kapat |
-| `rooms.h1` | Rooms in Istanbul | İstanbul’da odalar |
-| `rooms.lede` | For students and newcomers to Istanbul. Every room says if you can register your ikamet there, and contact details stay hidden until you both say yes. | İstanbul’a yeni gelen öğrenciler ve herkes için. Her oda, orada ikamet alıp alamayacağını söyler; iletişim bilgileri ikiniz de evet diyene kadar gizli kalır. |
+| `rooms.h1` | Find a room or roommates in Istanbul | İstanbul’da oda ve ev arkadaşı bul |
+| `rooms.lede` | For students and newcomers. Real rooms posted by the people who live there, with photos, rent and area. No agents, no fees, and your contact details stay private until you both say yes. | Öğrenciler ve yeni gelenler için. Evde yaşayanların verdiği gerçek oda ilanları: fotoğraf, kira ve semt. Emlakçı yok, komisyon yok; iletişim bilgilerin ikiniz de evet diyene kadar gizli kalır. |
 | `rooms.area` | Area | Bölge |
 | `rooms.area_any` | All of Istanbul | Tüm İstanbul |
 | `rooms.max` | Max rent | En fazla kira |
@@ -612,13 +612,13 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `login.side_2` | Only women can request women-only rooms. | Kadınlara özel odalara sadece kadınlar istek gönderebilir. |
 | `login.side_3` | Report anyone in two taps. We read every report. | Herkesi iki dokunuşla bildir. Her bildirimi okuyoruz. |
 | `how.h` | How BARINEST works | BARINEST nasıl çalışır |
-| `how.1` | Pick a room that says yes to ikamet. | İkamete evet diyen bir oda seç. |
+| `how.1` | Find a room or roommates that fit your budget and area. | Bütçene ve semtine uyan bir oda ya da ev arkadaşı bul. |
 | `how.2` | Send a short request. Your contact details stay hidden. | Kısa bir istek gönder. İletişim bilgilerin gizli kalır. |
 | `how.3` | If you both say yes, you get each other’s contact details. | İkiniz de evet derseniz, birbirinizin iletişim bilgilerini alırsınız. |
 | `start.have_h` | Have a room? | Odan mı var? |
 | `start.have` | Your room gets one link with all the photos, the price and the area. Paste it in every group: it won’t get buried, and requests come to you in one place. | Odanın tüm fotoğrafları, fiyatı ve semti tek bir bağlantıda. Bu bağlantıyı her gruba yapıştır: kaybolmaz ve istekler tek bir yerde sana gelir. |
 | `start.need_h` | Looking for a room? | Oda mı arıyorsun? |
-| `start.need` | Rooms show up here as soon as they are posted. Until then, see what the ikamet office asks for. | Odalar ilan verildiği anda burada görünür. O zamana kadar ikamet ofisinin ne istediğine bak. |
+| `start.need` | New rooms show up here as soon as they are posted. Until then, see what you need to rent and register in Istanbul. | Yeni odalar verildiği anda burada görünür. O zamana kadar İstanbul’da kiralamak ve kayıt için nelere ihtiyacın olduğuna bak. |
 | `scene.req` | Request to Elif | Elif’e istek |
 | `scene.msg` | Hi Elif, I’m Sara, a master’s student at Marmara. I’d like to move in on 1 February. | Merhaba Elif, ben Sara, Marmara’da yüksek lisans öğrencisiyim. 1 Şubat’ta taşınmak istiyorum. |
 | `scene.lock` | Contact details hidden until you both say yes | İkiniz de evet diyene kadar iletişim bilgileri gizli |
@@ -680,29 +680,29 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `alerts.cta_h` | Hear about new rooms first | Yeni odaları ilk sen duy |
 | `alerts.cta` | Email me new rooms like these | Bunlara benzer yeni odaları bana e-postayla gönder |
 | `rooms.tab_rooms` | Rooms | Odalar |
-| `rooms.tab_teams` | Team-ups | Ekipler |
-| `teams.count` | {n} team-ups | {n} ekip |
-| `teams.count_one` | 1 team-up | 1 ekip |
-| `teams.empty_h` | No team-ups yet | Henüz ekip yok |
-| `teams.empty` | Want to rent a whole flat with 1 to 3 other students? Start a team-up. Everyone signs the lease, which is the cleanest address for an ikamet. | Bütün bir evi 1-3 öğrenciyle birlikte kiralamak mı istiyorsun? Bir ekip kur. Herkes sözleşmeyi imzalar; ikamet için en temiz adres budur. |
-| `teams.start` | Start a team-up | Ekip kur |
+| `rooms.tab_teams` | Roommates | Ev arkadaşı |
+| `teams.count` | {n} roommate ads | {n} ev arkadaşı ilanı |
+| `teams.count_one` | 1 roommate ad | 1 ev arkadaşı ilanı |
+| `teams.empty_h` | No roommate ads yet | Henüz ev arkadaşı ilanı yok |
+| `teams.empty` | Want to rent a whole flat with 1 to 3 other students? Post a roommate ad. Others ask to join, and you pick who. | Bütün bir evi 1-3 öğrenciyle birlikte mi kiralamak istiyorsun? Ev arkadaşı ilanı ver. Başkaları katılmak ister, sen seçersin. |
+| `teams.start` | Find roommates | Ev arkadaşı bul |
 | `post.move_in_team` | When you want to move in | Ne zaman taşınmak istiyorsunuz |
 | `post.note_team` | About your team | Ekibiniz hakkında |
-| `post.confirm_team` | By posting you confirm you are in this team, and you are not an agent. | Yayınlayarak bu ekipte olduğunu ve emlakçı olmadığını onaylarsın. |
+| `post.confirm_team` | By posting you confirm you are in this group, and you are not an agent. | Yayınlayarak bu grupta olduğunu ve emlakçı olmadığını onaylarsın. |
 | `share.groups` | We also share it in {n} student groups for you. | Ayrıca {n} öğrenci grubunda senin için paylaşıyoruz. |
 | `kf.budget_each` | Budget each / month | Kişi başı bütçe / ay |
 | `kf.move` | Move in | Taşınma |
-| `kf.team` | Team when complete | Ekip tamamlanınca |
+| `kf.team` | People in total | Toplam kişi |
 | `common.people_n` | {n} people | {n} kişi |
 | `card.each` | each / month | kişi başı / ay |
 | `card.move` | Moving {date} | {date} taşınma |
-| `alerts.cta_team` | Email me new team-ups like these | Bunlara benzer yeni ekipleri bana e-postayla gönder |
-| `alerts.cta_team_h` | Hear about new team-ups first | Yeni ekipleri ilk sen duy |
-| `listing.team_title` | Team-up in {district} | {district} bölgesinde ekip |
-| `status.live_team` | Your team-up is live | Ekibin yayında |
-| `status.h1_team` | Your team-up | Ekibin |
-| `teams.show` | Show team-ups | Ekipleri göster |
-| `alerts.lead_team` | One email for each new team-up that fits. Never “we miss you”. | Uyan her yeni ekip için bir e-posta. Asla “seni özledik” yok. |
+| `alerts.cta_team` | Email me new roommate ads like these | Bunlara benzer yeni ev arkadaşı ilanlarını bana e-postayla gönder |
+| `alerts.cta_team_h` | Hear about new roommate ads first | Yeni ev arkadaşı ilanlarını ilk sen duy |
+| `listing.team_title` | Roommates in {district} | {district} bölgesinde ev arkadaşı |
+| `status.live_team` | Your roommate ad is live | Ev arkadaşı ilanın yayında |
+| `status.h1_team` | Your roommate ad | Ev arkadaşı ilanın |
+| `teams.show` | Show roommate ads | Ev arkadaşı ilanlarını göster |
+| `alerts.lead_team` | One email for each new roommate ad that fits. Never “we miss you”. | Uyan her yeni ev arkadaşı ilanı için bir e-posta. Asla “seni özledik” yok. |
 | `share.groups_one` | We also share it in 1 student group for you. | Ayrıca 1 öğrenci grubunda senin için paylaşıyoruz. |
 | `status.ready_n` | We share it in {n} student groups too. Their names show here once it is posted. | Biz de {n} öğrenci grubunda paylaşıyoruz. Paylaşınca grupların adları burada görünür. |
 | `privacy.h1` | Privacy | Gizlilik |
@@ -715,7 +715,7 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `privacy.keep_docs` | A student certificate or ID, only until a person on our team checks it. Then the image is deleted. | Öğrenci belgesi veya kimliği, yalnızca ekibimizden biri kontrol edene kadar. Sonra görüntü silinir. |
 | `privacy.keep_cookie` | A random number in a cookie, to count how many people opened a room, and a sign-in cookie. We don’t store your IP address, and the site has no ads and no tracking scripts. | Bir odayı kaç kişinin açtığını saymak için çerezde rastgele bir sayı ve bir giriş çerezi. IP adresini saklamayız; sitede reklam ve takip kodu yok. |
 | `privacy.why_h` | Why | Neden |
-| `privacy.why` | To run the site: show rooms and team-ups, pass on requests, share contact details when both people say yes, send the messages you asked for, and keep people safe (reports, bans, women-only rooms). | Siteyi çalıştırmak için: odaları ve ekipleri göstermek, istekleri iletmek, iki taraf da evet deyince iletişim bilgilerini paylaşmak, istediğin mesajları göndermek ve insanları güvende tutmak (şikâyetler, yasaklar, sadece kadınlara açık odalar). |
+| `privacy.why` | To run the site: show rooms and roommate ads, pass on requests, share contact details when both people say yes, send the messages you asked for, and keep people safe (reports, bans, women-only rooms). | Siteyi çalıştırmak için: odaları ve ev arkadaşı ilanlarını göstermek, istekleri iletmek, iki taraf da evet deyince iletişim bilgilerini paylaşmak, istediğin mesajları göndermek ve insanları güvende tutmak (şikâyetler, yasaklar, sadece kadınlara açık odalar). |
 | `privacy.never` | We never sell your data, never show ads, and never share your contact details before you both say yes. | Verini asla satmayız, asla reklam göstermeyiz ve ikiniz de evet demeden iletişim bilgilerini asla paylaşmayız. |
 | `privacy.who_h` | Who sees it | Kim görür |
 | `privacy.who_users` | Other users see your first name, your badges and what you post. Your phone number or email only goes to someone you both said yes to. | Diğer kullanıcılar adını, rozetlerini ve paylaştıklarını görür. Telefon numaran veya e-postan yalnızca karşılıklı evet dediğin kişiye gider. |
@@ -731,10 +731,9 @@ For the D7 check by a native Turkish speaker. 734 strings, generated from `src/l
 | `privacy.contact` | Write to us: | Bize yaz: |
 | `privacy.controller` | Responsible for your data (data controller): {name}. | Verilerinden sorumlu (veri sorumlusu): {name}. |
 | `post.lede_team` | Five things, then we write the post for your groups. | Beş bilgi yeter, gruplar için ilan metnini biz yazarız. |
-| `teams.start_h` | Looking for people to rent with? | Birlikte kiralayacak kişiler mi arıyorsun? |
-| `teams.start_body` | Start a team-up: say how many you will be, your budget each and the area. Others ask to join, and you pick who. | Bir ekip kur: kaç kişi olacağınızı, kişi başı bütçenizi ve semti yaz. Başkaları katılmak ister, sen seçersin. |
-| `home.ik_h` | Every room answers the ikamet question | Her oda ikamet sorusunu yanıtlar |
-| `home.ik_lede` | Before you message anyone, you know if you can register your address there. | Kimseye yazmadan önce, oraya adres kaydı yaptırıp yaptıramayacağını bilirsin. |
+| `teams.start_h` | Looking for roommates to rent a flat with? | Birlikte ev tutacak ev arkadaşı mı arıyorsun? |
+| `teams.start_body` | Post a roommate ad: how many you will be, your budget each and the area. Others ask to join, and you pick who. | Ev arkadaşı ilanı ver: kaç kişi olacağınızı, kişi başı bütçenizi ve semti yaz. Başkaları katılmak ister, sen seçersin. |
 | `foot.find` | Find | Bul |
 | `foot.post` | Post | İlan ver |
 | `foot.guides` | Guides | Rehberler |
+| `home.team_see` | See roommate ads | Ev arkadaşı ilanlarına bak |

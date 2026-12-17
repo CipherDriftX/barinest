@@ -7,7 +7,7 @@ import type { Key } from '../i18n/en.ts';
 const POST_COPY = {
 	en: {
 		room: (d: string, u: string) => `Room in ${d}${u}`,
-		team: (n: number, d: string) => `Team-up: ${n} people want to rent a flat in ${d}`,
+		team: (n: number, d: string) => `Roommates wanted: ${n} people to rent a flat in ${d}`,
 		uni: (min: number | null, uni: string) => (min ? `, ${min} min to ${uni}` : `, near ${uni}`),
 		rent: 'TL/month',
 		each: 'TL/month each',
@@ -20,14 +20,14 @@ const POST_COPY = {
 		teamLease: 'ikamet: everyone on the lease',
 		from: (d: string) => `from ${d}`,
 		people: (n: number) => (n === 1 ? '1 student lives there' : `${n} students live there`),
-		teamPeople: (n: number) => (n === 1 ? '1 person in the team so far' : `${n} people in the team so far`),
+		teamPeople: (n: number) => (n === 1 ? '1 person so far' : `${n} people so far`),
 		nonSmoking: 'non-smokers',
 		link: 'Photos + request:',
 		teamLink: 'Details + ask to join:'
 	},
 	tr: {
 		room: (d: string, u: string) => `${d} bölgesinde oda${u}`,
-		team: (n: number, d: string) => `Ekip: ${n} kişi ${d} bölgesinde ev kiralamak istiyor`,
+		team: (n: number, d: string) => `Ev arkadaşı aranıyor: ${d} bölgesinde ${n} kişilik ev`,
 		uni: (min: number | null, uni: string) => (min ? `, ${uni}: ${min} dk` : `, ${uni} yakını`),
 		rent: 'TL/ay',
 		each: 'TL/ay kişi başı',
@@ -40,7 +40,7 @@ const POST_COPY = {
 		teamLease: 'ikamet: herkes sözleşmede',
 		from: (d: string) => `${d} itibarıyla`,
 		people: (n: number) => `Evde ${n} öğrenci yaşıyor`,
-		teamPeople: (n: number) => `Ekipte şu an ${n} kişi var`,
+		teamPeople: (n: number) => `Şu an ${n} kişiyiz`,
 		nonSmoking: 'sigara içilmez',
 		link: 'Fotoğraflar + istek:',
 		teamLink: 'Detaylar + katılma isteği:'

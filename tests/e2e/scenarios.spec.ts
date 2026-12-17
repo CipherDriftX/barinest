@@ -330,7 +330,7 @@ test('Turkish: the listing and login render in Turkish from the device language 
 	const page: Page = await ctx.newPage();
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('İstanbul’da odalar');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('İstanbul’da oda ve ev arkadaşı bul');
 	await page.goto('/login');
 	await expect(page.getByRole('button', { name: 'Kodu WhatsApp’tan gönder' })).toBeVisible();
 	await page.getByRole('link', { name: 'English' }).click();
@@ -507,9 +507,9 @@ test('Team-up: a student starts a team with no photos, another asks to join, the
 	const actx = await browser.newContext();
 	const arman = await actx.newPage();
 	await googleSignup(arman, { sub: '801', name: 'Arman', gender: 'Man' }, '/?kind=team');
-	await expect(arman.getByRole('heading', { name: 'No team-ups yet' })).toBeVisible();
+	await expect(arman.getByRole('heading', { name: 'No roommate ads yet' })).toBeVisible();
 	await arman.getByTestId('start-team').tap();
-	await expect(arman.getByRole('heading', { name: 'Start a team-up' })).toBeVisible();
+	await expect(arman.getByRole('heading', { name: 'Find roommates to rent with' })).toBeVisible();
 	// /post switches between a room and a team-up.
 	await expect(arman.getByTestId('kind-team')).toHaveAttribute('aria-current', 'page');
 	// A team has no flat yet: no photos, no ikamet question.
@@ -523,8 +523,8 @@ test('Team-up: a student starts a team with no photos, another asks to join, the
 	await arman.getByTestId('submit-post').tap();
 	await arman.waitForURL(/\/p\/[a-z0-9]{6}\?new=1/, { timeout: 60_000 });
 	const id = arman.url().match(/\/p\/([a-z0-9]{6})/)![1];
-	await expect(arman.getByRole('heading', { name: 'Your team-up is live' })).toBeVisible();
-	await expect(arman.getByTestId('post-text')).toContainText('Team-up: 3 people want to rent a flat in Kadıköy');
+	await expect(arman.getByRole('heading', { name: 'Your roommate ad is live' })).toBeVisible();
+	await expect(arman.getByTestId('post-text')).toContainText('Roommates wanted: 3 people to rent a flat in Kadıköy');
 	expect(sql("SELECT kind, team_size, ikamet, status FROM listings WHERE id = ?", id)[0]).toEqual({ kind: 'team', team_size: 3, ikamet: null, status: 'active' });
 
 	// The team tab lists it; the rooms tab doesn't.
@@ -534,21 +534,21 @@ test('Team-up: a student starts a team with no photos, another asks to join, the
 	await expect(deniz.locator(`a[href="/r/${id}"]`)).toHaveCount(0);
 	await deniz.getByTestId('tab-teams').click();
 	await deniz.waitForURL(/\?kind=team/);
-	await expect(deniz.getByText('1 team-up')).toBeVisible();
+	await expect(deniz.getByText('1 roommate ad')).toBeVisible();
 	// Once teams exist, a second seeker can still start one from the tab.
 	await expect(deniz.getByTestId('start-team')).toHaveAttribute('href', '/post?kind=team');
 	await deniz.locator(`a[href="/r/${id}"]`).click();
-	await expect(deniz.getByRole('heading', { name: '3 people want to rent in Kadıköy' })).toBeVisible();
-	await expect(deniz.getByText('How renting together works')).toBeVisible();
+	await expect(deniz.getByRole('heading', { name: 'Roommates wanted in Kadıköy' })).toBeVisible();
+	await expect(deniz.getByText('Renting a flat together')).toBeVisible();
 	await expect(deniz.getByText('Budget each / month')).toBeVisible();
-	await expect(deniz.getByTestId('request')).toHaveText('Ask to join this team');
+	await expect(deniz.getByTestId('request')).toHaveText('Ask to join');
 	await googleSignup(deniz, { sub: '802', name: 'Deniz', gender: 'Man' }, `/r/${id}/request`);
-	await expect(deniz.locator('#intro')).toHaveValue(/join your team/);
+	await expect(deniz.locator('#intro')).toHaveValue(/join you and rent a flat together/);
 	await deniz.getByTestId('send-request').tap();
 	await expect(deniz.getByRole('heading', { name: 'Request sent' })).toBeVisible();
 
 	await arman.goto('/requests');
-	await expect(arman.getByText('Team-up in Kadıköy').first()).toBeVisible();
+	await expect(arman.getByText('Roommates in Kadıköy').first()).toBeVisible();
 	await arman.getByRole('button', { name: 'Accept' }).first().tap();
 	await arman.waitForURL(/\/match\//);
 	await expect(arman.getByText('deniz@gmail.com')).toBeVisible();
