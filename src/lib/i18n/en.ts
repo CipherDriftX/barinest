@@ -525,7 +525,7 @@ export const en = {
 	// redesign v2
 	'common.close': 'Close',
 	'rooms.h1': 'Rooms in Istanbul',
-	'rooms.lede': 'For students and newcomers to Istanbul. Every room says if you can register your ikamet there, and phone numbers stay hidden until you both say yes.',
+	'rooms.lede': 'For students and newcomers to Istanbul. Every room says if you can register your ikamet there, and contact details stay hidden until you both say yes.',
 	'rooms.area': 'Area',
 	'rooms.area_any': 'All of Istanbul',
 	'rooms.max': 'Max rent',
@@ -684,10 +684,6 @@ export const en = {
 	'stats.rooms': 'rooms open',
 	'stats.ikamet': 'with ikamet',
 	'stats.women': 'women only',
-	'img.skyline': 'Istanbul from the water, with the Galata Tower',
-	'img.rooftops': 'Rooftops of Istanbul seen from the Galata Tower',
-	'foot.photos': 'City photos:',
-	'foot.photos_mod': 'Resized.',
 	'login.side_h': 'How we keep it safe',
 	'login.side_1': 'Your contact details stay hidden until you both say yes.',
 	'login.side_2': 'Only women can request women-only rooms.',
@@ -706,14 +702,11 @@ export const en = {
 	'start.need': 'Rooms show up here as soon as they are posted. Until then, see what the ikamet office asks for.',
 
 	// redesign v2
-	'ex.h': 'What a room looks like here',
-	'ex.note': 'Examples with made-up details, so you can see the format. Real rooms appear here when posted.',
-	'ex.badge': 'Example',
 
 	// redesign v2
 	'scene.req': 'Request to Elif',
 	'scene.msg': 'Hi Elif, I’m Sara, a master’s student at Marmara. I’d like to move in on 1 February.',
-	'scene.lock': 'Numbers hidden until you both say yes',
+	'scene.lock': 'Contact details hidden until you both say yes',
 	'scene.match': 'It’s a match · Message Elif',
 
 	// redesign v2

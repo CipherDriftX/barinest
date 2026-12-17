@@ -506,7 +506,7 @@ export const tr: Record<Key, string> = {
 	// redesign v2
 	'common.close': 'Kapat',
 	'rooms.h1': 'İstanbul’da odalar',
-	'rooms.lede': 'İstanbul’a yeni gelen öğrenciler ve herkes için. Her oda, orada ikamet alıp alamayacağını söyler; numaralar ikiniz de evet diyene kadar gizli kalır.',
+	'rooms.lede': 'İstanbul’a yeni gelen öğrenciler ve herkes için. Her oda, orada ikamet alıp alamayacağını söyler; iletişim bilgileri ikiniz de evet diyene kadar gizli kalır.',
 	'rooms.area': 'Bölge',
 	'rooms.area_any': 'Tüm İstanbul',
 	'rooms.max': 'En fazla kira',
@@ -665,10 +665,6 @@ export const tr: Record<Key, string> = {
 	'stats.rooms': 'açık oda',
 	'stats.ikamet': 'ikametli',
 	'stats.women': 'sadece kadınlar',
-	'img.skyline': 'Denizden İstanbul ve Galata Kulesi',
-	'img.rooftops': 'Galata Kulesi’nden İstanbul’un çatıları',
-	'foot.photos': 'Şehir fotoğrafları:',
-	'foot.photos_mod': 'Boyutlandırıldı.',
 	'login.side_h': 'Güvenliği nasıl sağlıyoruz',
 	'login.side_1': 'İkiniz de evet diyene kadar iletişim bilgilerin gizli kalır.',
 	'login.side_2': 'Kadınlara özel odalara sadece kadınlar istek gönderebilir.',
@@ -687,14 +683,11 @@ export const tr: Record<Key, string> = {
 	'start.need': 'Odalar ilan verildiği anda burada görünür. O zamana kadar ikamet ofisinin ne istediğine bak.',
 
 	// redesign v2
-	'ex.h': 'Burada bir oda nasıl görünür',
-	'ex.note': 'Biçimi görebilmen için uydurma bilgilerle örnekler. Gerçek odalar ilan verildiğinde burada görünür.',
-	'ex.badge': 'Örnek',
 
 	// redesign v2
 	'scene.req': 'Elif’e istek',
 	'scene.msg': 'Merhaba Elif, ben Sara, Marmara’da yüksek lisans öğrencisiyim. 1 Şubat’ta taşınmak istiyorum.',
-	'scene.lock': 'İkiniz de evet diyene kadar numaralar gizli',
+	'scene.lock': 'İkiniz de evet diyene kadar iletişim bilgileri gizli',
 	'scene.match': 'Eşleştiniz · Elif’e yaz',
 
 	// redesign v2
