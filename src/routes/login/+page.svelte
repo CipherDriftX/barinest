@@ -32,6 +32,7 @@
 					{t('login.google')}
 				</a>
 				<p class="promise"><Icon name="lock" size={18} />{t('login.google_promise')}</p>
+				<p class="privacy"><a href="/privacy">{t('privacy.link')}</a></p>
 			{:else}
 				<p class="lead">{t('login.soon')}</p>
 				<a class="btn primary block" href="/">{t('login.soon_rooms')}</a>
@@ -114,6 +115,10 @@
 		--gap: 18px;
 	}
 	.lead {
+		color: var(--ink-2);
+	}
+	.privacy {
+		font-size: 0.875rem;
 		color: var(--ink-2);
 	}
 	.promise {
