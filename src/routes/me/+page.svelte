@@ -98,6 +98,7 @@
 	{/if}
 
 	<ul class="rows more">
+		{#if data.alerts}<li><a class="rowlink" href="/alerts"><Icon name="bell" size={22} /><span class="grow">{t('me.alerts')}</span><Icon name="chevron-right" size={18} /></a></li>{/if}
 		<li><a class="rowlink" href="/ikamet"><Icon name="file-certificate" size={22} /><span class="grow">{t('me.guide_ikamet')}</span><Icon name="chevron-right" size={18} /></a></li>
 		<li><a class="rowlink" href="/safety"><Icon name="shield-check" size={22} /><span class="grow">{t('me.guide_safety')}</span><Icon name="chevron-right" size={18} /></a></li>
 		<li><a class="rowlink" href="/me/data" download><Icon name="download" size={22} /><span class="grow">{t('me.data')}</span></a></li>
