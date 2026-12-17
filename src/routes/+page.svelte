@@ -8,6 +8,8 @@
 	const f = $derived(data.filters);
 	let sheet: HTMLDialogElement | undefined = $state();
 	const open = () => sheet?.showModal();
+	const team = $derived(data.kind === 'team');
+	const home = $derived(team ? '/?kind=team' : '/');
 </script>
 
 <svelte:head>
@@ -49,6 +51,11 @@
 		</div>
 	</section>
 
+	<nav class="kinds" aria-label={t('find.h1')}>
+		<a href="/" class:on={!team} aria-current={!team ? 'page' : undefined} data-sveltekit-noscroll>{t('rooms.tab_rooms')}</a>
+		<a href="/?kind=team" class:on={team} aria-current={team ? 'page' : undefined} data-sveltekit-noscroll data-testid="tab-teams">{t('rooms.tab_teams')}</a>
+	</nav>
+
 	{#if data.total > 0}
 		<div class="chips" role="group" aria-label={t('rooms.filters')}>
 			<button type="button" class="fchip" class:on={data.active > 0} onclick={open} aria-haspopup="dialog">
@@ -69,19 +76,31 @@
 			<form method="GET" action="/" class="rail-form">
 				<h2>{t('rooms.filters')}</h2>
 				{@render fields('r')}
-				<button class="btn primary block">{t('rooms.show')}</button>
-				{#if data.active}<a class="link" href="/">{t('rooms.clear')}</a>{/if}
+				<button class="btn primary block">{team ? t('teams.show') : t('rooms.show')}</button>
+				{#if data.active}<a class="link" href={home}>{t('rooms.clear')}</a>{/if}
 			</form>
 		</aside>
 	{/if}
 	<div class="results">
 	{#if data.fits.length}
 		<p class="count" aria-live="polite">
-			{#if data.active === 0}{t('rooms.summary', { n: data.total, ik: data.summary.ikamet, w: data.summary.women })}{:else}{data.fits.length === 1 ? t('rooms.count_one') : t('rooms.count', { n: data.fits.length })}{/if}
+			{#if team}{data.fits.length === 1 ? t('teams.count_one') : t('teams.count', { n: data.fits.length })}{:else if data.active === 0}{t('rooms.summary', { n: data.total, ik: data.summary.ikamet, w: data.summary.women })}{:else}{data.fits.length === 1 ? t('rooms.count_one') : t('rooms.count', { n: data.fits.length })}{/if}
 		</p>
 		<ul class="list">
 			{#each data.fits as l, i (l.id)}<li><ListingCard {l} eager={i === 0} /></li>{/each}
 		</ul>
+	{:else if data.total === 0 && team}
+		<!-- No team-ups yet: say what one is and how to start one. -->
+		<div class="start">
+			<section class="sc">
+				<span class="sc-ic"><Icon name="users" size={26} /></span>
+				<div>
+					<h2>{t('teams.empty_h')}</h2>
+					<p>{t('teams.empty')}</p>
+					<a class="btn primary" href="/post?kind=team" data-testid="start-team">{t('teams.start')}</a>
+				</div>
+			</section>
+		</div>
 	{:else if data.total === 0}
 		<!-- No rooms yet: two clear next steps across the full width, not a lone corner block. -->
 		<div class="start">
@@ -107,8 +126,8 @@
 		</div>
 	{:else}
 		<div class="empty">
-			<h2>{t('rooms.nofit_h')}</h2>
-			<a class="btn block" href="/">{t('rooms.clear')}</a>
+			<h2>{team ? t('find.empty_team_h') : t('rooms.nofit_h')}</h2>
+			<a class="btn block" href={home}>{t('rooms.clear')}</a>
 		</div>
 		{#if data.near.length}
 			<h2 class="near-h">{t('rooms.nofit_body')}</h2>
@@ -121,10 +140,10 @@
 		<section class="alert-cta" aria-labelledby="alert-h">
 			<span class="sc-ic"><Icon name="bell" size={22} /></span>
 			<div>
-				<h2 id="alert-h">{t('alerts.cta_h')}</h2>
-				<p>{t('alerts.lead')}</p>
+				<h2 id="alert-h">{team ? t('alerts.cta_team_h') : t('alerts.cta_h')}</h2>
+				<p>{team ? t('alerts.lead_team') : t('alerts.lead')}</p>
 			</div>
-			<a class="btn" href="/alerts?kind=room{data.query ? '&' + data.query : ''}" data-testid="alert-cta">{t('alerts.cta')}</a>
+			<a class="btn" href="/alerts?kind={data.kind}{data.query ? '&' + data.query : ''}" data-testid="alert-cta">{team ? t('alerts.cta_team') : t('alerts.cta')}</a>
 		</section>
 	{/if}
 	</div>
@@ -132,6 +151,7 @@
 </div>
 
 {#snippet fields(p: string)}
+	{#if team}<input type="hidden" name="kind" value="team" />{/if}
 	<div class="field">
 		<label for="{p}-area">{t('rooms.area')}</label>
 		<select id="{p}-area" name="near" value={f.district ? 'd:' + f.district : ''}>
@@ -140,16 +160,18 @@
 		</select>
 	</div>
 	<div class="field">
-		<label for="{p}-budget">{t('rooms.max_label')}</label>
+		<label for="{p}-budget">{team ? t('post.budget_each') : t('rooms.max_label')}</label>
 		<input id="{p}-budget" name="budget" type="number" inputmode="numeric" min="0" step="500" value={f.budget ?? ''} />
 	</div>
 	<ul class="rows">
+		{#if !team}
 		<li>
 			<label class="switch">
 				<span>{t('rooms.ikamet')}<small>{t('rooms.ikamet_sub')}</small></span>
 				<input type="checkbox" name="ikamet" value="1" checked={Boolean(f.ikamet_ready)} />
 			</label>
 		</li>
+		{/if}
 		<li>
 			<label class="switch">
 				<span>{t('rooms.women')}<small>{t('rooms.women_sub')}</small></span>
@@ -167,8 +189,8 @@
 		</div>
 		{@render fields('f')}
 		<div class="sheet-actions">
-			<a class="link" href="/">{t('rooms.clear')}</a>
-			<button class="btn primary">{t('rooms.show')}</button>
+			<a class="link" href={home}>{t('rooms.clear')}</a>
+			<button class="btn primary">{team ? t('teams.show') : t('rooms.show')}</button>
 		</div>
 	</form>
 </dialog>
@@ -179,6 +201,27 @@
 	}
 	.lede {
 		margin-top: 6px;
+	}
+	.kinds {
+		display: flex;
+		gap: 4px;
+		margin-top: 20px;
+		border-bottom: 1px solid var(--line);
+	}
+	.kinds a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 14px;
+		font-weight: 600;
+		color: var(--ink-2);
+		text-decoration: none;
+		border-bottom: 2px solid transparent;
+		margin-bottom: -1px;
+	}
+	.kinds a.on {
+		color: var(--ink);
+		border-bottom-color: var(--ink);
 	}
 	.chips {
 		display: flex;

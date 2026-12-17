@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import Icon from '#lib/components/Icon.svelte';
-	import { t, money, ago } from '#lib/t.ts';
+	import { t, money, ago, placeTitle } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
 
@@ -40,7 +40,7 @@
 							<span class="avatar" aria-hidden="true">{r.from.first_name.slice(0, 1).toUpperCase()}</span>
 							<div class="who">
 								<p><strong>{r.from.first_name}</strong>{#if r.from.university}<span class="muted">, {r.from.university}</span>{/if}</p>
-								<p class="muted small">{t('listing.room_in', { district: r.listing.district })} · {ago(r.created_at)}</p>
+								<p class="muted small">{placeTitle(r.listing)} · {ago(r.created_at)}</p>
 							</div>
 							<a class="iconbtn" href="/report?r={r.id}" aria-label={t('match.report', { name: r.from.first_name })}><Icon name="flag" size={20} /></a>
 							<details class="menu">
@@ -72,7 +72,7 @@
 					<li>
 						<a class="rowlink" href={r.status === 'accepted' ? `/match/${r.id}` : `/r/${r.listing.id}`}>
 							<span class="avatar" aria-hidden="true">{r.from.first_name.slice(0, 1).toUpperCase()}</span>
-							<span class="grow"><strong>{r.from.first_name}</strong><span class="muted small line">{t('listing.room_in', { district: r.listing.district })} · {ago(r.created_at)}</span></span>
+							<span class="grow"><strong>{r.from.first_name}</strong><span class="muted small line">{placeTitle(r.listing)} · {ago(r.created_at)}</span></span>
 							<span class="chip {chip(r.status)}">{t(`requests.status.${r.status}` as Key)}</span>
 						</a>
 					</li>
@@ -91,7 +91,7 @@
 				<li>
 					<a class="rowlink" href={r.status === 'accepted' ? `/match/${r.id}` : `/r/${r.listing.id}`}>
 						<span class="avatar" aria-hidden="true"><Icon name="home" size={22} /></span>
-						<span class="grow"><strong>{t('listing.room_in', { district: r.listing.district })}</strong><span class="muted small line">{money(r.listing.rent_share)} TL · {ago(r.created_at)}</span><span class="state {r.status}">{t(`sent.${r.status}` as Key)}</span></span>
+						<span class="grow"><strong>{placeTitle(r.listing)}</strong><span class="muted small line">{money(r.listing.rent_share)} TL · {ago(r.created_at)}</span><span class="state {r.status}">{t(`sent.${r.status}` as Key)}</span></span>
 						<span class="chip {chip(r.status)}">{t(`requests.status.${r.status}` as Key)}</span>
 					</a>
 				</li>

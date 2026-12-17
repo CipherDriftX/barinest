@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import Icon from '#lib/components/Icon.svelte';
-	import { t, money, date } from '#lib/t.ts';
+	import { t, money, date, placeTitle } from '#lib/t.ts';
 	import type { PageProps } from './$types';
 	let { data, form }: PageProps = $props();
 	const r = $derived(form?.gone ? null : data.room);
@@ -19,7 +19,7 @@
 		<article class="card room" data-testid="claim-room">
 			{#if r.photo}<img src="/media/{r.photo}-s.webp" alt={t('listing.photo_alt', { n: 1, district: r.district })} />{/if}
 			<div class="stack-s">
-				<p class="where"><strong>{r.kind === 'room' ? t('listing.room_in', { district: r.district }) : t('kind.team')}</strong></p>
+				<p class="where"><strong>{placeTitle(r)}</strong></p>
 				<p class="muted">{money(r.rent_share)} TL {t('common.per_month')} · {t('card.free', { date: date(r.move_in, { day: 'numeric', month: 'short' }) })}{#if r.women_only} · {t('listing.women_only')}{/if}</p>
 			</div>
 		</article>

@@ -16,9 +16,12 @@
 		editing?: boolean;
 		photoCount?: number;
 		draft?: Draft;
+		// A room in someone's flat, or a team looking for a whole flat together (no photos, no ikamet).
+		kind?: 'room' | 'team';
 	};
 	export type Draft = { rent: string; bills: string; billsEst: string; district: string; ikamet: string; moveIn: string; women: boolean; photo: string | null; photos: number };
-	let { districts, universities, values = {}, errors = {}, closedWarn = false, editing = false, photoCount = 0, draft = $bindable() }: Props = $props();
+	let { districts, universities, values = {}, errors = {}, closedWarn = false, editing = false, photoCount = 0, draft = $bindable(), kind = 'room' }: Props = $props();
+	const team = $derived((values.kind ?? kind) === 'team');
 
 	const v = (name: string, fallback = '') => values[name] ?? fallback;
 	let district = $state(v('district'));
@@ -75,12 +78,13 @@
 		};
 	}}
 >
-	<input type="hidden" name="kind" value={v('kind', 'room')} />
+	<input type="hidden" name="kind" value={team ? 'team' : 'room'} />
 	<input type="hidden" name="not_agent" value="1" />
 	{#each hidden as [k, val] (k)}<input type="hidden" name={k} value={val} />{/each}
 
 	{#if Object.keys(errors).length}<p class="notice bad" role="alert"><Icon name="alert-triangle" size={18} />{t('post.err_fields')}</p>{/if}
 
+	{#if !team}
 	<div class="field">
 		<span class="label" id="photos-l">{t('post.photos')}</span>
 		<label class="drop" class:bad={errors.photos} class:has={thumbs.length > 0}>
@@ -99,13 +103,24 @@
 		{#if tooBig}<span class="err" role="alert">{t('upload.too_big')}</span>{/if}
 	</div>
 
+	{:else}
+		<div class="field">
+			<label for="team_size">{t('post.team_size')}</label>
+			<select id="team_size" name="team_size" value={v('team_size', '3')} aria-invalid={Boolean(errors.team_size)}>
+				{#each [2, 3, 4] as n (n)}<option value={String(n)}>{t('common.people_n', { n })}</option>{/each}
+			</select>
+			{#if errors.team_size}<span class="err">{err('team_size')}</span>{/if}
+		</div>
+	{/if}
+
 	<div class="field">
-		<label for="rent_share">{t('post.rent')}</label>
+		<label for="rent_share">{team ? t('post.budget_each') : t('post.rent')}</label>
 		<div class="suffix">
 			<input id="rent_share" name="rent_share" type="text" inputmode="numeric" autocomplete="off" defaultValue={v('rent_share')} aria-invalid={Boolean(errors.rent_share)} />
 			<span>{t('post.tl_month')}</span>
 		</div>
 		{#if errors.rent_share}<span class="err">{err('rent_share')}</span>{/if}
+		{#if !team}
 		<div class="seg" role="radiogroup" aria-label={t('post.bills')}>
 			<label class="choice"><input type="radio" name="bills_mode" value="included" bind:group={bills} />{t('post.bills_in')}</label>
 			<label class="choice"><input type="radio" name="bills_mode" value="extra" bind:group={bills} />{t('post.bills_out')}</label>
@@ -115,6 +130,7 @@
 				<input id="bills_est" name="bills_est" type="text" inputmode="numeric" autocomplete="off" defaultValue={v('bills_est')} aria-label={t('post.bills_est')} placeholder={t('post.bills_est_short')} aria-invalid={Boolean(errors.bills_est)} />
 				<span>{t('post.tl_month')}</span>
 			</div>
+		{/if}
 		{/if}
 	</div>
 
@@ -131,6 +147,7 @@
 		{/if}
 	</div>
 
+	{#if !team}
 	<div class="field">
 		<label for="exact_address">{t('post.address_main')} <span class="muted">({t('common.optional')})</span></label>
 		<input id="exact_address" name="exact_address" type="text" autocomplete="street-address" defaultValue={v('exact_address')} />
@@ -150,8 +167,10 @@
 		{#if errors.ikamet}<span class="err">{err('ikamet')}</span>{/if}
 	</fieldset>
 
+	{/if}
+
 	<div class="field">
-		<label for="move_in">{t('post.move_in')}</label>
+		<label for="move_in">{team ? t('post.move_in_team') : t('post.move_in')}</label>
 		<input id="move_in" name="move_in" type="date" min={editing ? undefined : today} defaultValue={v('move_in')} aria-invalid={Boolean(errors.move_in)} />
 		{#if errors.move_in}<span class="err">{err('move_in')}</span>{/if}
 	</div>
@@ -160,6 +179,14 @@
 		<span>{t('post.women_only')}<small>{t('post.women_only_sub')}</small></span>
 		<input type="checkbox" name="women_only" value="1" checked={v('women_only') === '1'} />
 	</label>
+
+	{#if team && !editing}
+		<div class="field">
+			<label for="note">{t('post.note_team')} <span class="muted">({t('common.optional')})</span></label>
+			<textarea id="note" name="note" maxlength="400" defaultValue={v('note')} aria-invalid={Boolean(errors.note)}></textarea>
+			{#if errors.note}<span class="err">{err('note')}</span>{/if}
+		</div>
+	{/if}
 
 	{#if editing}
 		<details class="more" open={Boolean(errors.university || errors.commute_min || errors.deposit || errors.min_stay_months || errors.note)}>
@@ -210,11 +237,11 @@
 		</details>
 	{/if}
 
-	<p class="confirm">{t('post.confirm')}</p>
+	<p class="confirm">{team ? t('post.confirm_team') : t('post.confirm')}</p>
 
 	<div class="bar">
 		<div class="wrap">
-			<button class="btn primary block" disabled={busy || resizing} data-testid="submit-post">{editing ? t('common.save') : t('post.submit_room')}</button>
+			<button class="btn primary block" disabled={busy || resizing} data-testid="submit-post">{editing ? t('common.save') : team ? t('post.submit_team') : t('post.submit_room')}</button>
 		</div>
 	</div>
 </form>

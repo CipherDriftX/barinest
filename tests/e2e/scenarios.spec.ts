@@ -497,3 +497,52 @@ test('Alerts: a seeker turns on an email alert from the rooms list and hears abo
 	await expect(seeker.getByTestId('saved-alert')).toHaveCount(0);
 	await Promise.all([sctx.close(), hctx.close()]);
 });
+
+test('Team-up: a student starts a team with no photos, another asks to join, they match', async ({ browser }) => {
+	const actx = await browser.newContext();
+	const arman = await actx.newPage();
+	await googleSignup(arman, { sub: '801', name: 'Arman', gender: 'Man' }, '/?kind=team');
+	await expect(arman.getByRole('heading', { name: 'No team-ups yet' })).toBeVisible();
+	await arman.getByTestId('start-team').tap();
+	await expect(arman.getByRole('heading', { name: 'Start a team-up' })).toBeVisible();
+	// A team has no flat yet: no photos, no ikamet question.
+	await expect(arman.locator('input[name=photos]')).toHaveCount(0);
+	await expect(arman.locator('input[name=ikamet]')).toHaveCount(0);
+	await arman.selectOption('#team_size', '3');
+	await arman.fill('#rent_share', '14000');
+	await arman.selectOption('#district', 'Kadıköy');
+	await arman.fill('#move_in', '2027-03-01');
+	await arman.fill('#note', 'Two of us study at Marmara. Quiet, non-smokers.');
+	await arman.getByTestId('submit-post').tap();
+	await arman.waitForURL(/\/p\/[a-z0-9]{6}\?new=1/, { timeout: 60_000 });
+	const id = arman.url().match(/\/p\/([a-z0-9]{6})/)![1];
+	await expect(arman.getByRole('heading', { name: 'Your team-up is live' })).toBeVisible();
+	await expect(arman.getByTestId('post-text')).toContainText('Team-up: 3 people want to rent a flat in Kadıköy');
+	expect(sql("SELECT kind, team_size, ikamet, status FROM listings WHERE id = ?", id)[0]).toEqual({ kind: 'team', team_size: 3, ikamet: null, status: 'active' });
+
+	// The team tab lists it; the rooms tab doesn't.
+	const dctx = await browser.newContext();
+	const deniz = await dctx.newPage();
+	await deniz.goto('/');
+	await expect(deniz.locator(`a[href="/r/${id}"]`)).toHaveCount(0);
+	await deniz.getByTestId('tab-teams').click();
+	await deniz.waitForURL(/\?kind=team/);
+	await expect(deniz.getByText('1 team-up')).toBeVisible();
+	await deniz.locator(`a[href="/r/${id}"]`).click();
+	await expect(deniz.getByRole('heading', { name: '3 people want to rent in Kadıköy' })).toBeVisible();
+	await expect(deniz.getByText('How renting together works')).toBeVisible();
+	await expect(deniz.getByText('Budget each / month')).toBeVisible();
+	await expect(deniz.getByTestId('request')).toHaveText('Ask to join this team');
+	await googleSignup(deniz, { sub: '802', name: 'Deniz', gender: 'Man' }, `/r/${id}/request`);
+	await expect(deniz.locator('#intro')).toHaveValue(/join your team/);
+	await deniz.getByTestId('send-request').tap();
+	await expect(deniz.getByRole('heading', { name: 'Request sent' })).toBeVisible();
+
+	await arman.goto('/requests');
+	await expect(arman.getByText('Team-up in Kadıköy').first()).toBeVisible();
+	await arman.getByRole('button', { name: 'Accept' }).first().tap();
+	await arman.waitForURL(/\/match\//);
+	await expect(arman.getByText('deniz@gmail.com')).toBeVisible();
+	await expect(arman.getByText('Rent together with everyone on the lease.')).toBeVisible();
+	await Promise.all([actx.close(), dctx.close()]);
+});

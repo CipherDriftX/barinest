@@ -67,8 +67,8 @@ Navigation for signed-in users: a bottom bar with 4 tabs: **Find**, **Post**, **
 ### P5. Team-up
 
 - **Job**: let 2 or 3 people with no flat find each other and rent together.
-- **Create**: team size wanted (2 or 3), budget per person, areas, move-in date, women-only or mixed, house facts, the current members.
-- **Join**: browse teams, request to join. Same mutual opt-in as rooms.
+- **Create**: `/post?kind=team` (the "Start a team-up" button on the Team-ups tab). Team size when complete (2 to 4), budget per person, one area, move-in date, women-only or mixed, a short note about the team. No photos, no ikamet question. Editing adds the current members.
+- **Join**: the Team-ups tab on home (`/?kind=team`), the team page `/r/[id]` with "Ask to join this team". Same request, accept and match flow as rooms.
 - **Must show**: a short "how renting together works" guide: everyone on the lease, which documents, how to split the deposit.
 - **Don't add**: group chat (WhatsApp group is the handoff).
 

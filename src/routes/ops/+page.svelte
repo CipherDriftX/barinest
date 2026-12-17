@@ -3,7 +3,7 @@
 	import CopyButton from '#lib/components/CopyButton.svelte';
 	import ClaimLink from '#lib/components/ClaimLink.svelte';
 	import Icon from '#lib/components/Icon.svelte';
-	import { t, ago, money, date } from '#lib/t.ts';
+	import { t, ago, money, date, placeTitle } from '#lib/t.ts';
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
 	let { data, form }: PageProps = $props();
@@ -33,7 +33,7 @@
 		{:else}
 			{#each data.queue as l (l.id)}
 				<section class="card stack">
-					<h2><a href="/r/{l.id}">{l.kind === 'room' ? t('listing.room_in', { district: l.district }) : t('kind.team')}</a> <span class="muted small">{ago(l.created_at)}</span></h2>
+					<h2><a href="/r/{l.id}">{placeTitle(l)}</a> <span class="muted small">{ago(l.created_at)}</span></h2>
 					<div class="grid">
 						{#each l.targets as tg (tg.id)}
 							<div class="tg" class:done={tg.posted_at}>
@@ -60,7 +60,7 @@
 		{/if}
 		{#each data.claims as c (c.id)}
 			<section class="card stack" data-testid="pending-claim">
-				<h2>{c.kind === 'room' ? t('listing.room_in', { district: c.district }) : t('kind.team')} <span class="muted small">{money(c.rent_share)} TL · {ago(c.created_at)}</span></h2>
+				<h2>{placeTitle(c)} <span class="muted small">{money(c.rent_share)} TL · {ago(c.created_at)}</span></h2>
 				<p class="muted small">{c.expired ? t('ops.claim_expired') : t('ops.claim_until', { date: date(c.claim_expires) })}</p>
 				{#if form?.renewed?.id === c.id}
 					<ClaimLink url={form.renewed.url} />

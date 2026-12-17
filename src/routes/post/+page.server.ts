@@ -15,6 +15,9 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	return {
 		// The team posts a room for its owner from /post?for=owner (claims.ts).
 		forOwner: forOwner(locals, url),
+		// A team-up (/post?kind=team) is a group of students looking for a whole flat: no photos, no ikamet.
+		// The claim flow is written for rooms, so a room is what the team posts for an owner.
+		kind: url.searchParams.get('kind') === 'team' && !forOwner(locals, url) ? ('team' as const) : ('room' as const),
 		claimDays: CLAIM_DAYS,
 		districts: DISTRICTS.map((d) => ({ name: d.name, closed: Boolean(d.closed) })),
 		universities: UNIVERSITIES.map((u) => u.name)
@@ -25,7 +28,9 @@ export const actions: Actions = {
 	default: async ({ locals, request, url }) => {
 		const me = locals.user;
 		if (!me) redirect(303, '/login?next=/post');
-		const r = readPost(await request.formData(), { requirePhotos: true });
+		const fd = await request.formData();
+		if (forOwner(locals, url)) fd.set('kind', 'room');
+		const r = readPost(fd, { requirePhotos: true });
 		if (!r.ok) return fail(400, { errors: r.errors, closedWarn: r.closedWarn, values: r.values });
 		let prepared;
 		try {

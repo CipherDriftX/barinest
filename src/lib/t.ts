@@ -17,3 +17,7 @@ export function date(iso: string, opts?: Intl.DateTimeFormatOptions): string {
 export function ago(iso: string): string {
 	return fmtAgo(iso, translator(lang()));
 }
+// "Room in Kadıköy" or "Team-up in Kadıköy": the short name of a listing in lists and inboxes.
+export function placeTitle(l: { kind?: string | null; district: string }): string {
+	return t(l.kind === 'team' ? 'listing.team_title' : 'listing.room_in', { district: l.district });
+}
