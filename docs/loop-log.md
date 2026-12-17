@@ -56,3 +56,25 @@ Next: launch blockers only Aryan can clear.
 5. Open questions 1 to 4 in PLAN.md.
 
 Then the real-user check (D9).
+
+## 2026-12-17 iteration 2 (Google sign-in)
+
+Measured the same way as iteration 1, on the run of 2026-12-17: 13 e2e scenarios and 39 unit tests pass.
+
+| D | Pass line | Now | Status |
+|---|---|---|---|
+| D1 | 6 taps, 90 s | Not measured on the real path. The test still signs up by phone (6 taps, about 31 s, estimate), which production no longer offers. With Google: 5 taps on our pages (Request, Continue with Google, gender, Continue, Send request) plus the taps on Google's own page, which nobody has counted | **red: needs one timed run with the real Google keys** |
+| D2 | 2 min | 13 taps, 31 typed characters, about 53 s (estimate), signed in by phone in the test | green for the post form (estimate); sign-in as in D1 |
+| D3 | under 2 s on slow 4G | FCP 432 ms, LCP 1,096 ms, local server | green on the local server; not measured on Vercel |
+| D4 | no dead ends | home, old Find links, missing listing and ikamet guide have a next action; every failed Google sign-in ends on `/login` with a message | green, but `/login` on the live site is a wait until the keys exist |
+| D5 | no number before accept, report in 2 taps, women-only on the server | as before, and the same for the email of a Google account | green |
+| D6 | 100% of rooms answer ikamet, filter works | unchanged | green |
+| D7 | checked by a native Turkish speaker | every key in both languages; `docs/strings-en-tr.md` regenerated with the new texts | **red: native speaker check not done** |
+| D8 | zero fake records, every badge names its check | the example rooms lost their invented times, request counts and verified marks; Google accounts show "Google account", never "Phone verified" | green |
+| D9 | 10 real listings, 5 real matches in 2 weeks | 0 of 10, 0 of 5 | **red: nobody can sign in until the Google keys are on Vercel** |
+
+Changed: PRs #96 (Google sign-in), #98 (example rooms), #100 (texts that promised WhatsApp messages), #102 (repo name).
+Cut: the phone form in production. It comes back once there are users.
+Learned: this SvelteKit version refuses `redirect()` to another site unless that site is allowed by name. Google's rules for "Testing" and "In production" are in `docs/google-signin.md`.
+Open: nobody is told about a new request or an answer until they open the site, because there is no email sender.
+Next: Aryan adds the Google keys (`docs/google-signin.md`, Setup), then one timed sign-in on a real phone for D1.
