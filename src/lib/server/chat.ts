@@ -136,7 +136,7 @@ export type Row = {
 	first_name: string;
 	last: { mine: boolean; kind: Message['kind']; body: string; at: string };
 	unread: boolean;
-	declined: boolean;
+	matched: boolean; // both shared their number
 };
 
 const VISIBLE = `u.banned_at IS NULL AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker = c.user_id AND b.blocked = o.user_id) OR (b.blocker = o.user_id AND b.blocked = c.user_id))`;
@@ -159,7 +159,7 @@ export async function chats(me: User): Promise<Row[]> {
 		first_name: r.first_name as string,
 		last: { mine: r.sender === me.id, kind: r.m_kind as Message['kind'], body: (r.body as string).slice(0, 120), at: r.created_at as string },
 		unread: Boolean(r.unread),
-		declined: r.status === 'declined'
+		matched: r.status === 'accepted'
 	}));
 }
 
@@ -231,6 +231,10 @@ export async function takeBackNumber(me: User, id: string): Promise<boolean> {
 		["DELETE FROM messages WHERE request_id = ? AND sender = ? AND kind = 'number' AND EXISTS (SELECT 1 FROM chat_members WHERE request_id = ? AND user_id = ? AND whatsapp IS NULL)", id, me.id, id, me.id]
 	]);
 	return upd.changes > 0;
+}
+
+export function waLink(phone: string, text: string): string {
+	return `https://wa.me/${phone.replace('+', '')}?text=${encodeURIComponent(text)}`;
 }
 
 // The number to put in the field: the one they last shared, or the one they signed in with.

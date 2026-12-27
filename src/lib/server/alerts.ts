@@ -82,12 +82,14 @@ export async function alertNewListing(l: Listing, origin: string): Promise<numbe
 export async function nudgeHosts(origin: string): Promise<number> {
 	const rows = await all(`SELECT r.id, u.phone, u.email, u.lang, su.first_name FROM requests r JOIN listings l ON l.id = r.listing_id
 			 JOIN users u ON u.id = l.user_id JOIN users su ON su.id = r.from_user
-			 WHERE r.status IN ('sent','seen') AND r.nudged_at IS NULL AND r.created_at < datetime('now','-48 hours')`) as (Reachable & { id: string; lang: string; first_name: string })[];
+			 WHERE r.status IN ('sent','seen') AND r.nudged_at IS NULL AND r.created_at < datetime('now','-48 hours') AND l.status = 'active' AND su.banned_at IS NULL
+			 AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.request_id = r.id AND m.sender = l.user_id)
+			 AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker = l.user_id AND b.blocked = r.from_user) OR (b.blocker = r.from_user AND b.blocked = l.user_id))`) as (Reachable & { id: string; lang: string; first_name: string })[];
 	let nudged = 0;
 	for (const r of rows) {
 		if (!reach(r)) continue;
 		const tr = r.lang === 'tr';
-		const text = tr ? `${r.first_name} 2 gündür cevabını bekliyor. Tek dokunuşla cevap ver: ${origin}/requests` : `${r.first_name} has waited 2 days for your answer. Answer in one tap: ${origin}/requests`;
+		const text = tr ? `${r.first_name} 2 gündür cevabını bekliyor. Cevap ver: ${origin}/messages/${r.id}` : `${r.first_name} has waited 2 days for your answer. Answer here: ${origin}/messages/${r.id}`;
 		// Claim the nudge before sending, so two runs at once can't send it twice.
 		if (!(await run("UPDATE requests SET nudged_at = datetime('now') WHERE id = ? AND nudged_at IS NULL", r.id)).changes) continue;
 		if (await tell(r, 'nudge', text, tr ? `${r.first_name} cevabını bekliyor` : `${r.first_name} is waiting for your answer`)) nudged++;

@@ -12,9 +12,9 @@
 		<h1>{t('listing.removed_h')}</h1>
 		<p class="muted">{t('error.listing_body')}</p>
 		<a class="btn primary block" href="/">{t('room.other_rooms')}</a>
-	{:else if page.status === 404 && what === 'match'}
-		<h1>{t('match.not_found')}</h1>
-		<a class="btn primary block" href="/requests">{t('requests.h1')}</a>
+	{:else if page.status === 404 && (what === 'match' || what === 'chat')}
+		<h1>{t(what === 'chat' ? 'chat.not_found' : 'match.not_found')}</h1>
+		<a class="btn primary block" href="/messages">{t('chat.h1')}</a>
 	{:else if page.status === 403}
 		<h1>{t('ops.forbidden')}</h1>
 		<a class="btn primary block" href="/">{t('room.other_rooms')}</a>

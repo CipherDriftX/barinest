@@ -1,23 +1,17 @@
 import type { Actions, PageServerLoad } from './$types';
 import { fail } from '@sveltejs/kit';
-import { report, REPORT_REASONS, matchFor } from '#lib/server/requests.ts';
+import { report, REPORT_REASONS } from '#lib/server/requests.ts';
+import { chatCopy } from '#lib/server/chat.ts';
 import { getListing } from '#lib/server/listings.ts';
-import { one, run } from '#lib/server/db.ts';
+import { run } from '#lib/server/db.ts';
 
-async function target(url: URL, user: App.Locals['user']): Promise<{ listingId?: string; userId?: string } | null> {
+async function target(url: URL, user: App.Locals['user']): Promise<{ listingId?: string; userId?: string; chat?: string } | null> {
 	const l = url.searchParams.get('l');
 	const listing = l ? await getListing(l) : undefined;
 	if (listing) return { listingId: listing.id, userId: listing.user_id };
-	const r = url.searchParams.get('r');
-	if (r && user) {
-		const row = await one('SELECT r.from_user, r.listing_id FROM requests r JOIN listings l ON l.id = r.listing_id WHERE r.id = ? AND l.user_id = ?', r, user.id) as { from_user: string; listing_id: string } | undefined;
-		if (row) return { listingId: row.listing_id, userId: row.from_user };
-	}
-	const m = url.searchParams.get('m');
-	if (m && user) {
-		const match = await matchFor(user, m);
-		if (match) return { listingId: match.listing.id, userId: match.iAmHost ? match.request.from_user : match.listing.user_id };
-	}
+	const c = url.searchParams.get('c');
+	const copy = c && user ? await chatCopy(user, c) : null;
+	if (copy) return { listingId: copy.listingId, userId: copy.userId, chat: copy.text };
 	return null;
 }
 

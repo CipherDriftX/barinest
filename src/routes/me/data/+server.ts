@@ -16,8 +16,11 @@ export const GET: RequestHandler = async ({ locals }) => {
 		account,
 		profile: await one('SELECT * FROM profiles WHERE user_id = ?', me.id) ?? null,
 		listings: await q('SELECT * FROM listings WHERE user_id = ?', me.id),
-		requests_sent: await q('SELECT r.id, r.listing_id, r.intro, r.status, r.created_at FROM requests r WHERE r.from_user = ?', me.id),
-		requests_received: await q('SELECT r.id, r.listing_id, u.first_name AS from_first_name, r.intro, r.status, r.created_at FROM requests r JOIN listings l ON l.id = r.listing_id JOIN users u ON u.id = r.from_user WHERE l.user_id = ?', me.id),
+		// Every chat this person is in, with the other side by first name only.
+		chats: await q(`SELECT c.request_id AS chat, r.listing_id, r.status, c.whatsapp AS my_shared_whatsapp, u.first_name AS with_first_name FROM chat_members c
+			JOIN chat_members o ON o.request_id = c.request_id AND o.user_id != c.user_id JOIN users u ON u.id = o.user_id JOIN requests r ON r.id = c.request_id WHERE c.user_id = ?`, me.id),
+		messages: await q(`SELECT m.request_id AS chat, CASE WHEN m.sender = c.user_id THEN 'me' ELSE 'them' END AS from_who, m.kind, m.body, m.created_at FROM chat_members c
+			JOIN messages m ON m.request_id = c.request_id WHERE c.user_id = ? ORDER BY m.id`, me.id),
 		alerts: await q('SELECT id, query, channel, created_at FROM saved_searches WHERE user_id = ?', me.id),
 		found: await q('SELECT id, listing_id, elsewhere, lease_end, created_at FROM found_events WHERE user_id = ?', me.id)
 	};

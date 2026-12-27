@@ -1,6 +1,6 @@
 # BARINEST
 
-Rooms and flatmates for students in Istanbul. Every room says whether you can register your ikamet there, and phone numbers stay hidden until both people accept. See `PLAN.md` for the goal and the Definition of Done, `docs/loop-log.md` for where it stands, and `docs/pages.md` for every page.
+Rooms and flatmates for students in Istanbul. Every room says whether you can register your ikamet there, people chat on the site, and phone numbers stay hidden until both share theirs. See `PLAN.md` for the goal and the Definition of Done, `docs/loop-log.md` for where it stands, and `docs/pages.md` for every page.
 
 ## Run it
 
@@ -42,7 +42,7 @@ Without `TURSO_DATABASE_URL`, the database is a file in `DATA_DIR`, which then n
 
 ## Layout
 
-- `src/lib/server/`: database and migrations, Google sign-in and sessions, listings, requests and the safety rules, alerts, photos, operator queries
+- `src/lib/server/`: database and migrations, Google sign-in and sessions, listings, who may write to whom (`requests.ts`), the chat (`chat.ts`), alerts, photos, operator queries
 - `src/lib/i18n/`: every string in English and Turkish
 - `src/routes/`: one folder per page (P0 is `r/[id]`, P17 is `ops`)
 - `tests/unit/`, `tests/e2e/`: unit tests and the scenario tests

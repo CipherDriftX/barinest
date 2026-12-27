@@ -33,6 +33,28 @@ export function date(iso: string, lang: Lang, opts: Intl.DateTimeFormatOptions =
 	return new Intl.DateTimeFormat(LOCALE[lang], sameYear ? opts : { ...opts, year: 'numeric' }).format(d);
 }
 
+// Chat times, always on Istanbul's clock: the server renders in UTC, and both must agree.
+const TZ = 'Europe/Istanbul';
+const utc = (iso: string) => new Date(iso.replace(' ', 'T') + (iso.endsWith('Z') ? '' : 'Z'));
+const dayOf = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d);
+
+export function clock(iso: string, lang: Lang): string {
+	return new Intl.DateTimeFormat(LOCALE[lang], { hour: '2-digit', minute: '2-digit', timeZone: TZ }).format(utc(iso));
+}
+
+export function day(iso: string, lang: Lang, now = new Date()): string {
+	const d = utc(iso);
+	if (dayOf(d) === dayOf(now)) return translator(lang)('chat.today');
+	if (dayOf(d) === dayOf(new Date(now.getTime() - 86_400_000))) return translator(lang)('chat.yesterday');
+	const year = dayOf(d).slice(0, 4) === dayOf(now).slice(0, 4) ? undefined : ('numeric' as const);
+	return new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'short', year, timeZone: TZ }).format(d);
+}
+
+// In the chat list: the time for today, the day before that.
+export function when(iso: string, lang: Lang, now = new Date()): string {
+	return dayOf(utc(iso)) === dayOf(now) ? clock(iso, lang) : day(iso, lang, now);
+}
+
 export function ago(iso: string, t: T, now = Date.now()): string {
 	const then = Date.parse(iso.includes('T') || iso.endsWith('Z') ? iso : iso.replace(' ', 'T') + 'Z');
 	const mins = Math.floor((now - then) / 60000);

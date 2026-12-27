@@ -189,7 +189,8 @@ test.describe.serial('Definition of Done', () => {
 		await page.waitForURL(new RegExp(`/r/${listingId}/request`));
 		await expect(page.locator('#intro')).toHaveValue(/Hi Ali, I’m Sara/);
 		await taps.tap(page, page.getByTestId('send-request'));
-		await expect(page.getByRole('heading', { name: 'Request sent' })).toBeVisible({ timeout: 30_000 });
+		await page.waitForURL(/\/messages\//, { timeout: 30_000 });
+		await expect(page.getByTestId('message')).toContainText('Hi Ali, I’m Sara');
 		const machine = (Date.now() - t0) / 1000;
 		const chars = 13 + 4 + 6;
 		const human = taps.n * KLM.tap + chars * KLM.char + 3 * KLM.think + KLM.code;
@@ -198,7 +199,7 @@ test.describe.serial('Definition of Done', () => {
 		expect(human + machine).toBeLessThan(90);
 	});
 
-	test('safety: no number before accept, men refused on women-only, report in 2 taps (D5)', async ({ browser }) => {
+	test('safety: no number before both share theirs, men refused on women-only, report in 2 taps (D5)', async ({ browser }) => {
 		// Leila posts a women-only room through the server (fast path; the UI path is covered by Ali).
 		const lctx = await browser.newContext();
 		const leila = await lctx.newPage();
@@ -219,28 +220,36 @@ test.describe.serial('Definition of Done', () => {
 		expect(await forged.text()).toContain('women_only');
 		expect(sql<{ n: number }>('SELECT COUNT(*) AS n FROM requests WHERE listing_id = ?', leilaListing)[0].n).toBe(0);
 
-		// A woman requests; no phone number anywhere in her pages before accept.
+		// A woman writes; no phone number anywhere in her pages before both share theirs.
 		const sctx = await browser.newContext();
 		const sara2 = await sctx.newPage();
 		const s2phone = phoneNo();
 		await sara2.goto(`/login?next=/r/${leilaListing}/request`);
 		await signup(sara2, { phone: s2phone, name: 'Nazanin', gender: 'f' });
 		await sara2.getByTestId('send-request').tap();
-		await expect(sara2.getByRole('heading', { name: 'Request sent' })).toBeVisible();
-		for (const path of [`/r/${leilaListing}`, '/requests?tab=sent']) {
+		await sara2.waitForURL(/\/messages\//);
+		const chatPath = new URL(sara2.url()).pathname;
+		await sara2.locator('details.wa summary').tap();
+		await expect(sara2.locator('#number')).toHaveValue(s2phone); // signed in by phone: filled in for her
+		await sara2.getByTestId('share-number').tap();
+		await expect(sara2.getByText('It stays hidden until Leila shares theirs.')).toBeVisible();
+		for (const path of [`/r/${leilaListing}`, '/messages', chatPath]) {
 			const html = await (await sara2.request.get(path)).text();
 			expect(html).not.toContain(leilaPhone.slice(1));
 			expect(html).not.toContain(leilaPhone.slice(3));
 		}
-		// Leila accepts; both get the WhatsApp handoff.
-		await leila.goto('/requests');
-		await leila.getByRole('button', { name: 'Accept' }).first().tap();
-		await leila.waitForURL(/\/match\//);
+		// Leila sees the ask, not the number. She shares hers, and both get the WhatsApp button.
+		await leila.goto('/messages');
+		await leila.getByTestId('chat-row').first().tap();
+		await expect(leila.getByTestId('wa-asks')).toContainText('Nazanin wants to continue on WhatsApp');
+		expect(await leila.content()).not.toContain(s2phone.slice(3));
+		await leila.getByTestId('share-number').tap();
 		await expect(leila.getByTestId('whatsapp')).toHaveAttribute('href', new RegExp(`wa\\.me/${s2phone.slice(1)}`));
+		await leila.getByRole('link', { name: 'Address and checklist' }).tap();
+		await leila.waitForURL(/\/match\//);
 		await expect(leila.getByText('Never pay a kapora')).toBeVisible();
-		await sara2.goto('/requests?tab=sent');
-		await sara2.locator('a[href^="/match/"]').first().tap();
-		await expect(sara2.getByTestId('whatsapp')).toHaveAttribute('href', new RegExp(`wa\\.me/${leilaPhone.slice(1)}`));
+		// Nazanin's open page hears about it by itself.
+		await expect(sara2.getByTestId('whatsapp')).toHaveAttribute('href', new RegExp(`wa\\.me/${leilaPhone.slice(1)}`), { timeout: 15_000 });
 
 		// Report from a listing in 2 taps, without signing in.
 		const actx = await browser.newContext();
@@ -252,7 +261,7 @@ test.describe.serial('Definition of Done', () => {
 		await taps.tap(anon, anon.getByRole('button', { name: 'Asks for money before a viewing' }));
 		await expect(anon.getByRole('heading', { name: 'Report sent' })).toBeVisible();
 		expect(sql<{ n: number }>('SELECT COUNT(*) AS n FROM reports')[0].n).toBe(before + 1);
-		save('D5_safety', { women_only_refused_ui: true, women_only_refused_forged_post: true, phone_hidden_before_accept: true, phone_shared_after_accept: true, report_taps: taps.n });
+		save('D5_safety', { women_only_refused_ui: true, women_only_refused_forged_post: true, phone_hidden_before_both_share: true, phone_shown_after_both_share: true, report_taps: taps.n });
 		expect(taps.n).toBeLessThanOrEqual(2);
 		await Promise.all([lctx.close(), mctx.close(), sctx.close(), actx.close()]);
 	});
@@ -275,22 +284,26 @@ test.describe.serial('Definition of Done', () => {
 		expect(sql<{ first_name: string }>('SELECT first_name FROM users WHERE phone = ?', phone)[0].first_name).toBe('Shirin');
 	});
 
-	test('a host can report and block a requester from the inbox card (D5)', async ({ page }) => {
-		await login(page, ali.phone, '/requests');
-		const card = page.locator('li.req', { hasText: 'Sara' });
-		await expect(card).toBeVisible();
+	test('a host can report and block someone from the chat; the report carries a copy (D5)', async ({ page }) => {
+		await login(page, ali.phone, '/messages');
+		await page.getByTestId('chat-row').filter({ hasText: 'Sara' }).tap();
+		await page.waitForURL(/\/messages\//);
+		const chatUrl = page.url();
 		const taps = new Taps();
-		await taps.tap(page, card.getByRole('link', { name: 'Report Sara' }));
+		await taps.tap(page, page.getByRole('link', { name: 'Report Sara' }));
 		await taps.tap(page, page.getByRole('button', { name: 'Harassment or unwanted messages' }));
 		await expect(page.getByRole('heading', { name: 'Report sent' })).toBeVisible();
 		const sara = sql<{ id: string }>("SELECT id FROM users WHERE first_name = 'Sara'")[0].id;
-		expect(sql<{ n: number }>("SELECT COUNT(*) AS n FROM reports WHERE user_id = ? AND reason = 'harassment'", sara)[0].n).toBe(1);
-		await page.goto('/requests');
-		const card2 = page.locator('li.req', { hasText: 'Sara' });
-		await card2.locator('summary').click();
-		await card2.getByRole('button', { name: 'Block Sara' }).click();
-		await expect(page.locator('li.req', { hasText: 'Sara' })).toHaveCount(0);
-		save('D5_inbox', { report_taps_from_card: taps.n, block_hides_card: true });
+		const rep = sql<{ chat: string }>("SELECT chat FROM reports WHERE user_id = ? AND reason = 'harassment'", sara);
+		expect(rep).toHaveLength(1);
+		expect(rep[0].chat).toContain('Sara: Hi Ali, I’m Sara');
+		await page.goto(chatUrl);
+		await page.locator('.menu summary').tap();
+		await page.getByRole('button', { name: 'Block Sara' }).tap();
+		await page.waitForURL(/\/messages$/);
+		await expect(page.getByTestId('chat-row')).toHaveCount(0);
+		expect((await page.request.get(chatUrl)).status()).toBe(404);
+		save('D5_chat', { report_taps_from_chat: taps.n, block_hides_chat: true });
 	});
 
 	test('operator: queue shows tracked group links; found-it closes the room (P17, P16)', async ({ browser }) => {
@@ -345,16 +358,16 @@ async function googleSignup(page: Page, who: { sub: string; name: string; gender
 	await page.context().addCookies([{ name: 'g_pending', value: token, url: 'http://localhost:4173' }]);
 	await page.goto('/welcome?next=' + encodeURIComponent(next));
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Welcome, ${who.name}`);
-	await page.getByText(who.gender, { exact: true }).tap();
-	await page.getByRole('button', { name: 'Continue' }).tap();
+	await page.getByText(who.gender, { exact: true }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
 	await page.waitForURL('**' + next);
 }
 
-test('Google: one button, one question, an honest badge, news by email, and the other email only after a match', async ({ browser }) => {
+test('Google: one button, one question, an honest badge, and a chat that ends on WhatsApp', async ({ browser }) => {
 	const ctx = await browser.newContext();
 	const page = await ctx.newPage();
-	await page.goto('/login?next=/requests');
-	await expect(page.getByText('Your email is only shared when you both say yes.')).toBeVisible();
+	await page.goto('/login?next=/messages');
+	await expect(page.getByText('Your email is never shown to other users.')).toBeVisible();
 	const href = (await page.getByRole('link', { name: 'Continue with Google' }).getAttribute('href'))!;
 	const toGoogle = new URL((await ctx.request.get(href, { maxRedirects: 0 })).headers().location);
 	expect(toGoogle.origin).toBe('https://accounts.google.com');
@@ -380,26 +393,67 @@ test('Google: one button, one question, an honest badge, news by email, and the 
 	const guest = await gctx.newPage();
 	await googleSignup(guest, { sub: '502', name: 'Kian', gender: 'Man' }, '/r/ggl234/request');
 	await guest.getByTestId('send-request').tap();
-	await expect(guest.getByRole('heading', { name: 'Request sent' })).toBeVisible();
-	await expect(guest.getByText('We’ll tell you when they answer.')).toBeVisible();
-	// The host hears about it at their own Google email; nothing names the guest's address.
+	await guest.waitForURL(/\/messages\//);
+	await expect(guest.getByText('We’ll tell you when Parisa answers.')).toBeVisible();
+	const chatPath = new URL(guest.url()).pathname;
+	// The host hears about it at their own Google email; nothing names the guest's address or words.
 	const mail = sql<{ channel: string; to_addr: string; body: string }>("SELECT channel, to_addr, body FROM outbox WHERE kind = 'new_request' ORDER BY id DESC LIMIT 1")[0];
 	expect([mail.channel, mail.to_addr]).toEqual(['email', 'parisa@gmail.com']);
-	expect(mail.body).toContain('/requests');
-	expect(mail.body).not.toContain('kian@');
+	expect(mail.body).toContain(chatPath);
+	expect(mail.body).not.toMatch(/kian@|move in/);
 	const before = await (await gctx.request.get('/r/ggl234')).text();
 	expect(before).toContain('Google account');
 	expect(before).not.toMatch(/google:|gmail|Phone verified/);
 
-	await page.goto('/requests');
+	// The host sees an unread mark, opens the chat and answers; both pages keep themselves up to date.
+	await page.goto('/messages');
+	await expect(page.locator('nav.tabs .badge')).toHaveText('1');
+	await expect(page.getByTestId('chat-row')).toContainText('New');
+	await page.getByTestId('chat-row').tap();
 	await expect(page.getByText('Google account')).toBeVisible();
-	await page.getByRole('button', { name: 'Accept' }).first().tap();
-	await page.waitForURL(/\/match\//);
-	await expect(page.getByTestId('email')).toHaveAttribute('href', /^mailto:kian@gmail\.com\?subject=/);
-	await expect(page.getByText('kian@gmail.com')).toBeVisible();
-	expect(await page.content()).not.toContain('wa.me/google');
+	await page.locator('textarea[name=text]').fill('Hi Kian, when do you want to see it?');
+	await page.getByTestId('send').tap();
+	await expect(page.getByTestId('message')).toHaveCount(2);
+	await expect(page.locator('textarea[name=text]')).toHaveValue('');
+	await expect(guest.getByTestId('message').filter({ hasText: 'Hi Kian, when do you want to see it?' })).toBeVisible({ timeout: 15_000 });
+	await expect(page.getByText(/Seen/)).toBeVisible({ timeout: 15_000 });
+	// Persian digits are caught too, and the text stays in the field.
+	await guest.locator('textarea[name=text]').fill('شماره من ۰۹۱۲۱۱۱۲۲۳۳');
+	await guest.getByTestId('send').tap();
+	await expect(guest.getByRole('alert')).toContainText('Phone numbers stay hidden');
+	await expect(guest.locator('textarea[name=text]')).toHaveValue('شماره من ۰۹۱۲۱۱۱۲۲۳۳');
+	await guest.locator('textarea[name=text]').fill('Friday at 15:00? Rent 12.000 TL is fine.');
+	await guest.getByTestId('send').tap();
+	await expect(guest.getByTestId('message')).toHaveCount(3);
+
+	// WhatsApp: a wrong number is refused, an offer can be taken back, and numbers show only after both.
+	await guest.locator('details.wa summary').tap();
+	await guest.fill('#number', '12');
+	await guest.getByTestId('share-number').tap();
+	await expect(guest.getByRole('alert')).toContainText('Check the number');
+	await guest.fill('#number', '0912 111 22 33');
+	await guest.getByTestId('share-number').tap();
+	await guest.getByRole('button', { name: 'Take it back' }).tap();
+	await expect(guest.locator('details.wa summary')).toBeVisible();
+	await guest.locator('details.wa summary').tap();
+	await guest.fill('#number', '0912 111 22 33');
+	await guest.getByTestId('share-number').tap();
+	await expect(guest.getByRole('button', { name: 'Take it back' })).toBeVisible();
+	await expect(page.getByTestId('wa-asks')).toBeVisible({ timeout: 15_000 });
+	expect(await (await ctx.request.get(chatPath)).text()).not.toContain('9121112233');
+	await page.fill('#number', '0532 111 22 33');
+	await page.getByTestId('share-number').tap();
+	await expect(page.getByTestId('whatsapp')).toHaveAttribute('href', /^https:\/\/wa\.me\/989121112233\?text=/);
+	await expect(guest.getByTestId('whatsapp')).toHaveAttribute('href', /^https:\/\/wa\.me\/905321112233\?text=/, { timeout: 15_000 });
+	for (const p of [page, guest]) expect(await p.content()).not.toMatch(/gmail|google:\d/);
+	// A stranger gets nothing.
+	const xctx = await browser.newContext();
+	const x = await xctx.newPage();
+	await googleSignup(x, { sub: '503', name: 'Omid', gender: 'Man' }, '/me');
+	expect((await xctx.request.get(chatPath)).status()).toBe(404);
+	expect((await xctx.request.get(chatPath + '/pulse')).status()).toBe(404);
+	await xctx.close();
 	expect(sql<{ n: number }>("SELECT COUNT(*) AS n FROM outbox WHERE to_addr LIKE 'google:%'")[0].n).toBe(0);
-	expect(sql<{ channel: string }>("SELECT channel FROM outbox WHERE kind = 'accepted' AND to_addr = 'kian@gmail.com'")).toEqual([{ channel: 'email' }]);
 	await ctx.close();
 	await gctx.close();
 });
@@ -545,13 +599,30 @@ test('Team-up: a student starts a team with no photos, another asks to join, the
 	await googleSignup(deniz, { sub: '802', name: 'Deniz', gender: 'Man' }, `/r/${id}/request`);
 	await expect(deniz.locator('#intro')).toHaveValue(/join you and rent a flat together/);
 	await deniz.getByTestId('send-request').tap();
-	await expect(deniz.getByRole('heading', { name: 'Request sent' })).toBeVisible();
+	await deniz.waitForURL(/\/messages\//);
+	// Up to 3 messages before an answer, then the field makes way.
+	for (const m of ['I study at Marmara too.', 'Is February possible?']) {
+		await deniz.locator('textarea[name=text]').fill(m);
+		await deniz.getByTestId('send').tap();
+		await expect(deniz.getByTestId('message').filter({ hasText: m })).toBeVisible();
+		await expect(deniz.getByText('Sending')).toHaveCount(0);
+	}
+	await expect(deniz.getByText('You can write again when Arman answers.')).toBeVisible();
+	await expect(deniz.locator('textarea[name=text]')).toHaveCount(0);
 
-	await arman.goto('/requests');
+	await arman.goto('/messages');
 	await expect(arman.getByText('Roommates in Kadıköy').first()).toBeVisible();
-	await arman.getByRole('button', { name: 'Accept' }).first().tap();
-	await arman.waitForURL(/\/match\//);
-	await expect(arman.getByText('deniz@gmail.com')).toBeVisible();
+	await arman.getByTestId('chat-row').first().tap();
+	await arman.locator('details.wa summary').tap();
+	await arman.fill('#number', '0533 111 22 33');
+	await arman.getByTestId('share-number').tap();
+	await expect(deniz.getByTestId('wa-asks')).toBeVisible({ timeout: 15_000 });
+	await deniz.fill('#number', '0534 111 22 33');
+	await deniz.getByTestId('share-number').tap();
+	await deniz.getByRole('link', { name: 'Address and checklist' }).tap();
+	await deniz.waitForURL(/\/match\//);
+	await expect(deniz.getByTestId('whatsapp')).toHaveAttribute('href', /wa\.me\/905331112233/);
+	await arman.goto(new URL(deniz.url()).pathname);
 	await expect(arman.getByText('Rent together with everyone on the lease.')).toBeVisible();
 	// Editing a team-up keeps it a team-up, with no photo or ikamet question.
 	await arman.goto(`/p/${id}/edit`);
@@ -587,4 +658,52 @@ test('Privacy: one page in both languages, linked from login and the footer, no 
 	await page.goto('/');
 	await expect(page.locator('footer a[href="/privacy"]')).toBeVisible();
 	await ctx.close();
+});
+
+test('Chat on a desktop: list and chat side by side; the host’s no closes it; no JS needed to write', async ({ browser }) => {
+	const hctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false });
+	const host = await hctx.newPage();
+	await googleSignup(host, { sub: '901', name: 'Roya', gender: 'Woman' }, '/me');
+	const uid = sql<{ id: string }>("SELECT id FROM users WHERE google_sub = '901'")[0].id;
+	sql("INSERT INTO listings (id, kind, user_id, district, rent_share, move_in, ikamet) VALUES ('dsk234', 'room', ?, 'Şişli', 13000, '2027-02-15', 'lease')", uid);
+	await host.goto('/messages');
+	await expect(host.getByRole('link', { name: 'See my listing' })).toHaveAttribute('href', '/p/dsk234');
+
+	// A seeker whose browser runs no scripts can still write and answer.
+	const sctx = await browser.newContext({ javaScriptEnabled: false });
+	const seeker = await sctx.newPage();
+	await googleSignup(seeker, { sub: '902', name: 'Mina', gender: 'Woman' }, '/r/dsk234/request');
+	await seeker.getByTestId('send-request').tap();
+	await seeker.waitForURL(/\/messages\//);
+	await seeker.locator('textarea[name=text]').fill('call me 0532 111 22 33');
+	await seeker.getByTestId('send').tap();
+	await expect(seeker.getByRole('alert')).toContainText('Phone numbers stay hidden');
+	await expect(seeker.locator('textarea[name=text]')).toHaveValue('call me 0532 111 22 33');
+	await seeker.locator('textarea[name=text]').fill('Is it quiet at night?');
+	await seeker.getByTestId('send').tap();
+	await expect(seeker.getByTestId('message')).toHaveCount(2);
+
+	await host.goto('/messages');
+	await expect(host.getByText('Pick a chat to read it here.')).toBeVisible();
+	await host.getByTestId('chat-row').click();
+	await expect(host.getByTestId('message')).toHaveCount(2);
+	await expect(host.getByTestId('chat-row')).toBeVisible();
+	await expect(host.locator('footer')).toHaveCount(0);
+	// Enter sends, Shift+Enter makes a line.
+	await host.locator('textarea[name=text]').fill('Yes.');
+	await host.keyboard.press('Shift+Enter');
+	await host.keyboard.type('Very quiet.');
+	await host.keyboard.press('Enter');
+	await expect(host.getByTestId('message')).toHaveCount(3);
+	expect(sql<{ body: string }>("SELECT body FROM messages WHERE body LIKE 'Yes.%'")[0].body).toBe('Yes.\nVery quiet.');
+	await host.locator('.menu summary').click();
+	await host.getByRole('button', { name: 'Say no and close the chat' }).click();
+	await expect(host.getByText('You said no, so this chat is closed.')).toBeVisible();
+	await seeker.reload();
+	await expect(seeker.getByText('Roya said no this time.')).toBeVisible();
+	await expect(seeker.locator('textarea[name=text]')).toHaveCount(0);
+	// The old address still works.
+	await host.goto('/requests');
+	expect(new URL(host.url()).pathname).toBe('/messages');
+	await Promise.all([hctx.close(), sctx.close()]);
 });

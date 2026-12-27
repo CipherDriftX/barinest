@@ -6,7 +6,8 @@ import { openDb, useDb, one, all, run } from '../../src/lib/server/db.ts';
 import { startLogin, verifyLogin, deleteAccount, type User } from '../../src/lib/server/auth.ts';
 import { lastDevMessage } from '../../src/lib/server/notify.ts';
 import { parseListing, createListing, getListing, toPublic } from '../../src/lib/server/listings.ts';
-import { sendRequest, decide, matchFor, DAILY_LIMIT, block, outgoing } from '../../src/lib/server/requests.ts';
+import { sendRequest, matchFor, DAILY_LIMIT, block } from '../../src/lib/server/requests.ts';
+import { chats, decline, shareNumber } from '../../src/lib/server/chat.ts';
 import { housekeep } from '../../src/lib/server/housekeep.ts';
 
 process.env.NODE_ENV = 'test';
@@ -66,7 +67,7 @@ test(`daily request limit is ${DAILY_LIMIT}, enforced on the server`, async () =
 	assert.deepEqual(await sendRequest(seeker, ids[DAILY_LIMIT], INTRO, ORIGIN), { ok: false, error: 'limit' });
 });
 
-test('no phone number anywhere before mutual accept; both sides get it after', async () => {
+test('no phone number anywhere before both share theirs; both sides get it after', async () => {
 	const host = await signup('f', 'Leila');
 	const id = await room(host);
 	const pub = JSON.stringify(await toPublic((await getListing(id))!));
@@ -77,14 +78,16 @@ test('no phone number anywhere before mutual accept; both sides get it after', a
 	const r = await sendRequest(sara, id, INTRO, ORIGIN);
 	assert.ok(r.ok);
 	const reqId = (r as { id: string }).id;
-	assert.equal(await matchFor(sara, reqId), null, 'match visible before accept');
-	assert.equal(await matchFor(host, reqId), null, 'match visible to host before accept');
-	assert.ok(!JSON.stringify(await outgoing(sara)).includes(host.phone));
+	assert.equal(await matchFor(sara, reqId), null, 'match visible before the numbers');
+	assert.equal(await matchFor(host, reqId), null, 'match visible to host before the numbers');
+	assert.ok(!JSON.stringify(await chats(sara)).includes(host.phone));
 	const stranger = await signup('m');
-	assert.equal(await decide(stranger, reqId, true, null, ORIGIN), false, 'a stranger accepted');
-	assert.equal(await decide(host, reqId, true, null, ORIGIN), true);
-	assert.equal((await matchFor(sara, reqId))!.other.phone, host.phone);
-	assert.equal((await matchFor(host, reqId))!.other.phone, sara.phone);
+	assert.equal((await shareNumber(stranger, reqId, stranger.phone, ORIGIN)).ok, false, 'a stranger shared a number');
+	await shareNumber(host, reqId, host.phone, ORIGIN);
+	assert.equal(await matchFor(sara, reqId), null, 'match visible after one side');
+	await shareNumber(sara, reqId, sara.phone, ORIGIN);
+	assert.equal((await matchFor(sara, reqId))!.whatsapp, host.phone);
+	assert.equal((await matchFor(host, reqId))!.whatsapp, sara.phone);
 	assert.equal(await matchFor(stranger, reqId), null, 'a stranger sees the match');
 });
 
@@ -94,7 +97,8 @@ test('a block hides the match and stops new requests', async () => {
 	const b = await room(host);
 	const sara = await signup('f');
 	const r = await sendRequest(sara, a, INTRO, ORIGIN);
-	await decide(host, (r as { id: string }).id, true, null, ORIGIN);
+	for (const who of [host, sara]) await shareNumber(who, (r as { id: string }).id, who.phone, ORIGIN);
+	assert.ok(await matchFor(sara, (r as { id: string }).id));
 	await block(host, sara.id);
 	assert.equal(await matchFor(sara, (r as { id: string }).id), null);
 	assert.deepEqual(await sendRequest(sara, b, INTRO, ORIGIN), { ok: false, error: 'blocked' });
@@ -146,12 +150,12 @@ test('parallel code guesses still stop at 5 tries', async () => {
 	assert.equal(results.filter((r) => r.ok).length, 0);
 });
 
-test('a double tap on accept sends one answer', async () => {
+test('a double tap on “say no” sends one answer', async () => {
 	const host = await signup('f');
 	const id = await room(host);
 	const sara = await signup('f');
 	const r = (await sendRequest(sara, id, INTRO, ORIGIN)) as { id: string };
-	const both = await Promise.all([decide(host, r.id, true, null, ORIGIN), decide(host, r.id, true, null, ORIGIN)]);
+	const both = await Promise.all([decline(host, r.id, ORIGIN), decline(host, r.id, ORIGIN)]);
 	assert.deepEqual(both.sort(), [false, true]);
 });
 
