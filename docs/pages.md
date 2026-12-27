@@ -88,13 +88,22 @@ Same as P0, plus: fit facts with your profile, whether you already requested it,
 
 - **Job**: send a short, good first message in one tap.
 - **Must show**: a prefilled intro built from the profile ("Hi, I'm Sara, master's at Boğaziçi, moving 1 Feb, non-smoker, quiet after 23") that they can edit; the daily request limit left (for example "4 of 5 left today"); and the promise that numbers are shared only after both accept.
-- **Don't add**: free-text chat threads.
+- **After sending**: it opens the chat (P9b), with this text as the first message.
 
-### P9. Requests
+### P9. Messages (`/messages`)
 
-- **Host side**: a list of requests, each with the profile summary and fit facts. Buttons: accept, decline (one tap, with an optional polite reason sent for them). A nudge after 48 h with no answer.
-- **Seeker side**: status of each request (sent, seen, accepted, declined, room filled).
-- **Empty state**: host: "No requests yet, your post is in N groups" plus a share button. Seeker: back to Find.
+- **Job**: one list of every chat, newest first, for hosts and seekers alike.
+- **Must show**: the room photo, the person's first name, the room, the last message, the time, and a mark on unread chats. On a desktop the list stays on the left and the open chat sits on the right.
+- **Empty state**: a host goes to their room's page, everyone else to the rooms.
+- A nudge goes to the host after 48 h with no answer.
+
+### P9b. Chat (`/messages/<id>`)
+
+- **Job**: let two people settle the questions, then move to WhatsApp if they want.
+- **Must show**: the person, the room with its price on top (tap to open it), the messages with their times, "Seen" under your last message, one safety line about kapora, and "Continue on WhatsApp".
+- **WhatsApp step**: a person types their number and shares it. The other person sees "wants to continue on WhatsApp", never the number. When both have shared, both get a button that opens WhatsApp, and P10. Until then the number can be taken back.
+- **Rules**: PLAN 4.1. The number is typed by its owner and not checked by us, and the page says so.
+- **Don't add**: photos, voice, online status, typing dots, group chat.
 
 ### P10. It's a match
 
@@ -170,8 +179,8 @@ A real phone number gets WhatsApp once a WhatsApp sender exists. Everyone else, 
 
 | Event | To | Message job |
 |---|---|---|
-| New request | Host | Who, fit facts, one link to accept or decline |
-| Accepted | Seeker | It's a match, link to P10 |
+| New message | The other person | Who and which room, one link to the chat. One email per unread chat, and none while they have the chat open. The message text stays on the site |
+| Both shared their number | The one who asked first | Link to the chat |
 | New fit | Seeker or team | One new room or team, link to it |
 | No reply in 48 h | Host | Gentle nudge, one tap to answer |
 | Post shared | Poster | "Your room is in 12 groups now" (once per day at most) |
