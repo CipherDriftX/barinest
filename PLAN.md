@@ -65,7 +65,7 @@ It is **never** done by a bot that auto-posts into WhatsApp groups. WhatsApp ban
 - **Web first.** A link from WhatsApp has to open in under 2 seconds with no install. A store app adds a wall at the exact moment of interest. The page must render on the server, so WhatsApp shows a rich preview (photo, rent, area).
 - **Installable later.** Add-to-home-screen and web push. A store app only if the loop shows the web version is the bottleneck.
 - **Languages: English and Turkish** (Aryan's decision). Turkish also opens the supply side: many rooms belong to Turkish hosts and landlords. **Open question**: can the text posted into Iranian groups be in Persian? That's where readers decide to tap.
-- **WhatsApp is the messaging layer.** People already live there. Hamkhooneh does not build a chat app in v1. Contact works like a dating-app match: request, then accept, then both see each other's WhatsApp number.
+- **Chat first, then WhatsApp** (changed 2026-12-27, Aryan's decision; the reasons are in section 4.1). The first message opens a chat about that one room, inside the site. When both want to go on in WhatsApp, each shares their own number, and only then do both numbers show.
 
 ### 2.5 What to steal from dating apps, and what to refuse
 
@@ -126,7 +126,7 @@ They study at the same university and neither has a flat. They want: **"Find one
 - A listing page that loads fast from WhatsApp, with a rich preview and no signup to view.
 - Post a room in 2 minutes or less: 6 things on one screen (redesign v2, `docs/redesign.md`).
 - A required ikamet field on every room listing, and a filter on it.
-- Mutual opt-in contact, ending in a WhatsApp handoff.
+- A chat per room and person, like the one on classifieds sites, ending in a WhatsApp handoff when both share their number (section 4.1).
 - Poster status page showing where the post went and what came back.
 - Operator console: post queue per group with copy buttons, verification queue, reports.
 - Verification ladder with exact names: phone verified, student verified (university email or a document a human checks, then deletes), room video-checked by the operator.
@@ -145,7 +145,7 @@ They study at the same university and neither has a flat. They want: **"Find one
 ### Don't want (this stage)
 
 - No native store app.
-- No in-app chat.
+- No group chat, no photos or voice in the chat, no online or typing status.
 - No payments, no deposits held by us, no paid boosts.
 - No swipe deck (a thin deck shows how empty the app is). Show a list sorted by fit and freshness.
 - No algorithmic "compatibility %" score. Show the plain facts that match or clash ("both non-smokers", "she goes to bed at 23, you at 2").
@@ -153,6 +153,28 @@ They study at the same university and neither has a flat. They want: **"Find one
 - No landlord or agent accounts (agents flood groups today). Agents are banned from posting.
 - No cities other than Istanbul. No users outside students until the loop says so.
 - No fake anything (section 2.5).
+
+### 4.1 Why the chat moved from "don't want" to "want" (2026-12-27)
+
+The first plan had no chat, because WhatsApp was the messaging layer. That rested on one fact: every account had a phone number. It stopped being true on 2026-12-17.
+
+| Evidence | Source |
+|---|---|
+| Sign-in is Google only, so accounts have no phone number. A match ends in an email address, not in WhatsApp. | `matchFor()` and `docs/google-signin.md` |
+| A host has to answer yes or no after one message, with no way to ask "when do you move in?" first. | `/requests` before this change |
+| People in Turkey already know this pattern: sahibinden.com has its own messages and stops phone numbers inside them ("Kişisel bilgi paylaşımı veya farklı siteye yönlendirme işlemi güvenliğiniz için durdurulmuştur"). | User complaints on sikayetvar.com, read 2026-12-27. No official sahibinden page was found |
+| The same complaints show what annoys people: a message is blocked only because it says "WhatsApp", and there is no way to move on. | Same |
+
+Rules for the chat:
+
+1. One chat per person and listing. The request message is its first message. The daily limit, women-only and block rules stay on the server.
+2. Phone numbers are stopped in messages until both people share theirs with the WhatsApp button. The word "WhatsApp" is fine.
+3. Before the other person answers, the sender can write 3 messages at most, so nobody gets flooded.
+4. The host can still say no in one tap, and the chat closes. Report stays 2 taps, block is in the chat.
+5. An operator can read a chat only when one of the two people reports it. The privacy page says so.
+6. One email per unread chat, not one per message.
+
+What would prove this wrong: people swap numbers in the first 2 or 3 messages every time. Then the chat is only a step in the way, and the WhatsApp button should come first.
 
 ## 5. Definition of Done for this stage
 
@@ -164,7 +186,7 @@ The stage is "there" only when every line passes. The loop (`docs/loop.md`) chec
 | D2 | Ali path: from opening the app to a ready post text | 2 min or less |
 | D3 | Listing page first load on a slow 4G profile | Under 2 s. Rich preview shows photo, rent and area in WhatsApp. |
 | D4 | No dead ends | Every empty, error and "no results" state has a next action |
-| D5 | Safety | No number visible before mutual accept. Report in 2 taps. Women-only rules enforced on the server. |
+| D5 | Safety | No number visible before both people share theirs. Report in 2 taps. Women-only rules enforced on the server. |
 | D6 | Ikamet | 100% of room listings answer the ikamet field. The filter works. |
 | D7 | Languages | 100% of strings in English and Turkish, checked by a native Turkish speaker |
 | D8 | Honesty | Zero fake records in the database. Every badge names its check. |

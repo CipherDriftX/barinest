@@ -32,7 +32,7 @@ WhatsApp groups (thousands of unread messages, agent spam) are where people read
 ## Capabilities and Constraints
 
 - English and Turkish for every string. Persian only for group post text, and only after Aryan approves (PLAN open question 1).
-- No in-app chat. No payments. No swipe deck. No compatibility score. No reviews of people. No agents or landlords. Istanbul only.
+- A chat per room, no group chat (PLAN 4.1). No payments. No swipe deck. No compatibility score. No reviews of people. No agents or landlords. Istanbul only.
 - WhatsApp is the messaging layer. A match ends in a `wa.me` handoff.
 - Accounts not created yet (PLAN section 9): WhatsApp Cloud API, Telegram bot, email sender, hosting. Until then, login codes and alerts go to a local dev outbox.
 
