@@ -1,10 +1,11 @@
 // Request → accept → WhatsApp handoff (P8, P9, P10). Every safety rule lives here, on the
 // server, so no client can skip it (D5).
-import { one, all, run } from './db.ts';
+import { one, all, run, batch } from './db.ts';
 import { longId } from './ids.ts';
 import { getListing, type Listing } from './listings.ts';
 import { tell, type Reachable } from './contact.ts';
 import { hasPhone, type User } from './auth.ts';
+import { numberIn } from './chat.ts';
 
 export const DAILY_LIMIT = 5;
 
@@ -53,19 +54,25 @@ export async function sendRequest(user: User, listingId: string, intro: string, 
 	if (err) return { ok: false, error: err };
 	const text = intro.trim().replace(/\s+\n/g, '\n').slice(0, 500);
 	if (text.length < 10) return { ok: false, error: 'intro' };
-	if (/(\+?\d[\d\s-]{8,}\d)/.test(text)) return { ok: false, error: 'intro' };
+	if (numberIn(text)) return { ok: false, error: 'intro' };
 	const id = longId();
 	// The limit check and the insert are one statement, so parallel taps can't send a 6th request.
-	const ins = await run(
-		`INSERT OR IGNORE INTO requests (id, listing_id, from_user, intro) SELECT ?, ?, ?, ?
-		 WHERE (SELECT COUNT(*) FROM requests WHERE from_user = ? AND date(created_at, '+3 hours') = date('now', '+3 hours')) < ?`,
-		id,
-		l!.id,
-		user.id,
-		text,
-		user.id,
-		DAILY_LIMIT
-	);
+	// The chat opens in the same transaction: this text is its first message (chat.ts).
+	const [ins] = await batch([
+		[
+			`INSERT OR IGNORE INTO requests (id, listing_id, from_user, intro) SELECT ?, ?, ?, ?
+			 WHERE (SELECT COUNT(*) FROM requests WHERE from_user = ? AND date(created_at, '+3 hours') = date('now', '+3 hours')) < ?`,
+			id,
+			l!.id,
+			user.id,
+			text,
+			user.id,
+			DAILY_LIMIT
+		],
+		['INSERT INTO messages (request_id, sender, body) SELECT id, from_user, intro FROM requests WHERE id = ?', id],
+		['INSERT INTO chat_members (request_id, user_id) SELECT id, from_user FROM requests WHERE id = ?', id],
+		['INSERT INTO chat_members (request_id, user_id) SELECT r.id, l.user_id FROM requests r JOIN listings l ON l.id = r.listing_id WHERE r.id = ?', id]
+	]);
 	if (!ins.changes) return { ok: false, error: (await usedToday(user.id)) >= DAILY_LIMIT ? 'limit' : 'duplicate' };
 	const host = await one('SELECT phone, email, first_name, lang FROM users WHERE id = ?', l!.user_id) as Reachable & { first_name: string; lang: string };
 	const htr = host.lang === 'tr';
