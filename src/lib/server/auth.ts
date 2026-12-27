@@ -41,9 +41,14 @@ export function hasPhone(phone: string): boolean {
 	return phone.startsWith('+');
 }
 
+// Persian and Arabic keyboards type their own digits: ۰۹۱۲ and ٠٩١٢ both mean 0912.
+export function latinDigits(s: string): string {
+	return s.replace(/[\u06F0-\u06F9\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) & 15));
+}
+
 // Accepts what people type: "0532 123 45 67", "+90 532...", "0098 912...", "+98 912 ...".
 export function normalizePhone(raw: string): string | null {
-	let s = raw.replace(/[\s\-().]/g, '');
+	let s = latinDigits(raw).replace(/[\s\-().]/g, '');
 	if (s.startsWith('00')) s = '+' + s.slice(2);
 	if (/^05\d{9}$/.test(s)) s = '+90' + s.slice(1);
 	if (/^5\d{9}$/.test(s)) s = '+90' + s;
@@ -184,6 +189,9 @@ export async function deleteAccount(userId: string): Promise<void> {
 		[`DELETE FROM photos WHERE listing_id IN (${mine})`, userId],
 		[`DELETE FROM shares WHERE listing_id IN (${mine})`, userId],
 		[`DELETE FROM listing_places WHERE listing_id IN (${mine})`, userId],
+		// A chat goes for both people: half a conversation is still this person's words.
+		[`DELETE FROM messages WHERE request_id IN (SELECT id FROM requests WHERE from_user = ? OR listing_id IN (${mine}))`, userId, userId],
+		[`DELETE FROM chat_members WHERE request_id IN (SELECT id FROM requests WHERE from_user = ? OR listing_id IN (${mine}))`, userId, userId],
 		[`DELETE FROM requests WHERE from_user = ? OR listing_id IN (${mine})`, userId, userId],
 		['DELETE FROM listings WHERE user_id = ?', userId],
 		['DELETE FROM sessions WHERE user_id = ?', userId],

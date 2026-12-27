@@ -255,6 +255,33 @@ const MIGRATIONS: string[] = [
 	ALTER TABLE listings ADD COLUMN claim_hash TEXT;
 	ALTER TABLE listings ADD COLUMN claim_expires TEXT;
 	CREATE UNIQUE INDEX listings_claim ON listings(claim_hash);
+	`,
+	// 9: The chat (chat.ts, PLAN 4.1). A request is one chat; its intro is the first message. A 'number'
+	// message says "wants to continue on WhatsApp" and never holds the number itself.
+	`
+	CREATE TABLE messages (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		request_id TEXT NOT NULL REFERENCES requests(id) ON DELETE CASCADE,
+		sender TEXT NOT NULL,
+		kind TEXT NOT NULL DEFAULT 'text' CHECK (kind IN ('text','number')),
+		body TEXT NOT NULL DEFAULT '',
+		created_at TEXT NOT NULL DEFAULT (datetime('now'))
+	);
+	CREATE INDEX messages_chat ON messages(request_id, id);
+	CREATE TABLE chat_members (
+		request_id TEXT NOT NULL REFERENCES requests(id) ON DELETE CASCADE,
+		user_id TEXT NOT NULL,
+		read_id INTEGER NOT NULL DEFAULT 0,
+		told_id INTEGER NOT NULL DEFAULT 0,
+		seen_at TEXT,
+		whatsapp TEXT,
+		PRIMARY KEY (request_id, user_id)
+	);
+	CREATE INDEX chat_members_user ON chat_members(user_id);
+	INSERT INTO messages (request_id, sender, body, created_at) SELECT id, from_user, intro, created_at FROM requests ORDER BY created_at;
+	INSERT INTO chat_members (request_id, user_id) SELECT id, from_user FROM requests;
+	INSERT INTO chat_members (request_id, user_id) SELECT r.id, l.user_id FROM requests r JOIN listings l ON l.id = r.listing_id;
+	ALTER TABLE reports ADD COLUMN chat TEXT;
 	`
 ];
 
