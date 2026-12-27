@@ -53,9 +53,9 @@
 
 	<ul class="rows links">
 		<li>
-			<a class="rowlink" href="/requests">
-				<Icon name="inbox" size={22} /><span class="grow">{t('status.requests_row')}</span>
-				<span class="end">{#if data.requests.open}<span class="chip new">{t('status.new_n', { n: data.requests.open })}</span>{:else}{data.requests.total}{/if}<Icon name="chevron-right" size={18} /></span>
+			<a class="rowlink" href="/messages">
+				<Icon name="message-circle" size={22} /><span class="grow">{t('status.requests_row')}</span>
+				<span class="end">{#if data.chats.unread}<span class="chip new">{t('status.new_n', { n: data.chats.unread })}</span>{:else}{data.chats.total}{/if}<Icon name="chevron-right" size={18} /></span>
 			</a>
 		</li>
 		<li><a class="rowlink" href="/p/{l.id}/edit"><Icon name="file-certificate" size={22} /><span class="grow">{t('status.edit')}</span><span class="end"><Icon name="chevron-right" size={18} /></span></a></li>

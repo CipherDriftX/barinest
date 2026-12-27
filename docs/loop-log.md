@@ -122,3 +122,25 @@ Cut: nothing. Team-ups and email alerts moved out of "Later" in PLAN.md.
 Learned: Google shows an app's name and logo on its consent screen only after brand verification, and that needs a privacy policy on the same domain as the home page (developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification).
 Open: the claim flow is rooms only (a team-up can't be posted for someone else yet). The privacy page is plain words from the code, not checked by a lawyer.
 Next: Aryan sets `DATA_CONTROLLER` and `CONTACT_EMAIL`, adds the Google and Resend keys, adds the student groups in /ops, then posts the first rooms for their owners.
+
+## 2026-12-27 iteration 5 (the chat, then WhatsApp)
+
+Aryan asked for a chat like sahibinden's, with WhatsApp as the next step. Measured on the e2e run of 2026-12-27: 18 e2e scenarios and 59 unit tests.
+
+| D | Pass line | Now | Status |
+|---|---|---|---|
+| D1 | 6 taps, 90 s | 6 taps, about 48 s (estimate, laptop under load) on the test's phone form; it now ends in the open chat. The Google path has not been timed: the keys are not on Vercel | **red: needs one timed run with the real Google keys** |
+| D2 | 2 min | 13 taps, 31 typed characters, about 57 s (estimate, laptop under load) | green (estimate) |
+| D3 | under 2 s on slow 4G | FCP 540 ms, LCP 1,020 ms, local server, laptop under load | green on the local server; not measured on Vercel |
+| D4 | no dead ends | an empty Messages page points a host to their listing and a seeker to the rooms; a closed chat and an unknown chat link both offer a way on | green |
+| D5 | no number before both share theirs, report in 2 taps, women-only on the server | numbers typed in a message are stopped, also in Persian digits; an offer never carries the number; a chat report takes 2 taps and copies the last 30 messages; strangers get a 404 on the chat and on its news check | green |
+| D6 | 100% of rooms answer ikamet, filter works | unchanged | green |
+| D7 | checked by a native Turkish speaker | 733 keys, every one in both languages | **red: native speaker check not done** |
+| D8 | zero fake records, every badge names its check | the chat says the WhatsApp number was typed by its owner and not checked by us | green; the hero drawing is still Aryan's call |
+| D9 | 10 real listings, 5 real matches in 2 weeks | 0 of 10, 0 of 5 | **red: needs the Google keys and the email sender on Vercel, then rooms collected by hand** |
+
+Changed: PR #144 (plan: why the chat left the don't-want list), PR #146 (chat rules on the server), and the PR that adds this entry (screens).
+Cut: Accept and Decline in the inbox, the "Request sent" page, and showing an email address after a match. Sharing numbers replaces Accept.
+Learned: sahibinden.com stops phone numbers in its messages, and users complain that the word "WhatsApp" alone is blocked (sikayetvar.com, user reports). Ours lets the word through and gives a button for it.
+Open: the chat has not been tried on a real iPhone or Android keyboard, only in a phone-sized browser. An open chat asks for news every 4 s, every 15 s when quiet; watch the Vercel and Turso usage once people use it.
+Next: Aryan adds the Google and Resend keys. Without the first nobody can sign in, so nobody can chat; without the second nobody hears about a new message until they open the site.

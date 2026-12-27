@@ -7,7 +7,8 @@ import { exchange, finishSignup, pendingSignup, signIn, type GoogleProfile } fro
 import { hasPhone, isOperator, userFromSession, type Gender, type User } from '../../src/lib/server/auth.ts';
 import { safeNext } from '../../src/lib/server/next.ts';
 import { createListing, getListing, parseListing, toPublic } from '../../src/lib/server/listings.ts';
-import { decide, incoming, matchFor, sendRequest } from '../../src/lib/server/requests.ts';
+import { matchFor, sendRequest } from '../../src/lib/server/requests.ts';
+import { chat, chats, shareNumber } from '../../src/lib/server/chat.ts';
 import { alertNewListing, nudgeHosts, saveSearch } from '../../src/lib/server/alerts.ts';
 import { GET as start } from '../../src/routes/auth/google/+server.ts';
 import { GET as callback } from '../../src/routes/auth/google/callback/+server.ts';
@@ -164,7 +165,7 @@ async function person(sub: string, name: string, gender: Gender): Promise<User> 
 	return (await userFromSession((await finishSignup(r.token, gender, 'en'))!))!;
 }
 
-test('a Google account has no phone: no phone badge, no WhatsApp message, its own email gets the news, and the other email only after a match', async () => {
+test('a Google account has no phone: no phone badge, no WhatsApp message, its own email gets the news, and no email is ever shown', async () => {
 	const host = await person('1', 'Leila', 'f');
 	const guest = await person('2', 'Omid', 'm');
 	assert.equal(hasPhone(host.phone), false);
@@ -181,16 +182,19 @@ test('a Google account has no phone: no phone badge, no WhatsApp message, its ow
 	assert.equal(await alertNewListing((await getListing(id))!, ORIGIN), 0);
 
 	const r = (await sendRequest(guest, id, 'Hi, I am a quiet master student.', ORIGIN)) as { id: string };
-	const [inc] = await incoming(host);
-	assert.deepEqual([inc.from.phone_verified, inc.from.google], [false, true]);
-	assert.doesNotMatch(JSON.stringify(inc), /google:|gmail/);
+	const c = (await chat(host, r.id))!;
+	assert.deepEqual([c.other.phone_verified, c.other.google], [false, true]);
+	assert.doesNotMatch(JSON.stringify([c, await chats(host)]), /google:|gmail/);
 	assert.equal(await matchFor(host, r.id), null);
 
 	await run("UPDATE requests SET created_at = datetime('now','-49 hours')");
 	assert.equal(await nudgeHosts(ORIGIN), 1);
 	assert.equal(await nudgeHosts(ORIGIN), 0);
-	assert.equal(await decide(host, r.id, true, null, ORIGIN), true);
-	assert.equal((await matchFor(host, r.id))!.other.email, 'omid@gmail.com');
+	await shareNumber(guest, r.id, '0533 111 22 33', ORIGIN);
+	await shareNumber(host, r.id, '0532 111 22 33', ORIGIN);
+	const m = (await matchFor(host, r.id))!;
+	assert.equal(m.whatsapp, '+905331112233');
+	assert.doesNotMatch(JSON.stringify(m.other), /google:|gmail/);
 	const out = (await all('SELECT channel, to_addr, kind, body FROM outbox ORDER BY id')) as { channel: string; to_addr: string; kind: string; body: string }[];
 	assert.deepEqual(out.map((o) => [o.channel, o.to_addr, o.kind]), [
 		['email', 'leila@gmail.com', 'new_request'],
@@ -199,7 +203,7 @@ test('a Google account has no phone: no phone badge, no WhatsApp message, its ow
 	]);
 	// Each email goes to its owner and never carries the other person's address.
 	assert.doesNotMatch(out[0].body + out[1].body, /omid@/);
-	assert.doesNotMatch(out[2].body, /leila@/);
+	assert.doesNotMatch(out[2].body, /leila@|905/);
 });
 
 test('OPERATOR_EMAILS opens the operator console for that Google account only', async () => {

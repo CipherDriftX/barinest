@@ -4,8 +4,8 @@
 	import type { Key } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
 
-	// It's a match (docs/redesign.md 7.8): the number or email arrives here and only here, with
-	// one button to WhatsApp or mail, the address, and the few things to check before paying.
+	// It's a match (docs/redesign.md 7.8): both shared their number in the chat. One button to
+	// WhatsApp, the address, and the few things to check before paying.
 	let { data, form }: PageProps = $props();
 	const ik = $derived(data.kind === 'team' ? 'match.ikamet_team' : (`match.ikamet_${data.ikamet ?? 'no'}` as Key));
 	const moved = $derived(data.movedIn || form?.moved);
@@ -23,13 +23,8 @@
 		<p class="muted">{t('match.both_yes', { name: data.other.first_name })}{#if data.other.university}{' · '}{data.other.university}{/if}</p>
 	</header>
 
-	{#if data.wa}
-		<a class="btn primary block wa" href={data.wa} target="_blank" rel="noopener" data-testid="whatsapp"><Icon name="whatsapp" size={22} />{t('match.whatsapp', { name: data.other.first_name })}</a>
-	{:else if data.mail}
-		<a class="btn primary block wa" href={data.mail.href} data-testid="email"><Icon name="mail" size={22} />{t('match.email', { name: data.other.first_name })}</a>
-		<!-- Shown too, for people whose browser opens no mail app. -->
-		<p class="address">{data.mail.address}</p>
-	{/if}
+	<a class="btn primary block wa" href={data.wa} target="_blank" rel="noopener" data-testid="whatsapp"><Icon name="whatsapp" size={22} />{t('match.whatsapp', { name: data.other.first_name })}</a>
+	<a class="btn block" href="/messages/{data.id}">{t('match.back')}</a>
 
 	<ul class="facts section">
 		{#if data.address}
@@ -50,7 +45,7 @@
 				<form method="POST" action="?/moved"><button class="rowlink"><Icon name="home" size={22} /><span class="grow">{t('match.found')}</span></button></form>
 			{/if}
 		</li>
-		<li><a class="rowlink bad" href="/report?m={data.id}"><Icon name="flag" size={22} /><span class="grow">{t('match.report', { name: data.other.first_name })}</span></a></li>
+		<li><a class="rowlink bad" href="/report?c={data.id}"><Icon name="flag" size={22} /><span class="grow">{t('match.report', { name: data.other.first_name })}</span></a></li>
 		<li><form method="POST" action="?/block"><button class="rowlink"><Icon name="x" size={22} /><span class="grow">{t('match.block', { name: data.other.first_name })}</span></button></form></li>
 	</ul>
 </div>
@@ -98,11 +93,6 @@
 	}
 	.wa {
 		margin-bottom: 8px;
-	}
-	.address {
-		text-align: center;
-		color: var(--ink-2);
-		overflow-wrap: anywhere;
 	}
 	.facts strong {
 		font-weight: 600;

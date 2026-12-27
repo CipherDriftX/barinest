@@ -196,7 +196,7 @@
 			{#if data.own}
 				<a class="btn" href="/p/{l.id}">{t('room.manage')}</a>
 			{:else if data.mine}
-				<a class="btn" href={data.mine.status === 'accepted' ? `/match/${data.mine.id}` : '/requests?tab=sent'}>{t('listing.see_request')}</a>
+				<a class="btn" href="/messages/{data.mine.id}">{t('listing.see_request')}</a>
 			{:else if filled}
 				<a class="btn" href="/">{t('room.other_rooms')}</a>
 			{:else if menBlocked}

@@ -3,7 +3,8 @@ import { error, redirect } from '@sveltejs/kit';
 import { getListing } from '#lib/server/listings.ts';
 import { groupPost } from '#lib/server/text.ts';
 import { viewStats } from '#lib/server/views.ts';
-import { all, run } from '#lib/server/db.ts';
+import { all, one, run } from '#lib/server/db.ts';
+import { unreadChats } from '#lib/server/chat.ts';
 import { markFilled } from '#lib/server/found.ts';
 import { groupCount } from '#lib/server/groups.ts';
 
@@ -19,7 +20,7 @@ async function own(id: string, user: App.Locals['user']) {
 
 export const load: PageServerLoad = async ({ params, locals, url }) => {
 	const l = await own(params.id, locals.user);
-	const requests = (await all("SELECT status FROM requests WHERE listing_id = ?", l.id)) as { status: string }[];
+	const chats = (await one('SELECT COUNT(*) AS n FROM requests WHERE listing_id = ?', l.id)) as { n: number };
 	const views = await viewStats(l.id);
 	const photo = (await all('SELECT file FROM photos WHERE listing_id = ? ORDER BY idx LIMIT 1', l.id)) as { file: string }[];
 	// Where our team posted it (PLAN: the status page shows where the post went).
@@ -31,7 +32,7 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 		posts: { en: groupPost(l, 'en', url.origin), tr: groupPost(l, 'tr', url.origin) },
 		views: views.total,
 		shares: shares.map((s) => s.name),
-		requests: { total: requests.length, open: requests.filter((r) => r.status === 'sent' || r.status === 'seen').length }
+		chats: { total: chats.n, unread: await unreadChats(locals.user!, { listing: l.id }) }
 	};
 };
 

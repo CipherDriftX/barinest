@@ -9,19 +9,23 @@
 	const tabs = [
 		{ href: '/', key: 'nav.find', icon: 'search' },
 		{ href: '/post', key: 'nav.post', icon: 'plus' },
-		{ href: '/requests', key: 'nav.requests', icon: 'inbox' },
+		{ href: '/messages', key: 'nav.messages', icon: 'message-circle' },
 		{ href: '/me', key: 'nav.me', icon: 'user' }
 	] as const;
 	const path = $derived(page.url.pathname);
 	// The sign-in page is its own place in the header: "Sign in" is marked there, whatever
-	// page sent the person to it (Requests, Post, Me all need an account).
+	// page sent the person to it (Messages, Post, Me all need an account).
 	const signing = $derived(path === '/login' || path === '/welcome');
 	const current = (href: string) => !signing && (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
 	const signinHere = $derived(signing);
 	const switchHref = $derived(`${path}${page.url.search ? page.url.search + '&' : '?'}lang=${t('lang.other_code')}`);
 	// Pages opened from chat links stay bare: the room, its request sheet, login and welcome.
 	const chatLink = $derived(/^\/r\/[^/]+/.test(path) || path === '/login' || path === '/welcome');
-	const showNav = $derived(!chatLink && !path.startsWith('/ops'));
+	// An open chat has its own header and its message field at the bottom, so on a phone it takes the
+	// whole screen; the messages area has no footer.
+	const chatPage = $derived(!page.error && /^\/messages\/[^/]+/.test(path));
+	const messages = $derived(!page.error && path.startsWith('/messages'));
+	const showNav = $derived(!chatLink && !chatPage && !path.startsWith('/ops'));
 	// On a phone the room page draws its own back and share buttons over the photo, so the
 	// header hides there; on a desktop every page keeps the header.
 	const roomPage = $derived(!page.error && /^\/r\/[^/]+\/?$/.test(path));
@@ -33,8 +37,8 @@
 </svelte:head>
 
 <a class="skip" href="#main">{t('skip')}</a>
-<div class="shell" class:has-nav={showNav}>
-	<header class="top" class:on-room={roomPage}>
+<div class="shell" class:has-nav={showNav} class:messages>
+	<header class="top" class:on-room={roomPage || chatPage}>
 		<div class="wrap wide">
 			<a class="brand" href="/" aria-label="BARINEST">
 				<img src="/logo/mark.svg" alt="" width="32" height="32" />
@@ -42,7 +46,7 @@
 			</a>
 			<nav class="desk" aria-label={t('nav.main')}>
 				<a href="/" aria-current={current('/') ? 'page' : undefined}>{t('nav.find')}</a>
-				<a href="/requests" aria-current={current('/requests') ? 'page' : undefined}>{t('nav.requests')}{#if data.pending > 0}<span class="badge inline num">{data.pending}</span>{/if}</a>
+				<a href="/messages" aria-current={current('/messages') ? 'page' : undefined}>{t('nav.messages')}{#if data.unread > 0}<span class="badge inline num">{data.unread}</span>{/if}</a>
 				{#if data.me}
 					<a href="/me" aria-current={current('/me') ? 'page' : undefined} class="me"><span class="avatar xs" aria-hidden="true">{data.me.first_name.slice(0, 1).toUpperCase()}</span>{data.me.first_name}</a>
 				{:else}
@@ -58,7 +62,7 @@
 		{@render children()}
 	</main>
 
-	<footer class="foot">
+	{#if !messages}<footer class="foot">
 		<div class="wrap wide">
 			<div class="f-brand">
 				<a class="f-logo" href="/"><img src="/logo/mark.svg" alt="" width="28" height="28" /><strong>BARINEST</strong></a>
@@ -70,7 +74,7 @@
 				<div><h2>{t('foot.guides')}</h2><a href="/ikamet">{t('me.guide_ikamet')}</a><a href="/safety">{t('me.guide_safety')}</a><a href="/privacy">{t('privacy.link')}</a></div>
 			</nav>
 		</div>
-	</footer>
+	</footer>{/if}
 
 	{#if showNav}
 		<nav class="tabs" aria-label={t('nav.main')}>
@@ -78,7 +82,7 @@
 				<a href={tab.href} aria-current={current(tab.href) ? 'page' : undefined}>
 					<span class="ic">
 						<Icon name={tab.icon} size={24} />
-						{#if tab.href === '/requests' && data.pending > 0}<span class="badge num" aria-label={String(data.pending)}>{data.pending}</span>{/if}
+						{#if tab.href === '/messages' && data.unread > 0}<span class="badge num" aria-label={String(data.unread)}>{data.unread}</span>{/if}
 					</span>
 					<span>{t(tab.key)}</span>
 				</a>
@@ -143,7 +147,8 @@
 	.foot {
 		display: none;
 	}
-	/* Phones: the room page shows its photo edge to edge, with its own buttons on top. */
+	/* Phones: the room page shows its photo edge to edge, with its own buttons on top. An open chat
+	   has its own header too. */
 	@media (max-width: 899px) {
 		.top.on-room {
 			display: none;
@@ -208,6 +213,9 @@
 		main,
 		.has-nav main {
 			padding-bottom: 48px;
+		}
+		.messages main {
+			padding-bottom: 0;
 		}
 		.foot {
 			display: block;

@@ -103,6 +103,7 @@
 				<p><strong>{t(`report.reason.${r.reason}` as Key)}</strong> · {ago(r.created_at)}</p>
 				<p>{#if r.listing_id}<a href="/r/{r.listing_id}">{r.district}</a>{/if} {#if r.user_name}· {r.user_name}{/if}</p>
 				{#if r.note}<p class="note">{r.note}</p>{/if}
+				{#if r.chat}<p class="muted small">{t('ops.chat_copy')}</p><pre data-testid="chat-copy">{r.chat}</pre>{/if}
 				<input type="hidden" name="id" value={r.id} />
 				<div class="row">
 					<button class="btn secondary" name="action" value="warned">{t('ops.warn')}</button>

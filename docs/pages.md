@@ -87,7 +87,7 @@ Same as P0, plus: fit facts with your profile, whether you already requested it,
 ### P8. Request sheet
 
 - **Job**: send a short, good first message in one tap.
-- **Must show**: a prefilled intro built from the profile ("Hi, I'm Sara, master's at Boğaziçi, moving 1 Feb, non-smoker, quiet after 23") that they can edit; the daily request limit left (for example "4 of 5 left today"); and the promise that numbers are shared only after both accept.
+- **Must show**: a prefilled intro built from the profile ("Hi, I'm Sara, master's at Boğaziçi, moving 1 Feb, non-smoker, quiet after 23") that they can edit; the daily request limit left (for example "4 of 5 left today"); and the promise that numbers show only after both people share them.
 - **After sending**: it opens the chat (P9b), with this text as the first message.
 
 ### P9. Messages (`/messages`)

@@ -64,9 +64,10 @@ export async function markVideo(id: string): Promise<void> {
 	await run("UPDATE listings SET video_checked_at = date('now', '+3 hours') WHERE id = ?", id);
 }
 
+// A chat report carries a copy of its last messages; no other way for our team to read a chat exists.
 export async function openReports() {
 	return await all(`SELECT r.*, u.first_name AS user_name, l.district FROM reports r LEFT JOIN users u ON u.id = r.user_id
-			 LEFT JOIN listings l ON l.id = r.listing_id WHERE r.status = 'open' ORDER BY r.created_at`) as { id: string; reason: string; note: string | null; listing_id: string | null; user_id: string | null; user_name: string | null; district: string | null; created_at: string }[];
+			 LEFT JOIN listings l ON l.id = r.listing_id WHERE r.status = 'open' ORDER BY r.created_at`) as { id: string; reason: string; note: string | null; chat: string | null; listing_id: string | null; user_id: string | null; user_name: string | null; district: string | null; created_at: string }[];
 }
 
 export async function actOnReport(id: string, action: 'warned' | 'hidden' | 'banned' | 'dismissed', by: string): Promise<void> {
